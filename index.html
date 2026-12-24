@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>LIT ZURA | Anime Beyond Limits</title>
+<style>
+:root {
+  --bg:#080808;
+  --panel:#141414;
+  --gold:#f5c542;
+  --text:#f5f5f5;
+  --muted:#aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:18px 6%;
+  background:#101010;border-bottom:1px solid #292929;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav a{
+  color:white;text-decoration:none;margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:480px;padding:90px 7%;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse at 80% 40%,#59420d 0%,#17120a 30%,#080808 70%);
+}
+.hero-content{max-width:650px}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.05;margin:18px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#ccc;max-width:480px;margin-bottom:25px}
+.btn{
+  display:inline-block;background:var(--gold);color:#080808;
+  padding:12px 23px;border-radius:4px;
+  text-decoration:none;font-weight:bold;border:0;
+  cursor:pointer;
+}
+.btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold);margin-left:8px}
+section{padding:55px 6%}
+.section-title{font-size:27px;margin-bottom:8px}
+.section-title span{color:var(--gold)}
+.sub{color:var(--muted);margin-bottom:25px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{
+  background:#171717;color:white;border:1px solid #444;
+  padding:12px;border-radius:5px;min-width:0;
+}
+input{flex:1;min-width:180px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--panel);border:1px solid #292929;
+  border-radius:8px;overflow:hidden;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.poster{
+  height:190px;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:15px;
+  font-size:24px;font-weight:bold;color:var(--gold);
+  background:linear-gradient(145deg,#30240b,#111);
+}
+.card:nth-child(2n) .poster{background:linear-gradient(145deg,#15252a,#101010)}
+.card:nth-child(3n) .poster{background:linear-gradient(145deg,#351515,#101010)}
+.info{padding:14px}
+.info h3{font-size:16px;margin-bottom:5px}
+.info p{font-size:12px;color:var(--muted)}
+.status{color:var(--gold)!important;margin-top:8px}
+.details{
+  background:none;color:var(--gold);border:1px solid #66521b;
+  padding:7px 12px;border-radius:4px;margin-top:12px;
+  cursor:pointer;
+}
+.plans{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;margin-top:25px;
+}
+.plan{
+  background:var(--panel);padding:25px;
+  border:1px solid #383838;border-radius:8px;
+}
+.plan.featured{border-color:var(--gold)}
+.price{font-size:30px;color:var(--gold);margin:12px 0}
+.plan p{color:var(--muted);margin-bottom:15px}
+.note{
+  background:#17130a;border-left:3px solid var(--gold);
+  padding:16px;margin-top:22px;color:#ddd;
+}
+footer{
+  padding:30px 6%;text-align:center;
+  border-top:1px solid #292929;color:var(--muted);
+}
+footer strong{color:var(--gold)}
+.modal{
+  display:none;position:fixed;inset:0;background:#000d;
+  z-index:30;align-items:center;justify-content:center;padding:20px;
+}
+.modal-box{
+  background:#171717;border:1px solid var(--gold);
+  padding:25px;border-radius:9px;max-width:450px;width:100%;
+}
+.close{float:right;background:none;color:white;border:0;font-size:25px;cursor:pointer}
+@media(max-width:600px){
+  header{padding:14px 5%;flex-wrap:wrap;gap:10px}
+  nav{width:100%;display:flex;justify-content:space-between}
+  nav a{margin:0;font-size:12px}
+  .hero{min-height:420px;padding:65px 6%}
+  section{padding:42px 5%}
+  .poster{height:165px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LIT <span>ZURA</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#free">Free Anime</a>
+    <a href="#membership">Membership</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">WELCOME TO A NEW WORLD</div>
+    <h1>ANIME.<br><span>BEYOND LIMITS.</span></h1>
+    <p>Discover original anime concepts, unforgettable worlds and stories waiting to come alive.</p>
+    <a class="btn" href="#explore">Explore Anime</a>
+    <a class="btn secondary" href="#membership">Membership</a>
+  </div>
+</section>
+
+<section id="explore">
+  <h2 class="section-title">Explore <span>Universe</span></h2>
+  <p class="sub">Discover the worlds of LIT ZURA.</p>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search anime..." oninput="filterAnime()">
+    <select id="genre" onchange="filterAnime()">
+      <option value="all">All genres</option>
+      <option value="Fantasy">Fantasy</option>
+      <option value="Adventure">Adventure</option>
+      <option value="Action">Action</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Drama">Drama</option>
+    </select>
+  </div>
+  <div class="grid" id="animeGrid"></div>
+</section>
+
+<section id="free">
+  <h2 class="section-title">Free <span>Anime</span></h2>
+  <p class="sub">Explore our free preview collection.</p>
+  <div class="note">
+    Free previews are planned. No playable episodes are currently available.
+  </div>
+</section>
+
+<section id="membership">
+  <h2 class="section-title">Choose Your <span>Experience</span></h2>
+  <p class="sub">Membership options for the future.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>FREE</h3>
+      <div class="price">₹0</div>
+      <p>Explore the LIT ZURA universe.</p>
+      <p>Free previews when available.</p>
+      <a class="btn" href="#explore">Explore</a>
+    </div>
+    <div class="plan featured">
+      <h3>PREMIUM</h3>
+      <div class="price">Coming Soon</div>
+      <p>Premium membership is being planned.</p>
+      <p>Pricing and benefits will be announced later.</p>
+      <button class="btn secondary" disabled>Coming Soon</button>
+    </div>
+  </div>
+  <div class="note">
+    No payments or subscriptions are currently being collected.
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>LIT ZURA</strong><br>
+  Anime. Beyond Limits.<br>
+  <small>Original concepts and previews. All rights reserved.</small>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalGenre" class="sub"></p>
+    <p id="modalDescription"></p>
+    <p class="status">Status: Concept / Coming Soon</p>
+  </div>
+</div>
+
+<script>
+const anime = [
+ {name:"Starbound: First Light",genre:"Sci-Fi",description:"A journey through the stars and the mysteries beyond."},
+ {name:"The Jade Oath",genre:"Fantasy",description:"An ancient promise shapes the fate of a forgotten kingdom."},
+ {name:"Crimson Sky",genre:"Action",description:"A world where courage is tested against impossible odds."},
+ {name:"Blue Nova",genre:"Sci-Fi",description:"A mysterious new beginning among distant worlds."},
+ {name:"Ember Road",genre:"Adventure",description:"A journey of discovery, friendship and determination."},
+ {name:"Wildroot Chronicles",genre:"Fantasy",description:"Secrets of a magical world hidden within nature."},
+ {name:"Moon Gate",genre:"Adventure",description:"A mysterious gateway leads to another world."},
+ {name:"Rose Circuit",genre:"Drama",description:"A story of technology, choices and human connection."}
+];
+
+function render(items){
+ const grid=document.getElementById("animeGrid");
+ grid.innerHTML="";
+ if(!items.length){grid.innerHTML="<p>No anime found.</p>";return;}
+ items.forEach((a,i)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const poster=document.createElement("div");
+  poster.className="poster";
+  poster.textContent=a.name;
+  const info=document.createElement("div");
+  info.className="info";
+  const title=document.createElement("h3");
+  title.textContent=a.name;
+  const genre=document.createElement("p");
+  genre.textContent=a.genre;
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="Concept • Coming Soon";
+  const button=document.createElement("button");
+  button.className="details";
+  button.textContent="View Details";
+  button.onclick=()=>showDetails(a);
+  info.append(title,genre,status,button);
+  card.append(poster,info);
+  grid.append(card);
+ });
+}
+function filterAnime(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const g=document.getElementById("genre").value;
+ render(anime.filter(a=>a.name.toLowerCase().includes(q)&&(g==="all"||a.genre===g)));
+}
+function showDetails(a){
+ document.getElementById("modalTitle").textContent=a.name;
+ document.getElementById("modalGenre").textContent=a.genre;
+ document.getElementById("modalDescription").textContent=a.description;
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+render(anime);
+</script>
+</body>
+</html>

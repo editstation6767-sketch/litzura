@@ -1925,6 +1925,19 @@ document.addEventListener("keydown", event => {
     };
   })();
 </script>
+<!-- HIDE STATIC PLACEHOLDER CARDS (USE ADMIN DASHBOARD ONLY) -->
+<script>
+  document.querySelectorAll("section, div").forEach((el) => {
+    if (el.textContent.includes("8 anime found") && el.textContent.includes("Starbound: First Light")) {
+      // Hide the container holding the 8 placeholder cards without hiding the header
+      if (el.tagName === "SECTION" || el.id || el.className) {
+        if (!el.querySelector("header, nav, #lz-live-grid, #lz-admin-panel")) {
+          el.style.display = "none";
+        }
+      }
+    }
+  });
+</script>
 
 </body>
 </html>

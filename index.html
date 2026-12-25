@@ -1470,7 +1470,7 @@ document.addEventListener("keydown", event => {
   // Convert supported video URLs into embed URLs.
   function getEmbedUrl(rawUrl) {
     let url;
-if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawUrl.trim())) return rawUrl.trim();
+  if (rawUrl.toLowerCase().includes(".mp4")) return rawUrl.trim();
 
     try {
       url = new URL(rawUrl);

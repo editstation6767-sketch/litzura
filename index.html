@@ -1925,19 +1925,27 @@ document.addEventListener("keydown", event => {
     };
   })();
 </script>
-<!-- HIDE STATIC PLACEHOLDER CARDS (USE ADMIN DASHBOARD ONLY) -->
+<!-- HIDE STATIC PLACEHOLDER CARDS ONLY -->
 <script>
-  document.querySelectorAll("section, div").forEach((el) => {
-    if (el.textContent.includes("8 anime found") && el.textContent.includes("Starbound: First Light")) {
-      // Hide the container holding the 8 placeholder cards without hiding the header
-      if (el.tagName === "SECTION" || el.id || el.className) {
-        if (!el.querySelector("header, nav, #lz-live-grid, #lz-admin-panel")) {
+  const fakeTitles = ["Starbound: First Light", "The Jade Oath", "Crimson Sky", "Blue Nova", "Shadow Blade", "Golden Horizon", "Cyber Soul", "Neon Ronin"];
+  function hidePlaceholders() {
+    document.querySelectorAll("div, p, span").forEach((el) => {
+      const txt = el.textContent.trim();
+      if (txt === "8 anime found" || txt.endsWith("anime found")) {
+        el.style.display = "none";
+      }
+      // Hide individual placeholder card boxes without hiding parent containers
+      if (el.children.length > 0 && el.children.length < 8 && !el.querySelector("#lz-live-grid, #lz-admin-panel, header, nav")) {
+        if (fakeTitles.some((t) => txt.includes(t)) && txt.includes("View Details")) {
           el.style.display = "none";
         }
       }
-    }
-  });
+    });
+  }
+  hidePlaceholders();
+  setInterval(hidePlaceholders, 400);
 </script>
+
 
 </body>
 </html>

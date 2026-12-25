@@ -1925,26 +1925,21 @@ document.addEventListener("keydown", event => {
     };
   })();
 </script>
-<!-- HIDE ALL STATIC PLACEHOLDER CARDS COMPLETELY -->
+<!-- HIDE STATIC 8-CARD PLACEHOLDER GRID -->
 <script>
-  function hidePlaceholders() {
-    document.querySelectorAll("div, p, span").forEach((el) => {
-      if (el.textContent.trim().endsWith("anime found")) el.style.display = "none";
-    });
-    document.querySelectorAll("button").forEach((btn) => {
-      if (btn.textContent.includes("View Details")) {
-        let card = btn;
-        while (card.parentElement && card.parentElement.children.length < 4) {
-          card = card.parentElement;
-        }
-        if (card && !card.querySelector("#lz-live-grid, #lz-admin-panel, header, nav")) {
-          card.style.display = "none";
-        }
+  function hidePlaceholderGrid() {
+    document.querySelectorAll("div, section").forEach((el) => {
+      const txt = el.textContent || "";
+      if (el.textContent.trim().endsWith("anime found")) {
+        el.style.display = "none";
+      }
+      if (el.children.length === 8 && txt.includes("Starbound: First Light") && txt.includes("Rose Circuit")) {
+        el.style.display = "none";
       }
     });
   }
-  hidePlaceholders();
-  setInterval(hidePlaceholders, 300);
+  hidePlaceholderGrid();
+  setInterval(hidePlaceholderGrid, 300);
 </script>
 
 

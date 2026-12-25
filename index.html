@@ -1150,6 +1150,649 @@ document.addEventListener("keydown", event => {
 
 </script>
 
+<!-- =========================================================
+     LIT ZURA — ADMIN DASHBOARD + RUMBLE/YOUTUBE PLAYER
+========================================================= -->
+
+<style>
+  .lz-admin-badge {
+    display: none;
+    background: #1a1a1a;
+    color: #f5c542;
+    border: 1px solid #f5c542;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .lz-admin-open {
+    display: none;
+    background: #f5c542;
+    color: #111;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 0;
+  }
+
+  #lz-admin-panel {
+    display: none;
+    background: #111;
+    color: #fff;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+  }
+
+  #lz-admin-panel h2,
+  #lz-admin-panel h3 {
+    color: #f5c542;
+  }
+
+  .lz-admin-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 7px 0 14px;
+    background: #222;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 6px;
+  }
+
+  .lz-admin-publish {
+    background: #f5c542;
+    color: #111;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .lz-admin-publish:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .lz-admin-delete {
+    background: #a52626;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  #lz-admin-message {
+    margin: 12px 0;
+    color: #f5c542;
+    overflow-wrap: anywhere;
+  }
+
+  #lz-live-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .lz-video-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 9px;
+    overflow: hidden;
+    color: white;
+  }
+
+  .lz-video-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: #222;
+  }
+
+  .lz-video-info {
+    padding: 10px;
+  }
+
+  .lz-video-info h4 {
+    margin: 4px 0 7px;
+    color: #f5c542;
+  }
+
+  .lz-video-info p {
+    font-size: 12px;
+    color: #bbb;
+  }
+
+  .lz-video-play {
+    width: 100%;
+    padding: 9px;
+    background: #f5c542;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #lz-player-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.94);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .lz-player-box {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+  }
+
+  .lz-player-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    background: #000;
+  }
+
+  #lz-player-close {
+    display: block;
+    margin: 0 0 10px auto;
+    background: #f5c542;
+    color: #111;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .lz-admin-post {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin: 8px 0;
+    background: #202020;
+    border-radius: 6px;
+  }
+
+  .lz-admin-post span {
+    overflow-wrap: anywhere;
+  }
+</style>
+
+<!-- Admin controls -->
+<div id="lz-admin-controls">
+  <span id="lz-admin-badge" class="lz-admin-badge">
+    ADMIN
+  </span>
+
+  <button
+    id="lz-admin-open"
+    class="lz-admin-open"
+    type="button">
+    Open Admin Dashboard
+  </button>
+</div>
+
+<!-- Admin dashboard -->
+<section id="lz-admin-panel">
+  <h2>LIT ZURA Admin Dashboard</h2>
+  <p>Publish videos to your LIT ZURA video grid.</p>
+
+  <label for="lz-video-title">Video title</label>
+  <input
+    id="lz-video-title"
+    class="lz-admin-input"
+    type="text"
+    placeholder="Enter video title">
+
+  <label for="lz-video-genre">Genre / Category</label>
+  <input
+    id="lz-video-genre"
+    class="lz-admin-input"
+    type="text"
+    placeholder="Action, Fantasy, Anime, etc.">
+
+  <label for="lz-video-image">Cover image URL</label>
+  <input
+    id="lz-video-image"
+    class="lz-admin-input"
+    type="url"
+    placeholder="https://example.com/cover.jpg">
+
+  <label for="lz-video-url">YouTube or Rumble video URL</label>
+  <input
+    id="lz-video-url"
+    class="lz-admin-input"
+    type="url"
+    placeholder="Paste YouTube or Rumble URL">
+
+  <button
+    id="lz-admin-publish"
+    class="lz-admin-publish"
+    type="button">
+    Publish Video
+  </button>
+
+  <p id="lz-admin-message" role="status"></p>
+
+  <h3>Published Videos</h3>
+  <div id="lz-admin-post-list">
+    Loading videos...
+  </div>
+</section>
+
+<!-- Public video grid -->
+<h2>Live Videos</h2>
+
+<div id="lz-live-grid">
+  Loading videos...
+</div>
+
+<!-- Video player -->
+<div id="lz-player-modal">
+  <div class="lz-player-box">
+    <button id="lz-player-close" type="button">
+      Close Player ✕
+    </button>
+
+    <iframe
+      id="lz-player-frame"
+      src="about:blank"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<script type="module">
+  import { getApp } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+    getAuth,
+    onAuthStateChanged
+  } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    deleteDoc,
+    doc,
+    query,
+    orderBy,
+    serverTimestamp
+  } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  // Reuse existing Firebase app from Google Login.
+  const app = getApp();
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ADMIN EMAIL
+  const ADMIN_EMAIL = "editstation6767@gmail.com";
+
+  const POSTS = "anime_posts";
+
+  const badge = document.getElementById("lz-admin-badge");
+  const adminButton = document.getElementById("lz-admin-open");
+  const adminPanel = document.getElementById("lz-admin-panel");
+  const message = document.getElementById("lz-admin-message");
+  const publicGrid = document.getElementById("lz-live-grid");
+  const adminList = document.getElementById("lz-admin-post-list");
+
+  let currentUserIsAdmin = false;
+
+  function showMessage(text) {
+    message.textContent = text;
+  }
+
+  function safeText(value) {
+    return typeof value === "string" ? value : "";
+  }
+
+  // Convert supported video URLs into embed URLs.
+  function getEmbedUrl(rawUrl) {
+    let url;
+
+    try {
+      url = new URL(rawUrl);
+    } catch {
+      throw new Error("Please enter a valid video URL.");
+    }
+
+    const host = url.hostname.toLowerCase();
+
+    if (
+      host === "youtube.com" ||
+      host === "www.youtube.com" ||
+      host === "m.youtube.com"
+    ) {
+      const id = url.searchParams.get("v");
+
+      if (id) {
+        return "https://www.youtube.com/embed/" +
+          encodeURIComponent(id);
+      }
+
+      const match = url.pathname.match(
+        /^\/(embed|shorts)\/([a-zA-Z0-9_-]+)/
+      );
+
+      if (match) {
+        return "https://www.youtube.com/embed/" + match[2];
+      }
+    }
+
+    if (host === "youtu.be") {
+      const id = url.pathname.split("/").filter(Boolean)[0];
+
+      if (id) {
+        return "https://www.youtube.com/embed/" +
+          encodeURIComponent(id);
+      }
+    }
+
+    if (
+      host === "rumble.com" ||
+      host === "www.rumble.com"
+    ) {
+      if (url.pathname.startsWith("/embed/")) {
+        return url.href;
+      }
+
+      const match = url.pathname.match(/\/v([a-zA-Z0-9]+)/i);
+
+      if (match) {
+        return "https://rumble.com/embed/" + match[1] + "/";
+      }
+
+      throw new Error(
+        "Please use a Rumble embed URL or a Rumble video URL with a video ID."
+      );
+    }
+
+    throw new Error("Only YouTube and Rumble URLs are supported.");
+  }
+
+  // Open video player.
+  function openPlayer(videoUrl) {
+    const modal = document.getElementById("lz-player-modal");
+    const frame = document.getElementById("lz-player-frame");
+
+    frame.src = videoUrl;
+    modal.style.display = "flex";
+  }
+
+  // Close video player.
+  function closePlayer() {
+    const modal = document.getElementById("lz-player-modal");
+    const frame = document.getElementById("lz-player-frame");
+
+    modal.style.display = "none";
+    frame.src = "about:blank";
+  }
+
+  document
+    .getElementById("lz-player-close")
+    .addEventListener("click", closePlayer);
+
+  document
+    .getElementById("lz-player-modal")
+    .addEventListener("click", event => {
+      if (event.target.id === "lz-player-modal") {
+        closePlayer();
+      }
+    });
+
+  // Toggle admin dashboard.
+  adminButton.addEventListener("click", () => {
+    adminPanel.style.display =
+      adminPanel.style.display === "block" ? "none" : "block";
+  });
+
+  // Create video card safely.
+  function createVideoCard(video) {
+    const card = document.createElement("article");
+    card.className = "lz-video-card";
+
+    const image = document.createElement("img");
+    image.src = safeText(video.image);
+    image.alt = safeText(video.title);
+    image.loading = "lazy";
+
+    image.onerror = () => {
+      image.removeAttribute("src");
+    };
+
+    const info = document.createElement("div");
+    info.className = "lz-video-info";
+
+    const title = document.createElement("h4");
+    title.textContent = safeText(video.title);
+
+    const genre = document.createElement("p");
+    genre.textContent = safeText(video.genre);
+
+    const play = document.createElement("button");
+    play.className = "lz-video-play";
+    play.type = "button";
+    play.textContent = "Watch Now";
+
+    play.addEventListener("click", () => {
+      openPlayer(video.videoUrl);
+    });
+
+    info.append(title, genre);
+    card.append(image, info, play);
+
+    return card;
+  }
+
+  // Load published videos.
+  async function loadVideos() {
+    publicGrid.textContent = "Loading videos...";
+    adminList.textContent = "Loading videos...";
+
+    try {
+      const postsQuery = query(
+        collection(db, POSTS),
+        orderBy("createdAt", "desc")
+      );
+
+      const snapshot = await getDocs(postsQuery);
+
+      publicGrid.replaceChildren();
+      adminList.replaceChildren();
+
+      if (snapshot.empty) {
+        publicGrid.textContent = "No videos published yet.";
+        adminList.textContent = "No published videos.";
+        return;
+      }
+
+      snapshot.forEach(documentSnapshot => {
+        const video = {
+          id: documentSnapshot.id,
+          ...documentSnapshot.data()
+        };
+
+        publicGrid.appendChild(createVideoCard(video));
+
+        if (currentUserIsAdmin) {
+          const row = document.createElement("div");
+          row.className = "lz-admin-post";
+
+          const title = document.createElement("span");
+          title.textContent =
+            safeText(video.title) || "Untitled video";
+
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "lz-admin-delete";
+          deleteButton.type = "button";
+          deleteButton.textContent = "Delete";
+
+          deleteButton.addEventListener("click", async () => {
+            const confirmed = window.confirm(
+              "Are you sure you want to delete this video?"
+            );
+
+            if (!confirmed) return;
+
+            try {
+              await deleteDoc(doc(db, POSTS, video.id));
+              showMessage("Video deleted successfully.");
+              await loadVideos();
+            } catch (error) {
+              console.error(error);
+              showMessage(
+                "Could not delete video. Check Firestore rules."
+              );
+            }
+          });
+
+          row.append(title, deleteButton);
+          adminList.appendChild(row);
+        }
+      });
+
+    } catch (error) {
+      console.error("Video loading error:", error);
+
+      publicGrid.textContent =
+        "Could not load videos. Check Firestore setup and rules.";
+
+      adminList.textContent =
+        "Could not load the admin video list.";
+    }
+  }
+
+  // Publish a video.
+  async function adminAddAnime() {
+    if (!currentUserIsAdmin) {
+      showMessage("Admin access required.");
+      return;
+    }
+
+    const title = document
+      .getElementById("lz-video-title")
+      .value.trim();
+
+    const genre = document
+      .getElementById("lz-video-genre")
+      .value.trim();
+
+    const image = document
+      .getElementById("lz-video-image")
+      .value.trim();
+
+    const rawVideoUrl = document
+      .getElementById("lz-video-url")
+      .value.trim();
+
+    if (!title || !genre || !image || !rawVideoUrl) {
+      showMessage("Please fill in all four fields.");
+      return;
+    }
+
+    let videoUrl;
+
+    try {
+      const imageUrl = new URL(image);
+
+      if (!["http:", "https:"].includes(imageUrl.protocol)) {
+        throw new Error("Please enter a valid cover image URL.");
+      }
+
+      videoUrl = getEmbedUrl(rawVideoUrl);
+
+    } catch (error) {
+      showMessage(
+        error.message || "Please enter a valid cover image URL."
+      );
+      return;
+    }
+
+    const publishButton =
+      document.getElementById("lz-admin-publish");
+
+    publishButton.disabled = true;
+    showMessage("Publishing video...");
+
+    try {
+      await addDoc(collection(db, POSTS), {
+        title,
+        genre,
+        image,
+        videoUrl,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("lz-video-title").value = "";
+      document.getElementById("lz-video-genre").value = "";
+      document.getElementById("lz-video-image").value = "";
+      document.getElementById("lz-video-url").value = "";
+
+      showMessage("Video published successfully!");
+
+      await loadVideos();
+
+    } catch (error) {
+      console.error("Publishing error:", error);
+
+      showMessage(
+        "Publishing failed. Check your Firestore rules."
+      );
+
+    } finally {
+      publishButton.disabled = false;
+    }
+  }
+
+  document
+    .getElementById("lz-admin-publish")
+    .addEventListener("click", adminAddAnime);
+
+  // Check signed-in user and show admin controls.
+  onAuthStateChanged(auth, async user => {
+    currentUserIsAdmin = Boolean(
+      user &&
+      user.email &&
+      user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+    );
+
+    badge.style.display =
+      currentUserIsAdmin ? "inline-block" : "none";
+
+    adminButton.style.display =
+      currentUserIsAdmin ? "inline-block" : "none";
+
+    if (!currentUserIsAdmin) {
+      adminPanel.style.display = "none";
+    }
+
+    await loadVideos();
+  });
+</script>
+
+<!-- END OF LIT ZURA ADMIN DASHBOARD -->
+
 </body>
 </html>
 

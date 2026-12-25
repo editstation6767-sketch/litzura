@@ -1470,6 +1470,7 @@ document.addEventListener("keydown", event => {
   // Convert supported video URLs into embed URLs.
   function getEmbedUrl(rawUrl) {
     let url;
+if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawUrl.trim())) return rawUrl.trim();
 
     try {
       url = new URL(rawUrl);
@@ -1792,6 +1793,138 @@ document.addEventListener("keydown", event => {
 </script>
 
 <!-- END OF LIT ZURA ADMIN DASHBOARD -->
+<!-- =========================================================
+     LIT ZURA — CUSTOM HTML5 MP4 + EMBED PLAYER UPGRADE
+========================================================= -->
+<style>
+  #lz-player-modal {
+    display: none; position: fixed; inset: 0; z-index: 99999;
+    background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .lz-player-box {
+    width: 100%; max-width: 900px; background: #0d0d0d;
+    border: 1px solid #d4af37; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 20px 60px #000;
+  }
+  .lz-player-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; background: #141414; color: #f5c542;
+    font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;
+  }
+  #lz-player-close {
+    background: #f5c542; color: #111; border: none; padding: 6px 12px;
+    border-radius: 5px; font-weight: bold; cursor: pointer;
+  }
+  .lz-media-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+  }
+  #lz-custom-video, #lz-player-frame {
+    width: 100%; height: 100%; border: none; display: none;
+  }
+  .lz-controls {
+    display: none; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 12px; background: #141414; border-top: 1px solid #2b2b2b;
+    color: #fff; font-family: Arial, sans-serif; font-size: 12px;
+  }
+  .lz-ctrl-btn {
+    background: #222; color: #f5c542; border: 1px solid #444; border-radius: 6px;
+    padding: 6px 10px; font-weight: bold; cursor: pointer;
+  }
+  #lz-seek { flex: 1; accent-color: #f5c542; cursor: pointer; min-width: 80px; }
+</style>
+
+<script>
+  // Upgrade existing player modal with custom MP4 controls
+  (function() {
+    const oldModal = document.getElementById("lz-player-modal");
+    if (!oldModal) return;
+
+    oldModal.innerHTML = `
+      <div class="lz-player-box">
+        <div class="lz-player-top">
+          <span id="lz-player-now">♛ LIT ZURA PLAYER</span>
+          <button id="lz-player-close" type="button">Close ✕</button>
+        </div>
+        <div class="lz-media-wrap">
+          <video id="lz-custom-video" playsinline></video>
+          <iframe id="lz-player-frame" src="about:blank" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div id="lz-custom-controls" class="lz-controls">
+          <button id="lz-play-pause" class="lz-ctrl-btn" type="button">▶</button>
+          <button id="lz-skip-back" class="lz-ctrl-btn" type="button">-10s</button>
+          <button id="lz-skip-fwd" class="lz-ctrl-btn" type="button">+10s</button>
+          <input id="lz-seek" type="range" min="0" max="100" value="0">
+          <span id="lz-time">0:00 / 0:00</span>
+          <button id="lz-speed" class="lz-ctrl-btn" type="button">1x</button>
+          <button id="lz-fullscreen" class="lz-ctrl-btn" type="button">⛶</button>
+        </div>
+      </div>
+    `;
+
+    const videoEl = document.getElementById("lz-custom-video");
+    const frameEl = document.getElementById("lz-player-frame");
+    const controlsEl = document.getElementById("lz-custom-controls");
+    const playBtn = document.getElementById("lz-play-pause");
+    const seekEl = document.getElementById("lz-seek");
+    const timeEl = document.getElementById("lz-time");
+    const speedBtn = document.getElementById("lz-speed");
+    const speeds = [1, 1.25, 1.5, 2];
+    let speedIdx = 0;
+
+    function fmt(s) {
+      if (isNaN(s)) return "0:00";
+      return Math.floor(s / 60) + ":" + Math.floor(s % 60).toString().padStart(2, "0");
+    }
+
+    // Intercept iframe src changes so .mp4 links play in the custom HTML5 player
+    const observer = new MutationObserver(() => {
+      const src = frameEl.getAttribute("src") || "";
+      if (src && src !== "about:blank" && /\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) {
+        frameEl.style.display = "none";
+        frameEl.src = "about:blank";
+        videoEl.style.display = "block";
+        controlsEl.style.display = "flex";
+        videoEl.src = src;
+        videoEl.play();
+        playBtn.textContent = "❚❚";
+      } else if (src && src !== "about:blank") {
+        videoEl.pause();
+        videoEl.style.display = "none";
+        controlsEl.style.display = "none";
+        frameEl.style.display = "block";
+      }
+    });
+    observer.observe(frameEl, { attributes: true, attributeFilter: ["src"] });
+
+    playBtn.onclick = () => {
+      if (videoEl.paused) { videoEl.play(); playBtn.textContent = "❚❚"; }
+      else { videoEl.pause(); playBtn.textContent = "▶"; }
+    };
+    videoEl.onclick = () => playBtn.click();
+    document.getElementById("lz-skip-back").onclick = () => { videoEl.currentTime = Math.max(0, videoEl.currentTime - 10); };
+    document.getElementById("lz-skip-fwd").onclick = () => { videoEl.currentTime = Math.min(videoEl.duration, videoEl.currentTime + 10); };
+    videoEl.ontimeupdate = () => {
+      seekEl.value = (videoEl.currentTime / videoEl.duration) * 100 || 0;
+      timeEl.textContent = `${fmt(videoEl.currentTime)} / ${fmt(videoEl.duration)}`;
+    };
+    seekEl.oninput = () => { videoEl.currentTime = (seekEl.value / 100) * videoEl.duration; };
+    speedBtn.onclick = () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      videoEl.playbackRate = speeds[speedIdx];
+      speedBtn.textContent = speeds[speedIdx] + "x";
+    };
+    document.getElementById("lz-fullscreen").onclick = () => {
+      if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+    };
+    document.getElementById("lz-player-close").onclick = () => {
+      oldModal.style.display = "none";
+      videoEl.pause();
+      videoEl.src = "";
+      frameEl.src = "about:blank";
+    };
+  })();
+</script>
 
 </body>
 </html>

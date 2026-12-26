@@ -210,7 +210,22 @@ body {
     <div class="admin-grid">
       <label>Anime title<input id="newAnimeTitle" class="field"></label>
       <label>Genre<input id="newAnimeGenre" class="field" placeholder="Romance, Action..."></label>
-      <label class="wide">Cover image URL<input id="newAnimeCover" class="field"></label>
+      <label class="wide">
+  Anime Cover Image
+  <input
+    id="newAnimeCoverFile"
+    class="field"
+    type="file"
+    accept="image/*"
+    onchange="previewAnimeCover(event)">
+</label>
+
+<div class="wide" style="text-align:center">
+  <img
+    id="newAnimeCoverPreview"
+    style="display:none;width:140px;border-radius:10px;margin-top:10px"
+    alt="Anime cover preview">
+</div>
       <label class="wide">Description<textarea id="newAnimeDescription" class="field"></textarea></label>
       <label><input id="newAnimePopular" type="checkbox"> Popular</label>
       <label><input id="newAnimeTrending" type="checkbox"> Trending</label>
@@ -392,6 +407,7 @@ const ADMIN_EMAIL = "editstation6767@gmail.com";
 let currentUser = null;
 let isAdmin = false;
 let animeList = [];
+let selectedAnimeCover = null;
 let currentEpisodes = [];
 let currentEpisodeIndex = -1;
 let currentAnime = null;
@@ -578,8 +594,16 @@ window.openAnime = async function(id) {
 
   currentAnime = anime;
   currentEpisodes = [];
-
   $("animeDetail").innerHTML = `
+    ${
+      anime.coverUrl
+      ? `<img
+          src="${esc(anime.coverUrl)}"
+          alt="${esc(anime.title)}"
+          style="width:180px;max-width:100%;border-radius:12px;margin-bottom:15px">
+        `
+      : ""
+    }
     <h2 class="section-title">${esc(anime.title)}</h2>
     <p class="muted">${esc(anime.genre || "Anime")}</p>
     <p>${esc(anime.description || "")}</p>
@@ -1071,6 +1095,31 @@ onAuthStateChanged(auth, async user => {
   await loadAnime();
 });
 
+window.previewAnimeCover = function(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    adminMessage("Please select an image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    adminMessage("Image must be smaller than 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  selectedAnimeCover = file;
+
+  $("newAnimeCoverPreview").src =
+    URL.createObjectURL(file);
+
+  $("newAnimeCoverPreview").style.display = "inline-block";
+};
+
+
 window.addAnime = async function() {
   if (!isAdmin) {
     adminMessage("Admin login required.");
@@ -1079,7 +1128,6 @@ window.addAnime = async function() {
 
   const title = $("newAnimeTitle").value.trim();
   const genre = $("newAnimeGenre").value.trim();
-  const coverUrl = $("newAnimeCover").value.trim();
   const description =
     $("newAnimeDescription").value.trim();
 
@@ -1088,12 +1136,53 @@ window.addAnime = async function() {
     return;
   }
 
-  if (coverUrl && !coverUrl.startsWith("https://")) {
-    adminMessage("Cover URL must begin with https://");
+  if (!selectedAnimeCover) {
+    adminMessage("Please choose an anime cover from your gallery.");
     return;
   }
 
   try {
+    adminMessage("Preparing anime cover...");
+
+    const coverUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const img = new Image();
+
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+
+          const scale = Math.min(
+            400 / img.width,
+            600 / img.height,
+            1
+          );
+
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+
+          const ctx = canvas.getContext("2d");
+
+          ctx.drawImage(
+            img,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+          );
+
+          resolve(canvas.toDataURL("image/jpeg", 0.65));
+        };
+
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+
+      reader.onerror = reject;
+      reader.readAsDataURL(selectedAnimeCover);
+    });
+
     await addDoc(collection(db, "anime_catalog"), {
       title,
       genre,
@@ -1106,10 +1195,14 @@ window.addAnime = async function() {
 
     $("newAnimeTitle").value = "";
     $("newAnimeGenre").value = "";
-    $("newAnimeCover").value = "";
+    $("newAnimeCoverFile").value = "";
     $("newAnimeDescription").value = "";
     $("newAnimePopular").checked = false;
     $("newAnimeTrending").checked = false;
+
+    $("newAnimeCoverPreview").style.display = "none";
+
+    selectedAnimeCover = null;
 
     adminMessage("Anime added successfully!");
     await loadAnime();

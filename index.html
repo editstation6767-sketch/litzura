@@ -129,6 +129,13 @@ body {
 
 <header class="topbar">
   <div class="logo">LIT <span>ZURA</span></div>
+
+  <button
+    id="accountButton"
+    class="ghost"
+    onclick="openProfile()">
+    ♙ Account
+  </button>
 </header>
 
 <main>
@@ -238,6 +245,66 @@ body {
   <button onclick="showPage('membership')">♛<span>Membership</span></button>
   <button onclick="showPage('about')">ⓘ<span>About Us</span></button>
 </nav>
+  <div id="profileModal" class="modal">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <h2>Your Profile</h2>
+      <button class="close" onclick="closeProfile()">×</button>
+    </div>
+
+    <div style="text-align:center;padding:15px">
+
+      <img
+        id="profilePreview"
+        src="https://placehold.co/120x120/151515/f5c542?text=USER"
+        alt="Profile photo"
+        style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid #f5c542">
+
+      <br><br>
+
+      <input
+        id="profilePhotoInput"
+        type="file"
+        accept="image/*"
+        hidden
+        onchange="previewProfilePhoto(event)">
+
+      <button
+        class="gold-btn"
+        onclick="document.getElementById('profilePhotoInput').click()">
+        Choose from Gallery
+      </button>
+
+    </div>
+
+    <label>Display Name</label>
+    <input
+      id="profileName"
+      class="field"
+      placeholder="Enter your name">
+
+    <p class="muted">Google Account Email</p>
+    <p id="profileEmail"></p>
+
+    <button
+      class="gold-btn"
+      style="width:100%;margin-top:12px"
+      onclick="saveProfile()">
+      Save Profile
+    </button>
+
+    <button
+      class="ghost"
+      style="width:100%;margin-top:10px"
+      onclick="logoutGoogle()">
+      Sign Out
+    </button>
+
+    <p id="profileMessage" class="message"></p>
+
+  </div>
+  </div>
 <div id="authModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><h2>Account Login</h2><button class="close" onclick="closeAuth()">×</button></div>
@@ -291,11 +358,13 @@ import {
   getDocs,
   doc,
   deleteDoc,
+  getDoc,
+  setDoc,
   serverTimestamp,
   query,
   orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
+  
 const firebaseConfig = {
   apiKey: "AIzaSyBH-Wmw2H3EsTDPyWWPTqQsu4R8joKNHXE",
   authDomain: "litzura.firebaseapp.com",
@@ -312,8 +381,8 @@ const app = getApps().length
 
 const auth = getAuth(app);
 const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
 
+const provider = new GoogleAuthProvider();
 provider.setCustomParameters({
   prompt: "select_account"
 });
@@ -326,7 +395,12 @@ let animeList = [];
 let currentEpisodes = [];
 let currentEpisodeIndex = -1;
 let currentAnime = null;
+let userProfile = {
+  displayName: "",
+  photoURL: ""
+};
 
+let selectedProfilePhoto = null;
 const $ = id => document.getElementById(id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
@@ -758,7 +832,171 @@ function refreshAdminSelects() {
 
   renderAdminAnime();
 }
+async function loadUserProfile() {
+  if (!currentUser) return;
 
+  try {
+    const profileRef = doc(db, "users", currentUser.uid);
+    const profileSnap = await getDoc(profileRef);
+
+    userProfile = {
+      displayName: currentUser.displayName || "",
+      photoURL: currentUser.photoURL || ""
+    };
+
+    if (profileSnap.exists()) {
+      userProfile = {
+        ...userProfile,
+        ...profileSnap.data()
+      };
+    }
+
+    $("accountButton").textContent =
+      "♙ " + (userProfile.displayName || "Account");
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+  }
+}
+
+window.openProfile = function() {
+  if (!currentUser) {
+    window.openAuth();
+    return;
+  }
+
+  $("profileName").value = userProfile.displayName || "";
+  $("profileEmail").textContent = currentUser.email || "";
+
+  $("profilePreview").src =
+    userProfile.photoURL ||
+    "https://placehold.co/120x120/151515/f5c542?text=USER";
+
+  $("profileMessage").textContent = "";
+  $("profileModal").classList.add("open");
+};
+
+window.closeProfile = function() {
+  $("profileModal").classList.remove("open");
+};
+
+window.previewProfilePhoto = function(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image must be smaller than 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  selectedProfilePhoto = file;
+
+  $("profilePreview").src = URL.createObjectURL(file);
+  $("profileMessage").textContent = "Photo selected!";
+};
+
+window.saveProfile = async function() {
+  if (!currentUser) return;
+
+  const name = $("profileName").value.trim();
+
+  if (!name) {
+    $("profileMessage").textContent = "Please enter your name.";
+    return;
+  }
+
+  if (name.length > 50) {
+    $("profileMessage").textContent = "Name must be 50 characters or less.";
+    return;
+  }
+
+  try {
+    $("profileMessage").textContent = "Saving profile...";
+
+    let photoURL = userProfile.photoURL || "";
+
+    if (selectedProfilePhoto) {
+      photoURL = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const img = new Image();
+
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const size = 300;
+
+            canvas.width = size;
+            canvas.height = size;
+
+            const ctx = canvas.getContext("2d");
+
+            const scale = Math.min(
+              size / img.width,
+              size / img.height
+            );
+
+            const width = img.width * scale;
+            const height = img.height * scale;
+
+            ctx.drawImage(
+              img,
+              (size - width) / 2,
+              (size - height) / 2,
+              width,
+              height
+            );
+
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+
+        reader.onerror = reject;
+        reader.readAsDataURL(selectedProfilePhoto);
+      });
+    }
+
+    await setDoc(
+      doc(db, "users", currentUser.uid),
+      {
+        displayName: name,
+        photoURL: photoURL,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    userProfile = {
+      displayName: name,
+      photoURL: photoURL
+    };
+
+    selectedProfilePhoto = null;
+
+    $("accountButton").textContent = "♙ " + name;
+    $("profilePreview").src = photoURL ||
+      "https://placehold.co/120x120/151515/f5c542?text=USER";
+
+    $("profileMessage").textContent =
+      "Profile saved successfully!";
+
+  } catch (error) {
+    console.error("Profile save error:", error);
+
+    $("profileMessage").textContent =
+      "Could not save profile: " + error.message;
+  }
+};
 window.openAuth = function() {
   $("authModal").classList.add("open");
 };
@@ -795,6 +1033,7 @@ window.logoutGoogle = async function() {
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
+
   isAdmin = !!user &&
     user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
@@ -815,6 +1054,18 @@ onAuthStateChanged(auth, async user => {
 
   if (user) {
     closeAuth();
+    await loadUserProfile();
+  } else {
+    userProfile = {
+      displayName: "",
+      photoURL: ""
+    };
+
+    selectedProfilePhoto = null;
+
+    $("accountButton").textContent = "♙ Account";
+    $("profileModal").classList.remove("open");
+    $("profilePhotoInput").value = "";
   }
 
   await loadAnime();

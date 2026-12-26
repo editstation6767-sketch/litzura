@@ -3,964 +3,277 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>LIT ZURA | Anime Beyond Limits</title>
 
 <style>
-:root {
-  --bg:#080808;
-  --panel:#141414;
-  --gold:#f5c542;
-  --text:#f5f5f5;
-  --muted:#aaa;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 6%;
-  background:#101010;
-  border-bottom:1px solid #292929;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-}
+:root{--bg:#080808;--panel:#151515;--gold:#f5c542;--text:#fff;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:#111;border-bottom:1px solid #594515;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--gold)}
-nav a{
-  color:white;
-  text-decoration:none;
-  margin-left:18px;
-  font-size:14px;
-}
-nav a:hover{color:var(--gold)}
-.hero{
-  min-height:480px;
-  padding:90px 7%;
-  display:flex;
-  align-items:center;
-  background:radial-gradient(
-    ellipse at 80% 40%,
-    #59420d 0%,#17120a 30%,#080808 70%
-  );
-}
-.hero-content{max-width:650px}
-.tag{
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:12px;
-}
-h1{
-  font-size:clamp(42px,8vw,76px);
-  line-height:1.05;
-  margin:18px 0;
-}
-h1 span,.section-title span{color:var(--gold)}
-.hero p{
-  color:#ccc;
-  max-width:480px;
-  margin-bottom:25px;
-}
-.btn{
-  display:inline-block;
-  background:var(--gold);
-  color:#080808;
-  padding:12px 23px;
-  border-radius:4px;
-  text-decoration:none;
-  font-weight:bold;
-  border:0;
-  cursor:pointer;
-}
-.btn.secondary{
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  margin-left:8px;
-}
-section{padding:55px 6%}
-.section-title{font-size:27px;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:25px}
-.controls{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:20px 0;
-}
-input,select{
-  background:#171717;
-  color:white;
-  border:1px solid #444;
-  padding:12px;
-  border-radius:5px;
-  min-width:0;
-}
-input{flex:1;min-width:180px}
-select{cursor:pointer}
-.watch-filter{
-  background:#171717;
-  color:var(--gold);
-  border:1px solid #66521b;
-  padding:12px 16px;
-  border-radius:5px;
-  cursor:pointer;
-}
-.watch-filter.active{
-  background:var(--gold);
-  color:#080808;
-}
-.results{
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:15px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
-  gap:18px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid #292929;
-  border-radius:8px;
-  overflow:hidden;
-  transition:.2s;
-}
-.card:hover{
-  transform:translateY(-5px);
-  border-color:var(--gold);
-}
-.poster{
-  height:190px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:15px;
-  font-size:24px;
-  font-weight:bold;
-  color:var(--gold);
-  background:linear-gradient(145deg,#30240b,#111);
-}
-.card:nth-child(2n) .poster{
-  background:linear-gradient(145deg,#15252a,#101010);
-}
-.card:nth-child(3n) .poster{
-  background:linear-gradient(145deg,#351515,#101010);
-}
-.info{padding:14px}
-.info h3{font-size:16px;margin-bottom:5px}
-.info p{font-size:12px;color:var(--muted)}
-.status{
-  color:var(--gold)!important;
-  margin-top:8px;
-}
-.card-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-.details,.save{
-  background:none;
-  color:var(--gold);
-  border:1px solid #66521b;
-  padding:7px 10px;
-  border-radius:4px;
-  cursor:pointer;
-  font-size:12px;
-}
-.save.saved{
-  background:var(--gold);
-  color:#080808;
-}
-.empty{
-  padding:30px;
-  color:var(--muted);
-  text-align:center;
-  border:1px dashed #444;
-  border-radius:8px;
-}
-.plans{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:25px;
-}
-.plan{
-  background:var(--panel);
-  padding:25px;
-  border:1px solid #383838;
-  border-radius:8px;
-}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.gold-btn{background:var(--gold);color:#080808;border:0;border-radius:6px;padding:10px 13px;font-weight:bold}
+.ghost{background:#191919;color:var(--gold);border:1px solid #66521b;border-radius:6px;padding:9px 12px}
+.page{display:none;padding:28px 5%;min-height:65vh}
+.page.active{display:block}
+.hero{padding:65px 7%;min-height:340px;background:radial-gradient(ellipse at 80% 40%,#59420d,#17120a 35%,#080808 75%);display:flex;align-items:center}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:12px 0}
+.hero h1 span,.section-title span{color:var(--gold)}
+.hero p{color:#ccc;max-width:500px}
+.tag{color:var(--gold);letter-spacing:3px;font-size:12px}
+.section{margin:28px 0 40px}
+.section-title{font-size:24px;margin:0 0 8px}
+.sub,.muted{color:var(--muted)}
+.anime-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.anime-card{background:var(--panel);border:1px solid #333;border-radius:8px;overflow:hidden}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222;display:block}
+.cover-fallback{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:12px;color:var(--gold);font-weight:bold;background:#211b0e}
+.anime-info{padding:10px}
+.anime-info h3{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}
+.small-btn{background:#191919;color:var(--gold);border:1px solid #66521b;border-radius:5px;padding:7px 9px;margin-top:7px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.field{width:100%;min-width:0;padding:11px;background:#191919;color:white;border:1px solid #555;border-radius:6px}
+.controls .field{flex:1;min-width:130px}
+.empty,.note{padding:20px;border:1px dashed #594515;border-radius:8px;color:var(--muted);text-align:center}
+.detail-head{display:flex;gap:15px;margin:20px 0;align-items:flex-start}
+.detail-cover{width:115px;aspect-ratio:3/4;object-fit:cover;background:#222;border-radius:7px}
+.season{background:var(--panel);border:1px solid #594515;border-radius:8px;margin:13px 0;padding:12px}
+.season-head{color:var(--gold);font-weight:bold;margin-bottom:10px}
+.episode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.episode-btn{background:#222;color:white;border:1px solid #444;border-radius:5px;padding:10px;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan{background:var(--panel);border:1px solid #444;border-radius:8px;padding:18px}
 .plan.featured{border-color:var(--gold)}
-.price{
-  font-size:30px;
-  color:var(--gold);
-  margin:12px 0;
-}
-.plan p{color:var(--muted);margin-bottom:15px}
-.note{
-  background:#17130a;
-  border-left:3px solid var(--gold);
-  padding:16px;
-  margin-top:22px;
-  color:#ddd;
-}
-footer{
-  padding:30px 6%;
-  text-align:center;
-  border-top:1px solid #292929;
-  color:var(--muted);
-}
+.price{font-size:24px;color:var(--gold)}
+footer{padding:30px 5%;text-align:center;border-top:1px solid #333;color:#aaa}
 footer strong{color:var(--gold)}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000d;
-  z-index:30;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+.admin-panel{display:none;text-align:left;background:#111;border:1px solid var(--gold);border-radius:9px;padding:16px;margin-top:18px}
+.admin-panel.open{display:block}
+.admin-panel h2,.admin-panel h3{color:var(--gold)}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-grid label{font-size:13px;color:#ddd}
+.admin-grid input,.admin-grid textarea,.admin-grid select{margin-top:5px}
+.wide{grid-column:1/-1}
+.message{color:var(--gold);min-height:22px}
+.hidden{display:none!important}
+.modal,.player-modal{display:none;position:fixed;inset:0;background:#000e;z-index:200;align-items:center;justify-content:center;padding:12px}
+.modal.open,.player-modal.open{display:flex}
+.modal-box,.player-shell{width:min(650px,100%);max-height:92vh;overflow:auto;background:#151515;border:1px solid var(--gold);border-radius:9px;padding:16px}
+.modal-head,.player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.close{background:none;border:0;color:white;font-size:26px}
+.media{aspect-ratio:16/9;background:#000;margin-top:10px}
+.media video,.media iframe{width:100%;height:100%;border:0;display:block}
+.player-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.player-bottom button{background:#222;color:var(--gold);border:1px solid #555;padding:9px;border-radius:5px}
+.admin-post{display:flex;justify-content:space-between;gap:10px;background:#222;padding:9px;margin:7px 0}
+@media(max-width:560px){
+.topbar{flex-direction:column;align-items:stretch}
+.nav{display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{font-size:11px;padding:9px 3px}
+.hero{padding:45px 5%;min-height:300px}
+.page{padding:22px 4%}
+.admin-grid,.plans{grid-template-columns:1fr}
+.episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+} 
+  @media(max-width:560px){
+  .topbar{flex-direction:column;align-items:stretch}
+  .hero{padding:45px 5%;min-height:300px}
+  .page{padding:22px 4%}
+  .admin-grid,.plans{grid-template-columns:1fr}
+  .episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.modal-box{
-  background:#171717;
-  border:1px solid var(--gold);
-  padding:25px;
-  border-radius:9px;
-  max-width:450px;
-  width:100%;
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #080808;
+  border-top: 1px solid #c9a227;
+  padding: 8px 4px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
 }
-.close{
-  float:right;
-  background:none;
-  color:white;
-  border:0;
-  font-size:25px;
-  cursor:pointer;
+
+.bottom-nav button {
+  background: transparent;
+  border: none;
+  color: #c9a227;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 2px;
 }
-button:focus-visible,a:focus-visible,
-input:focus-visible,select:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
+
+.bottom-nav button span {
+  font-size: 11px;
 }
-@media(max-width:600px){
-  header{
-    padding:14px 5%;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  nav{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-  }
-  nav a{margin:0;font-size:12px}
-  .hero{min-height:420px;padding:65px 6%}
-  section{padding:42px 5%}
-  .poster{height:165px}
-  .controls>*{width:100%}
+
+body {
+  padding-bottom: 75px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="topbar">
   <div class="logo">LIT <span>ZURA</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#free">Free Anime</a>
-    <a href="#membership">Membership</a>
-  </nav>
 </header>
 
 <main>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO A NEW WORLD</div>
-    <h1>ANIME.<br><span>BEYOND LIMITS.</span></h1>
-    <p>
-      Discover original anime concepts, unforgettable
-      worlds and stories waiting to come alive.
-    </p>
-    <a class="btn" href="#explore">Explore Anime</a>
-    <a class="btn secondary" href="#membership">Membership</a>
+<section id="homePage" class="page active">
+  <div class="hero">
+    <div>
+      <div class="tag">WELCOME TO A NEW WORLD</div>
+      <h1>ANIME.<br><span>BEYOND LIMITS.</span></h1>
+      <p>Discover unforgettable worlds and stories waiting to come alive.</p>
+      <button class="gold-btn" onclick="showPage('search')">Explore Anime</button>
+    </div>
+  </div>
+  <div id="homeSections"></div>
+  <div class="section">
+    <h2 class="section-title">Continue <span>Watching</span></h2>
+    <div id="continueGrid" class="anime-grid"></div>
   </div>
 </section>
 
-<section id="explore">
-  <h2 class="section-title">
-    Explore <span>Universe</span>
-  </h2>
-  <p class="sub">Discover the worlds of LIT ZURA.</p>
-
+<section id="searchPage" class="page">
+  <h2 class="section-title">Search <span>Anime</span></h2>
   <div class="controls">
-    <input
-      id="search"
-      type="search"
-      placeholder="Search anime or story..."
-      oninput="filterAnime()"
-    >
-
-    <select id="genre" onchange="filterAnime()">
-      <option value="all">All genres</option>
-      <option value="Fantasy">Fantasy</option>
-      <option value="Adventure">Adventure</option>
-      <option value="Action">Action</option>
-      <option value="Sci-Fi">Sci-Fi</option>
-      <option value="Drama">Drama</option>
+    <input id="searchInput" class="field" placeholder="Search anime..." oninput="renderSearch()">
+    <select id="genreFilter" class="field" onchange="renderSearch()">
+      <option value="all">All categories</option>
+      <option>Romance</option><option>Adventure</option>
+      <option>Action</option><option>Fantasy</option>
+      <option>Drama</option><option>Comedy</option>
+      <option>Sci-Fi</option><option>Horror</option>
     </select>
-
-    <select id="sort" onchange="filterAnime()">
-      <option value="default">Default order</option>
+    <select id="sortFilter" class="field" onchange="renderSearch()">
       <option value="az">Name: A–Z</option>
       <option value="za">Name: Z–A</option>
     </select>
-
-    <button
-      class="watch-filter"
-      id="watchFilter"
-      onclick="toggleWatchFilter()"
-      aria-pressed="false"
-    >
-      ♡ My Watchlist
-    </button>
   </div>
-
-  <p class="results" id="resultsCount" aria-live="polite"></p>
-  <div class="grid" id="animeGrid"></div>
+  <div id="searchResults" class="anime-grid"></div>
 </section>
 
-<section id="free">
-  <h2 class="section-title">
-    Free <span>Anime</span>
-  </h2>
-  <p class="sub">Explore our free preview collection.</p>
-  <div class="note">
-    Free previews are planned. No playable episodes
-    are currently available.
-  </div>
+<section id="detailPage" class="page">
+  <button class="ghost" onclick="showPage('search')">← Back</button>
+  <div id="animeDetail"></div>
 </section>
 
-<section id="membership">
-  <h2 class="section-title">
-    Choose Your <span>Experience</span>
-  </h2>
-  <p class="sub">Membership options for the future.</p>
-
+<section id="membershipPage" class="page">
+  <h2 class="section-title">Choose Your <span>Experience</span></h2>
   <div class="plans">
-    <div class="plan">
-      <h3>FREE</h3>
-      <div class="price">₹0</div>
-      <p>Explore the LIT ZURA universe.</p>
-      <p>Free previews when available.</p>
-      <a class="btn" href="#explore">Explore</a>
-    </div>
-
-    <div class="plan featured">
-      <h3>PREMIUM</h3>
-      <div class="price">Coming Soon</div>
-      <p>Premium membership is being planned.</p>
-      <p>Pricing and benefits will be announced later.</p>
-      <button class="btn secondary" disabled>
-        Coming Soon
-      </button>
-    </div>
+    <div class="plan"><h3>FREE</h3><div class="price">₹0</div><p>Explore LIT ZURA.</p></div>
+    <div class="plan featured"><h3>PREMIUM</h3><div class="price">Coming Soon</div><p>Premium membership is being planned.</p></div>
   </div>
+  <p class="note">No payments or subscriptions are currently being collected.</p>
+</section>
 
-  <div class="note">
-    No payments or subscriptions are currently being collected.
-  </div>
+<section id="aboutPage" class="page">
+  <h2 class="section-title">About <span>LIT ZURA</span></h2>
+  <p class="note">Welcome to the LIT ZURA universe. Anime. Beyond Limits.</p>
 </section>
 
 </main>
 
 <footer>
   <strong>LIT ZURA</strong><br>
-  Anime. Beyond Limits.<br>
-  <small>
-    Original concepts and previews. All rights reserved.
-  </small>
+  Anime. Beyond Limits.
+  <div style="margin-top:15px">
+    <button id="adminToggle" class="ghost hidden" onclick="toggleAdmin()">⚙ Admin Dashboard</button>
+    <button id="loginButton" class="gold-btn" onclick="openAuth()">♛ Login</button>
+  </div>
+
+  <div id="adminPanel" class="admin-panel">
+    <h2>Admin Dashboard</h2>
+    <h3>Add Anime</h3>
+    <div class="admin-grid">
+      <label>Anime title<input id="newAnimeTitle" class="field"></label>
+      <label>Genre<input id="newAnimeGenre" class="field" placeholder="Romance, Action..."></label>
+      <label class="wide">Cover image URL<input id="newAnimeCover" class="field"></label>
+      <label class="wide">Description<textarea id="newAnimeDescription" class="field"></textarea></label>
+      <label><input id="newAnimePopular" type="checkbox"> Popular</label>
+      <label><input id="newAnimeTrending" type="checkbox"> Trending</label>
+    </div>
+    <button class="gold-btn" onclick="addAnime()">Add Anime</button>
+
+    <h3>Add Season</h3>
+    <div class="admin-grid">
+      <label>Anime<select id="seasonAnime" class="field"></select></label>
+      <label>Season number<input id="seasonNumber" type="number" min="1" class="field"></label>
+      <label class="wide">Season title<input id="seasonTitle" class="field"></label>
+    </div>
+    <button class="gold-btn" onclick="addSeason()">Add Season</button>
+
+    <h3>Add Episode</h3>
+    <div class="admin-grid">
+      <label>Anime<select id="episodeAnime" class="field" onchange="fillSeasonOptions()"></select></label>
+      <label>Season<select id="episodeSeason" class="field"></select></label>
+      <label>Episode number<input id="episodeNumber" type="number" min="1" class="field"></label>
+      <label>Episode title<input id="episodeTitle" class="field"></label>
+      <label class="wide">Video URL<input id="episodeUrl" class="field" placeholder="YouTube, Rumble, MP4, etc."></label>
+    </div>
+    <button class="gold-btn" onclick="addEpisode()">Publish Episode</button>
+    <p id="adminMessage" class="message"></p>
+    <h3>Published Anime</h3>
+    <div id="adminAnimeList"></div>
+  </div>
 </footer>
-
-<div
-  class="modal"
-  id="modal"
-  onclick="if(event.target===this)closeModal()"
->
+<nav class="bottom-nav">
+  <button onclick="showPage('home')">🏠<span>Home</span></button>
+  <button onclick="showPage('search')">⌕<span>Search</span></button>
+  <button onclick="showPage('membership')">♛<span>Membership</span></button>
+  <button onclick="showPage('about')">ⓘ<span>About Us</span></button>
+</nav>
+<div id="authModal" class="modal">
   <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
-    <h2 id="modalTitle"></h2>
-    <p id="modalGenre" class="sub"></p>
-    <p id="modalDescription"></p>
-    <p class="status">Status: Concept / Coming Soon</p>
+    <div class="modal-head"><h2>Account Login</h2><button class="close" onclick="closeAuth()">×</button></div>
+    <div id="authLoggedOut">
+      <p>Sign in with your Google account.</p>
+      <button class="gold-btn" onclick="loginGoogle()">Continue with Google</button>
+    </div>
+    <div id="authLoggedIn" class="hidden">
+      <p id="userLabel"></p>
+      <button class="ghost" onclick="logoutGoogle()">Sign Out</button>
+    </div>
+    <p id="authMessage" class="message"></p>
   </div>
 </div>
 
-<script>
-const anime = [
- {
-  name:"Starbound: First Light",
-  genre:"Sci-Fi",
-  description:"A journey through the stars and the mysteries beyond."
- },
- {
-  name:"The Jade Oath",
-  genre:"Fantasy",
-  description:"An ancient promise shapes the fate of a forgotten kingdom."
- },
- {
-  name:"Crimson Sky",
-  genre:"Action",
-  description:"A world where courage is tested against impossible odds."
- },
- {
-  name:"Blue Nova",
-  genre:"Sci-Fi",
-  description:"A mysterious new beginning among distant worlds."
- },
- {
-  name:"Ember Road",
-  genre:"Adventure",
-  description:"A journey of discovery, friendship and determination."
- },
- {
-  name:"Wildroot Chronicles",
-  genre:"Fantasy",
-  description:"Secrets of a magical world hidden within nature."
- },
- {
-  name:"Moon Gate",
-  genre:"Adventure",
-  description:"A mysterious gateway leads to another world."
- },
- {
-  name:"Rose Circuit",
-  genre:"Drama",
-  description:"A story of technology, choices and human connection."
- }
-];
-
-// Load saved watchlist
-function loadWatchlist(){
- try{
-  const saved=JSON.parse(
-   localStorage.getItem("litzuraWatchlist")||"[]"
-  );
-  return Array.isArray(saved)
-   ? saved.filter(name=>anime.some(a=>a.name===name))
-   : [];
- }catch(error){
-  return [];
- }
-}
-
-let watchlist=loadWatchlist();
-let showingWatchlist=false;
-
-function saveWatchlist(){
- try{
-  localStorage.setItem(
-   "litzuraWatchlist",
-   JSON.stringify(watchlist)
-  );
- }catch(error){
-  console.warn("Watchlist could not be saved.");
- }
-}
-
-function render(items){
- const grid=document.getElementById("animeGrid");
- const count=document.getElementById("resultsCount");
-
- grid.innerHTML="";
-
- count.textContent=
-  items.length+" anime found";
-
- if(!items.length){
-  grid.innerHTML=
-   '<p class="empty">No anime found. Try another search or filter.</p>';
-  return;
- }
-
- items.forEach(a=>{
-  const card=document.createElement("article");
-  card.className="card";
-
-  const poster=document.createElement("div");
-  poster.className="poster";
-  poster.textContent=a.name;
-
-  const info=document.createElement("div");
-  info.className="info";
-
-  const title=document.createElement("h3");
-  title.textContent=a.name;
-
-  const genre=document.createElement("p");
-  genre.textContent=a.genre;
-
-  const status=document.createElement("p");
-  status.className="status";
-  status.textContent="Concept • Coming Soon";
-
-  const actions=document.createElement("div");
-  actions.className="card-actions";
-
-  const details=document.createElement("button");
-  details.className="details";
-  details.textContent="View Details";
-  details.onclick=()=>showDetails(a);
-
-  const save=document.createElement("button");
-  save.className="save";
-  const isSaved=watchlist.includes(a.name);
-
-  save.classList.toggle("saved",isSaved);
-  save.textContent=isSaved?"♥ Saved":"♡ Watchlist";
-  save.setAttribute("aria-pressed",String(isSaved));
-
-  save.onclick=()=>toggleWatchlist(a.name);
-
-  actions.append(details,save);
-  info.append(title,genre,status,actions);
-  card.append(poster,info);
-  grid.append(card);
- });
-}
-
-function filterAnime(){
- const q=document
-  .getElementById("search")
-  .value.trim().toLowerCase();
-
- const g=document.getElementById("genre").value;
- const sort=document.getElementById("sort").value;
-
- let filtered=anime.filter(a=>{
-  const matchesSearch=
-   a.name.toLowerCase().includes(q)||
-   a.description.toLowerCase().includes(q)||
-   a.genre.toLowerCase().includes(q);
-
-  const matchesGenre=
-   g==="all"||a.genre===g;
-
-  const matchesWatchlist=
-   !showingWatchlist||watchlist.includes(a.name);
-
-  return matchesSearch&&matchesGenre&&matchesWatchlist;
- });
-
- if(sort==="az"){
-  filtered.sort((a,b)=>a.name.localeCompare(b.name));
- }else if(sort==="za"){
-  filtered.sort((a,b)=>b.name.localeCompare(a.name));
- }
-
- render(filtered);
-}
-
-function toggleWatchlist(name){
- if(watchlist.includes(name)){
-  watchlist=watchlist.filter(item=>item!==name);
- }else{
-  watchlist.push(name);
- }
-
- saveWatchlist();
- filterAnime();
-}
-
-function toggleWatchFilter(){
- showingWatchlist=!showingWatchlist;
-
- const button=document.getElementById("watchFilter");
- button.classList.toggle("active",showingWatchlist);
- button.setAttribute(
-  "aria-pressed",
-  String(showingWatchlist)
- );
-
- button.textContent=showingWatchlist
-  ?"♥ Showing Watchlist"
-  :"♡ My Watchlist";
-
- filterAnime();
-}
-
-function showDetails(a){
- document.getElementById("modalTitle").textContent=a.name;
- document.getElementById("modalGenre").textContent=a.genre;
- document.getElementById("modalDescription").textContent=a.description;
- document.getElementById("modal").style.display="flex";
-}
-
-function closeModal(){
- document.getElementById("modal").style.display="none";
-}
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeModal();
-});
-
-render(anime);
-</script>
-
-<!-- =========================================
-     LIT ZURA — PREMIUM GOOGLE AUTH SYSTEM
-========================================= -->
-
-<style>
-:root {
-  --lz-gold: #f5c542;
-  --lz-black: #080808;
-  --lz-panel: #151515;
-  --lz-border: #333;
-  --lz-muted: #aaa;
-}
-
-/* Floating Account Button */
-.lz-login-trigger {
-  position: fixed;
-  right: 20px;
-  bottom: 22px;
-  z-index: 9998;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 21px;
-  border: 1px solid #ffe28a;
-  border-radius: 40px;
-  background: linear-gradient(135deg,#f5c542,#d99e13);
-  color: #080808;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 5px 25px #f5c54235;
-  transition: .25s;
-}
-
-.lz-login-trigger:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px #f5c54255;
-}
-
-/* Modal Background */
-.lz-modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0,0,0,.88);
-  backdrop-filter: blur(9px);
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-/* Login Card */
-.lz-modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 390px;
-  padding: 35px 26px;
-  border: 1px solid #66521b;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at top,#30240d 0%,transparent 48%),
-    #111;
-  color: white;
-  font-family: Arial,sans-serif;
-  text-align: center;
-  box-shadow: 0 20px 80px #000;
-  animation: lzAppear .3s ease;
-}
-
-@keyframes lzAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Close */
-.lz-close {
-  position: absolute;
-  top: 13px;
-  right: 17px;
-  border: none;
-  background: none;
-  color: #aaa;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-/* Branding */
-.lz-brand {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 7px;
-}
-
-.lz-brand span {
-  color: var(--lz-gold);
-}
-
-.lz-crown {
-  font-size: 34px;
-  color: var(--lz-gold);
-  margin-bottom: 10px;
-}
-
-.lz-title {
-  color: var(--lz-gold);
-  font-size: 23px;
-  margin: 10px 0;
-}
-
-.lz-sub {
-  color: #aaa;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 24px;
-}
-
-/* Google Button */
-.lz-btn-google {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #f5c542;
-  border-radius: 9px;
-  background: linear-gradient(135deg,#f5c542,#e0ae29);
-  color: #080808;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.lz-btn-google:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
-}
-
-.lz-btn-google:disabled {
-  opacity: .65;
-  cursor: wait;
-  transform: none;
-}
-
-/* Account Information */
-.lz-user-card {
-  padding: 18px 12px;
-  margin: 15px 0;
-  border: 1px solid #383838;
-  border-radius: 12px;
-  background: #191919;
-}
-
-.lz-avatar {
-  width: 65px;
-  height: 65px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-  border: 2px solid var(--lz-gold);
-  border-radius: 50%;
-  background: #29200b;
-  color: var(--lz-gold);
-  font-size: 26px;
-  font-weight: bold;
-  overflow: hidden;
-}
-
-.lz-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.lz-user-name {
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.lz-user-email {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 6px;
-  overflow-wrap: anywhere;
-}
-
-.lz-btn-logout {
-  width: 100%;
-  padding: 12px;
-  margin-top: 13px;
-  border: 1px solid #555;
-  border-radius: 8px;
-  background: #202020;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.lz-btn-logout:hover {
-  border-color: var(--lz-gold);
-  color: var(--lz-gold);
-}
-
-/* Status */
-#lz-status {
-  min-height: 20px;
-  margin-top: 15px;
-  color: var(--lz-gold);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.lz-divider {
-  height: 1px;
-  background: #333;
-  margin: 23px 0 15px;
-}
-
-.lz-footer {
-  color: #777;
-  font-size: 11px;
-}
-
-@media(max-width:480px) {
-  .lz-login-trigger {
-    right: 14px;
-    bottom: 16px;
-  }
-
-  .lz-modal-box {
-    padding: 32px 20px;
-  }
-}
-</style>
-
-<!-- FLOATING ACCOUNT BUTTON -->
-<button
-  id="lz-auth-btn"
-  class="lz-login-trigger"
-  onclick="openLoginModal()"
->
-  ♛ Login
-</button>
-
-<!-- LOGIN MODAL -->
-<div
-  class="lz-modal-overlay"
-  id="lz-login-modal"
-  onclick="if(event.target===this)closeLoginModal()"
->
-  <div class="lz-modal-box">
-
-    <button
-      class="lz-close"
-      onclick="closeLoginModal()"
-      aria-label="Close"
-    >×</button>
-
-    <div class="lz-crown">♛</div>
-
-    <div class="lz-brand">
-      LIT <span>ZURA</span>
+<div id="playerModal" class="player-modal">
+  <div class="player-shell">
+    <div class="player-top">
+      <strong id="playerTitle">LIT ZURA Player</strong>
+      <button class="close" onclick="closePlayer()">×</button>
     </div>
-
-    <h2 class="lz-title" id="lz-modal-title">
-      Welcome to the Universe
-    </h2>
-
-    <p class="lz-sub" id="lz-modal-sub">
-      Sign in to your LIT ZURA account and
-      explore your anime universe.
-    </p>
-
-    <!-- LOGGED OUT -->
-    <div id="lz-logged-out-view">
-
-      <button
-        class="lz-btn-google"
-        id="lz-google-btn"
-        onclick="loginWithGoogle()"
-      >
-        G  &nbsp; CONTINUE WITH GOOGLE
-      </button>
-
+    <div class="media">
+      <video id="mediaVideo" controls playsinline class="hidden"></video>
+      <iframe id="mediaFrame" class="hidden" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-
-    <!-- LOGGED IN -->
-    <div id="lz-logged-in-view" style="display:none;">
-
-      <div class="lz-user-card">
-
-        <div class="lz-avatar" id="lz-avatar">
-          ♛
-        </div>
-
-        <div
-          class="lz-user-name"
-          id="lz-user-name"
-        ></div>
-
-        <div
-          class="lz-user-email"
-          id="lz-user-email"
-        ></div>
-
-      </div>
-
-      <button
-        class="lz-btn-logout"
-        onclick="logoutUser()"
-      >
-        LOG OUT
-      </button>
-
+    <div class="player-bottom">
+      <button onclick="playPrevious()">⏮ Previous</button>
+      <button onclick="playNext()">Next Episode ⏭</button>
+      <span id="playerStatus" class="muted">AutoNext enabled where supported.</span>
     </div>
-
-    <p id="lz-status" role="status" aria-live="polite"></p>
-
-    <div class="lz-divider"></div>
-
-    <div class="lz-footer">
-      LIT ZURA · ANIME BEYOND LIMITS
-    </div>
-
   </div>
 </div>
 
-<!-- FIREBASE AUTHENTICATION -->
 <script type="module">
 
-import { initializeApp }
+import { initializeApp, getApps }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
@@ -969,10 +282,20 @@ import {
   signInWithPopup,
   signOut,
   onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  deleteDoc,
+  serverTimestamp,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyBH-Wmw2H3EsTDPyWWPTqQsu4R8joKNHXE",
   authDomain: "litzura.firebaseapp.com",
@@ -983,966 +306,734 @@ const firebaseConfig = {
   measurementId: "G-1S5GJW53N9"
 };
 
-// INITIALIZE FIREBASE
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp(firebaseConfig);
 
+const auth = getAuth(app);
+const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+
 provider.setCustomParameters({
   prompt: "select_account"
 });
 
-// HELPER
-const el = id => document.getElementById(id);
+const ADMIN_EMAIL = "editstation6767@gmail.com";
 
-function setStatus(message) {
-  el("lz-status").textContent = message;
+let currentUser = null;
+let isAdmin = false;
+let animeList = [];
+let currentEpisodes = [];
+let currentEpisodeIndex = -1;
+let currentAnime = null;
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
+
+window.showPage = id => {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
+  $(id + "Page").classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (id === "search") renderSearch();
+};
+
+function getProgress() {
+  try {
+    return JSON.parse(localStorage.getItem("lzProgress") || "{}");
+  } catch {
+    return {};
+  }
 }
 
-// OPEN MODAL
-window.openLoginModal = () => {
-  setStatus("");
-  el("lz-login-modal").style.display = "flex";
-};
+function saveProgress(animeId, episodeId, time) {
+  const p = getProgress();
 
-// CLOSE MODAL
-window.closeLoginModal = () => {
-  el("lz-login-modal").style.display = "none";
-};
+  p[animeId] = {
+    episodeId,
+    time,
+    updated: Date.now()
+  };
 
-// GOOGLE LOGIN
-window.loginWithGoogle = async () => {
+  localStorage.setItem("lzProgress", JSON.stringify(p));
+}
 
-  const button = el("lz-google-btn");
+function progressAnime() {
+  const p = getProgress();
 
-  try {
+  return Object.entries(p)
+    .sort((a, b) => b[1].updated - a[1].updated)
+    .map(([id]) => animeList.find(a => a.id === id))
+    .filter(Boolean);
+}
 
-    button.disabled = true;
-    button.textContent = "CONNECTING TO GOOGLE...";
-    setStatus("Please wait while we connect your account.");
+// PART 3 — HOMEPAGE, SEARCH AND ANIME DETAILS
 
-    await signInWithPopup(auth, provider);
+function animeCard(a) {
+  return `
+    <div class="anime-card">
+      ${
+        a.coverUrl
+        ? `<img class="cover" src="${esc(a.coverUrl)}"
+             alt="${esc(a.title)}"
+             onclick="openAnime('${esc(a.id)}')">`
+        : `<div class="cover-fallback"
+             onclick="openAnime('${esc(a.id)}')">
+             ${esc(a.title)}
+           </div>`
+      }
+      <div class="anime-info">
+        <h3>${esc(a.title)}</h3>
+        <div class="muted">${esc(a.genre || "Anime")}</div>
+        <button class="small-btn"
+          onclick="openAnime('${esc(a.id)}')">
+          View Episodes
+        </button>
+      </div>
+    </div>
+  `;
+}
 
-    setStatus("Welcome to LIT ZURA!");
+function renderSection(title, items) {
+  if (!items.length) return "";
 
-    setTimeout(() => {
-      window.closeLoginModal();
-    }, 1000);
+  return `
+    <div class="section">
+      <h2 class="section-title">${esc(title)}</h2>
+      <div class="anime-grid">
+        ${items.map(animeCard).join("")}
+      </div>
+    </div>
+  `;
+}
 
-  } catch (error) {
+function renderHome() {
+  const recent = progressAnime();
 
-    console.error("Login error:", error);
+  $("homeSections").innerHTML =
+    renderSection("Recently Watched", recent) +
+    renderSection("Popular",
+      animeList.filter(a => a.popular)) +
+    renderSection("Trending",
+      animeList.filter(a => a.trending)) +
+    renderSection("Romance",
+      animeList.filter(a =>
+        (a.genre || "").toLowerCase() === "romance")) +
+    renderSection("Adventure",
+      animeList.filter(a =>
+        (a.genre || "").toLowerCase() === "adventure")) +
+    renderSection("All Anime", animeList);
 
-    const messages = {
-      "auth/popup-closed-by-user":
-        "Sign-in was cancelled.",
-      "auth/popup-blocked":
-        "Your browser blocked the popup. Allow popups and try again.",
-      "auth/unauthorized-domain":
-        "This website domain is not authorized in Firebase.",
-      "auth/network-request-failed":
-        "Network error. Please check your internet connection."
-    };
+  $("continueGrid").innerHTML = recent.length
+    ? recent.map(animeCard).join("")
+    : `<div class="empty">Your watched anime will appear here.</div>`;
+}
 
-    setStatus(
-      messages[error.code] ||
-      "Login failed. Please try again."
+window.renderSearch = function() {
+  const input = $("searchInput");
+  const genre = $("genreFilter");
+  const sort = $("sortFilter");
+
+  if (!input || !genre || !sort) return;
+
+  const term = input.value.trim().toLowerCase();
+
+  let results = animeList.filter(a => {
+    const titleMatch =
+      (a.title || "").toLowerCase().includes(term);
+
+    const genreMatch =
+      genre.value === "all" ||
+      (a.genre || "").toLowerCase() ===
+      genre.value.toLowerCase();
+
+    return titleMatch && genreMatch;
+  });
+
+  results.sort((a, b) => {
+    const result = (a.title || "").localeCompare(
+      b.title || ""
     );
 
-  } finally {
+    return sort.value === "za" ? -result : result;
+  });
 
-    button.disabled = false;
-    button.textContent = "G  CONTINUE WITH GOOGLE";
-
-  }
+  $("searchResults").innerHTML = results.length
+    ? results.map(animeCard).join("")
+    : `<div class="empty">No anime found.</div>`;
 };
 
-// LOGOUT
-window.logoutUser = async () => {
-
+async function loadAnime() {
   try {
+    const snap = await getDocs(
+      query(
+        collection(db, "anime_catalog"),
+        orderBy("createdAt", "desc")
+      )
+    );
 
-    setStatus("Signing out...");
-
-    await signOut(auth);
-
-    window.closeLoginModal();
+    animeList = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
 
   } catch (error) {
-
-    console.error(error);
-    setStatus("Unable to log out. Please try again.");
-
+    console.error("Anime loading error:", error);
+    animeList = [];
   }
 
-};
+  renderHome();
+renderSearch();
+refreshAdminSelects();
+  
+}
 
-// AUTHENTICATION STATE
-onAuthStateChanged(auth, (user) => {
+window.openAnime = async function(id) {
+  const anime = animeList.find(a => a.id === id);
+  if (!anime) return;
 
-  const authBtn = el("lz-auth-btn");
+  currentAnime = anime;
+  currentEpisodes = [];
 
-  if (user) {
+  $("animeDetail").innerHTML = `
+    <h2 class="section-title">${esc(anime.title)}</h2>
+    <p class="muted">${esc(anime.genre || "Anime")}</p>
+    <p>${esc(anime.description || "")}</p>
+    <div id="seasonContainer">Loading seasons...</div>
+  `;
 
-    const name = user.displayName || "LIT ZURA Member";
+  showPage("detail");
 
-    authBtn.textContent =
-      "♛ " + (name.split(" ")[0]);
+  try {
+    const seasonSnap = await getDocs(
+      query(
+        collection(db, "anime_catalog", id, "seasons"),
+        orderBy("seasonNumber", "asc")
+      )
+    );
 
-    el("lz-modal-title").textContent =
-      "Welcome, " + name.split(" ")[0];
+    const seasons = seasonSnap.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
 
-    el("lz-modal-sub").textContent =
-      "Your LIT ZURA account is connected.";
+    let html = "";
 
-    el("lz-user-name").textContent = name;
+    for (const season of seasons) {
+      const episodeSnap = await getDocs(
+        query(
+          collection(
+            db,
+            "anime_catalog", id,
+            "seasons", season.id,
+            "episodes"
+          ),
+          orderBy("episodeNumber", "asc")
+        )
+      );
 
-    el("lz-user-email").textContent =
-      user.email || "Email unavailable";
+      const episodes = episodeSnap.docs.map(d => ({
+        id: d.id,
+        ...d.data(),
+        animeId: id,
+        seasonId: season.id,
+        seasonNumber: season.seasonNumber
+      }));
 
-    const avatar = el("lz-avatar");
+      currentEpisodes.push(...episodes);
 
-    if (user.photoURL) {
-
-      const img = document.createElement("img");
-      img.src = user.photoURL;
-      img.alt = "Profile picture";
-
-      avatar.replaceChildren(img);
-
-    } else {
-
-      avatar.textContent =
-        name.charAt(0).toUpperCase();
-
+      html += `
+        <div class="section">
+          <h3>Season ${esc(season.seasonNumber)}</h3>
+          <div class="episode-list">
+            ${episodes.map((ep, index) => `
+              <button class="episode-btn"
+                onclick="playEpisode('${esc(ep.id)}')">
+                Episode ${esc(ep.episodeNumber)}
+                ${esc(ep.title || "")}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
 
-    el("lz-logged-out-view").style.display = "none";
-    el("lz-logged-in-view").style.display = "block";
+    $("seasonContainer").innerHTML = html ||
+      `<p class="empty">No seasons available yet.</p>`;
+
+  } catch (error) {
+    console.error("Season loading error:", error);
+
+    $("seasonContainer").innerHTML =
+      `<p class="empty">Could not load episodes.</p>`;
+  }
+};
+
+loadAnime();
+
+/* PART 4 — VIDEO PLAYER AND AUTONEXT */
+
+function getVideoSource(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:") return null;
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.href)) {
+      return { type: "video", url: u.href };
+    }
+
+    if (u.hostname.includes("youtube.com")) {
+      const id = u.searchParams.get("v");
+      if (id) {
+        return {
+          type: "frame",
+          url: "https://www.youtube.com/embed/" +
+            encodeURIComponent(id) + "?autoplay=1"
+        };
+      }
+    }
+
+    if (u.hostname === "youtu.be") {
+      const id = u.pathname.slice(1);
+      if (id) {
+        return {
+          type: "frame",
+          url: "https://www.youtube.com/embed/" +
+            encodeURIComponent(id) + "?autoplay=1"
+        };
+      }
+    }
+
+    if (u.hostname.includes("rumble.com")) {
+      return { type: "frame", url: u.href };
+    }
+
+    return { type: "frame", url: u.href };
+
+  } catch {
+    return null;
+  }
+}
+
+window.playEpisode = function(id) {
+  const index = currentEpisodes.findIndex(ep => ep.id === id);
+
+  if (index < 0) return;
+
+  currentEpisodeIndex = index;
+  startCurrentEpisode();
+};
+
+function startCurrentEpisode() {
+  const ep = currentEpisodes[currentEpisodeIndex];
+  if (!ep) return;
+
+  const source = getVideoSource(ep.videoUrl || ep.url);
+
+  if (!source) {
+    alert("This video URL is invalid or unsupported.");
+    return;
+  }
+
+  $("playerTitle").textContent =
+    currentAnime.title + " — Season " +
+    ep.seasonNumber + " Episode " + ep.episodeNumber;
+
+  $("playerModal").classList.add("open");
+
+  const video = $("mediaVideo");
+  const frame = $("mediaFrame");
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  frame.src = "about:blank";
+
+  if (source.type === "video") {
+    frame.classList.add("hidden");
+    video.classList.remove("hidden");
+
+    video.src = source.url;
+
+    video.onloadedmetadata = () => {
+      const saved = getProgress()[currentAnime.id];
+
+      if (saved && saved.episodeId === ep.id) {
+        video.currentTime = Number(saved.time) || 0;
+      }
+
+      video.play().catch(() => {
+        $("playerStatus").textContent =
+          "Press Play to start the episode.";
+      });
+    };
+
+    video.load();
 
   } else {
+    video.classList.add("hidden");
+    frame.classList.remove("hidden");
+    frame.src = source.url;
 
-    authBtn.textContent = "♛ Login";
-
-    el("lz-modal-title").textContent =
-      "Welcome to the Universe";
-
-    el("lz-modal-sub").textContent =
-      "Sign in to your LIT ZURA account and explore your anime universe.";
-
-    el("lz-logged-out-view").style.display = "block";
-    el("lz-logged-in-view").style.display = "none";
-
-    el("lz-avatar").textContent = "♛";
-
+    $("playerStatus").textContent =
+      "Use Next Episode if this embed does not autoplay.";
   }
+}
 
+window.playNext = function() {
+  if (currentEpisodeIndex < 0) return;
+
+  if (currentEpisodeIndex < currentEpisodes.length - 1) {
+    currentEpisodeIndex++;
+    startCurrentEpisode();
+  } else {
+    $("playerStatus").textContent =
+      "You have completed all available episodes!";
+  }
+};
+
+window.playPrevious = function() {
+  if (currentEpisodeIndex > 0) {
+    currentEpisodeIndex--;
+    startCurrentEpisode();
+  }
+};
+
+window.closePlayer = function() {
+  const video = $("mediaVideo");
+  const frame = $("mediaFrame");
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  frame.src = "about:blank";
+
+  $("playerModal").classList.remove("open");
+};
+
+$("mediaVideo").addEventListener("ended", () => {
+  playNext();
 });
 
-// ESCAPE KEY
-document.addEventListener("keydown", event => {
+$("mediaVideo").addEventListener("timeupdate", () => {
+  const ep = currentEpisodes[currentEpisodeIndex];
 
-  if (event.key === "Escape") {
-    window.closeLoginModal();
+  if (ep && currentAnime) {
+    saveProgress(
+      currentAnime.id,
+      ep.id,
+      $("mediaVideo").currentTime
+    );
   }
-
 });
 
-</script>
+/* PART 5 — ADMIN DASHBOARD AND FIREBASE */
 
-<!-- =========================================================
-     LIT ZURA — ADMIN DASHBOARD + RUMBLE/YOUTUBE PLAYER
-========================================================= -->
+function adminMessage(message) {
+  $("adminMessage").textContent = message;
+}
 
-<style>
-  .lz-admin-badge {
-    display: none;
-    background: #1a1a1a;
-    color: #f5c542;
-    border: 1px solid #f5c542;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
+function refreshAdminSelects() {
+  const options = animeList.map(a =>
+    `<option value="${esc(a.id)}">${esc(a.title)}</option>`
+  ).join("");
+
+  $("seasonAnime").innerHTML =
+    `<option value="">Choose Anime</option>` + options;
+
+  $("episodeAnime").innerHTML =
+    `<option value="">Choose Anime</option>` + options;
+
+  renderAdminAnime();
+}
+
+window.openAuth = function() {
+  $("authModal").classList.add("open");
+};
+
+window.closeAuth = function() {
+  $("authModal").classList.remove("open");
+};
+
+window.toggleAdmin = function() {
+  if (!isAdmin) return;
+
+  $("adminPanel").classList.toggle("open");
+};
+
+window.loginGoogle = async function() {
+  try {
+    await signInWithPopup(auth, provider);
+    $("authMessage").textContent = "Login successful!";
+  } catch (error) {
+    console.error(error);
+    $("authMessage").textContent =
+      "Login failed: " + error.message;
+  }
+};
+
+window.logoutGoogle = async function() {
+  try {
+    await signOut(auth);
+    $("authMessage").textContent = "Signed out.";
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  isAdmin = !!user &&
+    user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+  $("loginButton").textContent =
+    user ? "♛ Account" : "♛ Login";
+
+  $("authLoggedOut").classList.toggle("hidden", !!user);
+  $("authLoggedIn").classList.toggle("hidden", !user);
+
+  $("userLabel").textContent =
+    user ? "Signed in as " + user.email : "";
+
+  $("adminToggle").classList.toggle("hidden", !isAdmin);
+
+  if (!isAdmin) {
+    $("adminPanel").classList.remove("open");
   }
 
-  .lz-admin-open {
-    display: none;
-    background: #f5c542;
-    color: #111;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 12px 0;
+  if (user) {
+    closeAuth();
   }
 
-  #lz-admin-panel {
-    display: none;
-    background: #111;
-    color: #fff;
-    border: 1px solid #d4af37;
-    border-radius: 12px;
-    padding: 18px;
-    margin: 20px 0;
+  await loadAnime();
+});
+
+window.addAnime = async function() {
+  if (!isAdmin) {
+    adminMessage("Admin login required.");
+    return;
   }
 
-  #lz-admin-panel h2,
-  #lz-admin-panel h3 {
-    color: #f5c542;
+  const title = $("newAnimeTitle").value.trim();
+  const genre = $("newAnimeGenre").value.trim();
+  const coverUrl = $("newAnimeCover").value.trim();
+  const description =
+    $("newAnimeDescription").value.trim();
+
+  if (!title) {
+    adminMessage("Enter an anime title.");
+    return;
   }
 
-  .lz-admin-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    margin: 7px 0 14px;
-    background: #222;
-    color: #fff;
-    border: 1px solid #555;
-    border-radius: 6px;
+  if (coverUrl && !coverUrl.startsWith("https://")) {
+    adminMessage("Cover URL must begin with https://");
+    return;
   }
 
-  .lz-admin-publish {
-    background: #f5c542;
-    color: #111;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  .lz-admin-publish:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-  }
-
-  .lz-admin-delete {
-    background: #a52626;
-    color: white;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-
-  #lz-admin-message {
-    margin: 12px 0;
-    color: #f5c542;
-    overflow-wrap: anywhere;
-  }
-
-  #lz-live-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-    margin: 20px 0;
-  }
-
-  .lz-video-card {
-    background: #171717;
-    border: 1px solid #333;
-    border-radius: 9px;
-    overflow: hidden;
-    color: white;
-  }
-
-  .lz-video-card img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-    background: #222;
-  }
-
-  .lz-video-info {
-    padding: 10px;
-  }
-
-  .lz-video-info h4 {
-    margin: 4px 0 7px;
-    color: #f5c542;
-  }
-
-  .lz-video-info p {
-    font-size: 12px;
-    color: #bbb;
-  }
-
-  .lz-video-play {
-    width: 100%;
-    padding: 9px;
-    background: #f5c542;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  #lz-player-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(0,0,0,.94);
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-  }
-
-  .lz-player-box {
-    width: 100%;
-    max-width: 900px;
-    position: relative;
-  }
-
-  .lz-player-box iframe {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: none;
-    background: #000;
-  }
-
-  #lz-player-close {
-    display: block;
-    margin: 0 0 10px auto;
-    background: #f5c542;
-    color: #111;
-    border: none;
-    padding: 9px 15px;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  .lz-admin-post {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
-    margin: 8px 0;
-    background: #202020;
-    border-radius: 6px;
-  }
-
-  .lz-admin-post span {
-    overflow-wrap: anywhere;
-  }
-</style>
-
-<!-- Admin controls -->
-<div id="lz-admin-controls">
-  <span id="lz-admin-badge" class="lz-admin-badge">
-    ADMIN
-  </span>
-
-  <button
-    id="lz-admin-open"
-    class="lz-admin-open"
-    type="button">
-    Open Admin Dashboard
-  </button>
-</div>
-
-<!-- Admin dashboard -->
-<section id="lz-admin-panel">
-  <h2>LIT ZURA Admin Dashboard</h2>
-  <p>Publish videos to your LIT ZURA video grid.</p>
-
-  <label for="lz-video-title">Video title</label>
-  <input
-    id="lz-video-title"
-    class="lz-admin-input"
-    type="text"
-    placeholder="Enter video title">
-
-  <label for="lz-video-genre">Genre / Category</label>
-  <input
-    id="lz-video-genre"
-    class="lz-admin-input"
-    type="text"
-    placeholder="Action, Fantasy, Anime, etc.">
-
-  <label for="lz-video-image">Cover image URL</label>
-  <input
-    id="lz-video-image"
-    class="lz-admin-input"
-    type="url"
-    placeholder="https://example.com/cover.jpg">
-
-  <label for="lz-video-url">YouTube or Rumble video URL</label>
-  <input
-    id="lz-video-url"
-    class="lz-admin-input"
-    type="url"
-    placeholder="Paste YouTube or Rumble URL">
-
-  <button
-    id="lz-admin-publish"
-    class="lz-admin-publish"
-    type="button">
-    Publish Video
-  </button>
-
-  <p id="lz-admin-message" role="status"></p>
-
-  <h3>Published Videos</h3>
-  <div id="lz-admin-post-list">
-    Loading videos...
-  </div>
-</section>
-
-<!-- Public video grid -->
-<h2>Live Videos</h2>
-
-<div id="lz-live-grid">
-  Loading videos...
-</div>
-
-<!-- Video player -->
-<div id="lz-player-modal">
-  <div class="lz-player-box">
-    <button id="lz-player-close" type="button">
-      Close Player ✕
-    </button>
-
-    <iframe
-      id="lz-player-frame"
-      src="about:blank"
-      allow="autoplay; fullscreen; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
-
-<script type="module">
-  import { getApp } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-  import {
-    getAuth,
-    onAuthStateChanged
-  } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    deleteDoc,
-    doc,
-    query,
-    orderBy,
-    serverTimestamp
-  } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-  // Reuse existing Firebase app from Google Login.
-  const app = getApp();
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  // ADMIN EMAIL
-  const ADMIN_EMAIL = "editstation6767@gmail.com";
-
-  const POSTS = "anime_posts";
-
-  const badge = document.getElementById("lz-admin-badge");
-  const adminButton = document.getElementById("lz-admin-open");
-  const adminPanel = document.getElementById("lz-admin-panel");
-  const message = document.getElementById("lz-admin-message");
-  const publicGrid = document.getElementById("lz-live-grid");
-  const adminList = document.getElementById("lz-admin-post-list");
-
-  let currentUserIsAdmin = false;
-
-  function showMessage(text) {
-    message.textContent = text;
-  }
-
-  function safeText(value) {
-    return typeof value === "string" ? value : "";
-  }
-
-  // Convert supported video URLs into embed URLs.
-  function getEmbedUrl(rawUrl) {
-    let url;
-  if (rawUrl.toLowerCase().includes(".mp4")) return rawUrl.trim();
-
-    try {
-      url = new URL(rawUrl);
-    } catch {
-      throw new Error("Please enter a valid video URL.");
-    }
-
-    const host = url.hostname.toLowerCase();
-
-    if (
-      host === "youtube.com" ||
-      host === "www.youtube.com" ||
-      host === "m.youtube.com"
-    ) {
-      const id = url.searchParams.get("v");
-
-      if (id) {
-        return "https://www.youtube.com/embed/" +
-          encodeURIComponent(id);
-      }
-
-      const match = url.pathname.match(
-        /^\/(embed|shorts)\/([a-zA-Z0-9_-]+)/
-      );
-
-      if (match) {
-        return "https://www.youtube.com/embed/" + match[2];
-      }
-    }
-
-    if (host === "youtu.be") {
-      const id = url.pathname.split("/").filter(Boolean)[0];
-
-      if (id) {
-        return "https://www.youtube.com/embed/" +
-          encodeURIComponent(id);
-      }
-    }
-
-    if (
-      host === "rumble.com" ||
-      host === "www.rumble.com"
-    ) {
-      if (url.pathname.startsWith("/embed/")) {
-        return url.href;
-      }
-
-      const match = url.pathname.match(/\/v([a-zA-Z0-9]+)/i);
-
-      if (match) {
-        return "https://rumble.com/embed/" + match[1] + "/";
-      }
-
-      throw new Error(
-        "Please use a Rumble embed URL or a Rumble video URL with a video ID."
-      );
-    }
-
-    throw new Error("Only YouTube and Rumble URLs are supported.");
-  }
-
-  // Open video player.
-  function openPlayer(videoUrl) {
-    const modal = document.getElementById("lz-player-modal");
-    const frame = document.getElementById("lz-player-frame");
-
-    frame.src = videoUrl;
-    modal.style.display = "flex";
-  }
-
-  // Close video player.
-  function closePlayer() {
-    const modal = document.getElementById("lz-player-modal");
-    const frame = document.getElementById("lz-player-frame");
-
-    modal.style.display = "none";
-    frame.src = "about:blank";
-  }
-
-  document
-    .getElementById("lz-player-close")
-    .addEventListener("click", closePlayer);
-
-  document
-    .getElementById("lz-player-modal")
-    .addEventListener("click", event => {
-      if (event.target.id === "lz-player-modal") {
-        closePlayer();
-      }
+  try {
+    await addDoc(collection(db, "anime_catalog"), {
+      title,
+      genre,
+      coverUrl,
+      description,
+      popular: $("newAnimePopular").checked,
+      trending: $("newAnimeTrending").checked,
+      createdAt: serverTimestamp()
     });
 
-  // Toggle admin dashboard.
-  adminButton.addEventListener("click", () => {
-    adminPanel.style.display =
-      adminPanel.style.display === "block" ? "none" : "block";
-  });
+    $("newAnimeTitle").value = "";
+    $("newAnimeGenre").value = "";
+    $("newAnimeCover").value = "";
+    $("newAnimeDescription").value = "";
+    $("newAnimePopular").checked = false;
+    $("newAnimeTrending").checked = false;
 
-  // Create video card safely.
-  function createVideoCard(video) {
-    const card = document.createElement("article");
-    card.className = "lz-video-card";
+    adminMessage("Anime added successfully!");
+    await loadAnime();
 
-    const image = document.createElement("img");
-    image.src = safeText(video.image);
-    image.alt = safeText(video.title);
-    image.loading = "lazy";
+  } catch (error) {
+    console.error(error);
+    adminMessage("Could not add anime: " + error.message);
+  }
+};
 
-    image.onerror = () => {
-      image.removeAttribute("src");
-    };
-
-    const info = document.createElement("div");
-    info.className = "lz-video-info";
-
-    const title = document.createElement("h4");
-    title.textContent = safeText(video.title);
-
-    const genre = document.createElement("p");
-    genre.textContent = safeText(video.genre);
-
-    const play = document.createElement("button");
-    play.className = "lz-video-play";
-    play.type = "button";
-    play.textContent = "Watch Now";
-
-    play.addEventListener("click", () => {
-      openPlayer(video.videoUrl);
-    });
-
-    info.append(title, genre);
-    card.append(image, info, play);
-
-    return card;
+window.addSeason = async function() {
+  if (!isAdmin) {
+    adminMessage("Admin login required.");
+    return;
   }
 
-  // Load published videos.
-  async function loadVideos() {
-    publicGrid.textContent = "Loading videos...";
-    adminList.textContent = "Loading videos...";
+  const animeId = $("seasonAnime").value;
+  const seasonNumber =
+    Number($("seasonNumber").value);
+  const seasonTitle =
+    $("seasonTitle").value.trim();
 
-    try {
-      const postsQuery = query(
-        collection(db, POSTS),
-        orderBy("createdAt", "desc")
-      );
-
-      const snapshot = await getDocs(postsQuery);
-
-      publicGrid.replaceChildren();
-      adminList.replaceChildren();
-
-      if (snapshot.empty) {
-        publicGrid.textContent = "No videos published yet.";
-        adminList.textContent = "No published videos.";
-        return;
-      }
-
-      snapshot.forEach(documentSnapshot => {
-        const video = {
-          id: documentSnapshot.id,
-          ...documentSnapshot.data()
-        };
-
-        publicGrid.appendChild(createVideoCard(video));
-
-        if (currentUserIsAdmin) {
-          const row = document.createElement("div");
-          row.className = "lz-admin-post";
-
-          const title = document.createElement("span");
-          title.textContent =
-            safeText(video.title) || "Untitled video";
-
-          const deleteButton = document.createElement("button");
-          deleteButton.className = "lz-admin-delete";
-          deleteButton.type = "button";
-          deleteButton.textContent = "Delete";
-
-          deleteButton.addEventListener("click", async () => {
-            const confirmed = window.confirm(
-              "Are you sure you want to delete this video?"
-            );
-
-            if (!confirmed) return;
-
-            try {
-              await deleteDoc(doc(db, POSTS, video.id));
-              showMessage("Video deleted successfully.");
-              await loadVideos();
-            } catch (error) {
-              console.error(error);
-              showMessage(
-                "Could not delete video. Check Firestore rules."
-              );
-            }
-          });
-
-          row.append(title, deleteButton);
-          adminList.appendChild(row);
-        }
-      });
-
-    } catch (error) {
-      console.error("Video loading error:", error);
-
-      publicGrid.textContent =
-        "Could not load videos. Check Firestore setup and rules.";
-
-      adminList.textContent =
-        "Could not load the admin video list.";
-    }
+  if (!animeId || !Number.isInteger(seasonNumber) ||
+      seasonNumber < 1) {
+    adminMessage("Choose anime and enter a valid season number.");
+    return;
   }
 
-  // Publish a video.
-  async function adminAddAnime() {
-    if (!currentUserIsAdmin) {
-      showMessage("Admin access required.");
-      return;
-    }
-
-    const title = document
-      .getElementById("lz-video-title")
-      .value.trim();
-
-    const genre = document
-      .getElementById("lz-video-genre")
-      .value.trim();
-
-    const image = document
-      .getElementById("lz-video-image")
-      .value.trim();
-
-    const rawVideoUrl = document
-      .getElementById("lz-video-url")
-      .value.trim();
-
-    if (!title || !genre || !image || !rawVideoUrl) {
-      showMessage("Please fill in all four fields.");
-      return;
-    }
-
-    let videoUrl;
-
-    try {
-      const imageUrl = new URL(image);
-
-      if (!["http:", "https:"].includes(imageUrl.protocol)) {
-        throw new Error("Please enter a valid cover image URL.");
-      }
-
-      videoUrl = getEmbedUrl(rawVideoUrl);
-
-    } catch (error) {
-      showMessage(
-        error.message || "Please enter a valid cover image URL."
-      );
-      return;
-    }
-
-    const publishButton =
-      document.getElementById("lz-admin-publish");
-
-    publishButton.disabled = true;
-    showMessage("Publishing video...");
-
-    try {
-      await addDoc(collection(db, POSTS), {
-        title,
-        genre,
-        image,
-        videoUrl,
+  try {
+    await addDoc(
+      collection(db, "anime_catalog", animeId, "seasons"),
+      {
+        seasonNumber,
+        title: seasonTitle,
         createdAt: serverTimestamp()
-      });
-
-      document.getElementById("lz-video-title").value = "";
-      document.getElementById("lz-video-genre").value = "";
-      document.getElementById("lz-video-image").value = "";
-      document.getElementById("lz-video-url").value = "";
-
-      showMessage("Video published successfully!");
-
-      await loadVideos();
-
-    } catch (error) {
-      console.error("Publishing error:", error);
-
-      showMessage(
-        "Publishing failed. Check your Firestore rules."
-      );
-
-    } finally {
-      publishButton.disabled = false;
-    }
-  }
-
-  document
-    .getElementById("lz-admin-publish")
-    .addEventListener("click", adminAddAnime);
-
-  // Check signed-in user and show admin controls.
-  onAuthStateChanged(auth, async user => {
-    currentUserIsAdmin = Boolean(
-      user &&
-      user.email &&
-      user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+      }
     );
 
-    badge.style.display =
-      currentUserIsAdmin ? "inline-block" : "none";
+    $("seasonNumber").value = "";
+    $("seasonTitle").value = "";
 
-    adminButton.style.display =
-      currentUserIsAdmin ? "inline-block" : "none";
+    adminMessage("Season added successfully!");
 
-    if (!currentUserIsAdmin) {
-      adminPanel.style.display = "none";
+    // Automatically select this anime in Episode form
+    $("episodeAnime").value = animeId;
+    await fillSeasonOptions();
+
+  } catch (error) {
+    console.error(error);
+    adminMessage("Could not add season: " + error.message);
+  }
+};
+
+window.fillSeasonOptions = async function() {
+  const animeId = $("episodeAnime").value;
+  const seasonSelect = $("episodeSeason");
+
+  seasonSelect.innerHTML =
+    `<option value="">Choose Season</option>`;
+
+  if (!animeId) return;
+
+  try {
+    const snap = await getDocs(
+      query(
+        collection(db, "anime_catalog", animeId, "seasons"),
+        orderBy("seasonNumber", "asc")
+      )
+    );
+
+    snap.docs.forEach(d => {
+      const season = d.data();
+      const option = document.createElement("option");
+
+      option.value = d.id;
+      option.textContent =
+        "Season " + season.seasonNumber +
+        (season.title ? " — " + season.title : "");
+
+      seasonSelect.appendChild(option);
+    });
+
+  } catch (error) {
+    console.error(error);
+    adminMessage("Could not load seasons.");
+  }
+};
+
+window.addEpisode = async function() {
+  if (!isAdmin) {
+    adminMessage("Admin login required.");
+    return;
+  }
+
+  const animeId = $("episodeAnime").value;
+  const seasonId = $("episodeSeason").value;
+  const episodeNumber =
+    Number($("episodeNumber").value);
+  const title = $("episodeTitle").value.trim();
+  const videoUrl = $("episodeUrl").value.trim();
+
+  if (!animeId || !seasonId ||
+      !Number.isInteger(episodeNumber) ||
+      episodeNumber < 1 || !videoUrl) {
+    adminMessage("Complete all required episode fields.");
+    return;
+  }
+
+  try {
+    const parsedUrl = new URL(videoUrl);
+
+    if (parsedUrl.protocol !== "https:") {
+      adminMessage("Video URL must use HTTPS.");
+      return;
     }
 
-    await loadVideos();
-  });
-</script>
+    const seasonSnap = await getDocs(
+      collection(db, "anime_catalog", animeId, "seasons")
+    );
 
-<!-- END OF LIT ZURA ADMIN DASHBOARD -->
-<!-- =========================================================
-     LIT ZURA — CUSTOM HTML5 MP4 + EMBED PLAYER UPGRADE
-========================================================= -->
-<style>
-  #lz-player-modal {
-    display: none; position: fixed; inset: 0; z-index: 99999;
-    background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
-    align-items: center; justify-content: center; padding: 14px;
-  }
-  .lz-player-box {
-    width: 100%; max-width: 900px; background: #0d0d0d;
-    border: 1px solid #d4af37; border-radius: 12px; overflow: hidden;
-    box-shadow: 0 20px 60px #000;
-  }
-  .lz-player-top {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px; background: #141414; color: #f5c542;
-    font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;
-  }
-  #lz-player-close {
-    background: #f5c542; color: #111; border: none; padding: 6px 12px;
-    border-radius: 5px; font-weight: bold; cursor: pointer;
-  }
-  .lz-media-wrap {
-    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
-  }
-  #lz-custom-video, #lz-player-frame {
-    width: 100%; height: 100%; border: none; display: none;
-  }
-  .lz-controls {
-    display: none; flex-wrap: wrap; align-items: center; gap: 8px;
-    padding: 10px 12px; background: #141414; border-top: 1px solid #2b2b2b;
-    color: #fff; font-family: Arial, sans-serif; font-size: 12px;
-  }
-  .lz-ctrl-btn {
-    background: #222; color: #f5c542; border: 1px solid #444; border-radius: 6px;
-    padding: 6px 10px; font-weight: bold; cursor: pointer;
-  }
-  #lz-seek { flex: 1; accent-color: #f5c542; cursor: pointer; min-width: 80px; }
-</style>
+    const seasonDoc = seasonSnap.docs.find(
+      d => d.id === seasonId
+    );
 
-<script>
-  // Upgrade existing player modal with custom MP4 controls
-  (function() {
-    const oldModal = document.getElementById("lz-player-modal");
-    if (!oldModal) return;
-
-    oldModal.innerHTML = `
-      <div class="lz-player-box">
-        <div class="lz-player-top">
-          <span id="lz-player-now">♛ LIT ZURA PLAYER</span>
-          <button id="lz-player-close" type="button">Close ✕</button>
-        </div>
-        <div class="lz-media-wrap">
-          <video id="lz-custom-video" playsinline></video>
-          <iframe id="lz-player-frame" src="about:blank" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div id="lz-custom-controls" class="lz-controls">
-          <button id="lz-play-pause" class="lz-ctrl-btn" type="button">▶</button>
-          <button id="lz-skip-back" class="lz-ctrl-btn" type="button">-10s</button>
-          <button id="lz-skip-fwd" class="lz-ctrl-btn" type="button">+10s</button>
-          <input id="lz-seek" type="range" min="0" max="100" value="0">
-          <span id="lz-time">0:00 / 0:00</span>
-          <button id="lz-speed" class="lz-ctrl-btn" type="button">1x</button>
-          <button id="lz-fullscreen" class="lz-ctrl-btn" type="button">⛶</button>
-        </div>
-      </div>
-    `;
-
-    const videoEl = document.getElementById("lz-custom-video");
-    const frameEl = document.getElementById("lz-player-frame");
-    const controlsEl = document.getElementById("lz-custom-controls");
-    const playBtn = document.getElementById("lz-play-pause");
-    const seekEl = document.getElementById("lz-seek");
-    const timeEl = document.getElementById("lz-time");
-    const speedBtn = document.getElementById("lz-speed");
-    const speeds = [1, 1.25, 1.5, 2];
-    let speedIdx = 0;
-
-    function fmt(s) {
-      if (isNaN(s)) return "0:00";
-      return Math.floor(s / 60) + ":" + Math.floor(s % 60).toString().padStart(2, "0");
+    if (!seasonDoc) {
+      adminMessage("Selected season was not found.");
+      return;
     }
 
-    // Intercept iframe src changes so .mp4 links play in the custom HTML5 player
-    const observer = new MutationObserver(() => {
-      const src = frameEl.getAttribute("src") || "";
-      if (src && src !== "about:blank" && /\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) {
-        frameEl.style.display = "none";
-        frameEl.src = "about:blank";
-        videoEl.style.display = "block";
-        controlsEl.style.display = "flex";
-        videoEl.src = src;
-        videoEl.play();
-        playBtn.textContent = "❚❚";
-      } else if (src && src !== "about:blank") {
-        videoEl.pause();
-        videoEl.style.display = "none";
-        controlsEl.style.display = "none";
-        frameEl.style.display = "block";
+    await addDoc(
+      collection(
+        db, "anime_catalog", animeId,
+        "seasons", seasonId, "episodes"
+      ),
+      {
+        episodeNumber,
+        title,
+        videoUrl,
+        createdAt: serverTimestamp()
       }
-    });
-    observer.observe(frameEl, { attributes: true, attributeFilter: ["src"] });
+    );
 
-    playBtn.onclick = () => {
-      if (videoEl.paused) { videoEl.play(); playBtn.textContent = "❚❚"; }
-      else { videoEl.pause(); playBtn.textContent = "▶"; }
-    };
-    videoEl.onclick = () => playBtn.click();
-    document.getElementById("lz-skip-back").onclick = () => { videoEl.currentTime = Math.max(0, videoEl.currentTime - 10); };
-    document.getElementById("lz-skip-fwd").onclick = () => { videoEl.currentTime = Math.min(videoEl.duration, videoEl.currentTime + 10); };
-    videoEl.ontimeupdate = () => {
-      seekEl.value = (videoEl.currentTime / videoEl.duration) * 100 || 0;
-      timeEl.textContent = `${fmt(videoEl.currentTime)} / ${fmt(videoEl.duration)}`;
-    };
-    seekEl.oninput = () => { videoEl.currentTime = (seekEl.value / 100) * videoEl.duration; };
-    speedBtn.onclick = () => {
-      speedIdx = (speedIdx + 1) % speeds.length;
-      videoEl.playbackRate = speeds[speedIdx];
-      speedBtn.textContent = speeds[speedIdx] + "x";
-    };
-    document.getElementById("lz-fullscreen").onclick = () => {
-      if (videoEl.requestFullscreen) videoEl.requestFullscreen();
-    };
-    document.getElementById("lz-player-close").onclick = () => {
-      oldModal.style.display = "none";
-      videoEl.pause();
-      videoEl.src = "";
-      frameEl.src = "about:blank";
-    };
-  })();
-</script>
-<!-- HIDE STATIC 8-CARD PLACEHOLDER GRID -->
-<script>
-  function hidePlaceholderGrid() {
-    document.querySelectorAll("div, section").forEach((el) => {
-      const txt = el.textContent || "";
-      if (el.textContent.trim().endsWith("anime found")) {
-        el.style.display = "none";
-      }
-      if (el.children.length === 8 && txt.includes("Starbound: First Light") && txt.includes("Rose Circuit")) {
-        el.style.display = "none";
-      }
-    });
+    $("episodeNumber").value = "";
+    $("episodeTitle").value = "";
+    $("episodeUrl").value = "";
+
+    adminMessage("Episode published successfully!");
+
+  } catch (error) {
+    console.error(error);
+    adminMessage("Could not publish episode: " + error.message);
   }
-  hidePlaceholderGrid();
-  setInterval(hidePlaceholderGrid, 300);
+};
+
+function renderAdminAnime() {
+  const host = $("adminAnimeList");
+  if (!host) return;
+
+  host.innerHTML = animeList.length
+    ? animeList.map(a => `
+        <div class="admin-post">
+          <span>${esc(a.title)}</span>
+          <span class="muted">${esc(a.genre || "")}</span>
+        </div>
+      `).join("")
+    : `<p class="muted">No anime published yet.</p>`;
+}
+
+/* PART 6 — EPISODE SEASON DROPDOWN */
+
+$("episodeAnime").addEventListener("change", function() {
+  fillSeasonOptions();
+});
+
 </script>
-
-
 
 </body>
 </html>

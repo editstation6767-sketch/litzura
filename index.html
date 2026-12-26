@@ -1207,9 +1207,13 @@ window.addAnime = async function() {
     adminMessage("Anime added successfully!");
     await loadAnime();
 
-  } catch (error) {
-    console.error(error);
-    adminMessage("Could not add anime: " + error.message);
+} catch (error) {
+  console.error("Add Anime Error:", error);
+
+  adminMessage(
+    "Could not add anime: " +
+    (error?.message || String(error))
+  );
   }
 };
 

@@ -183,7 +183,7 @@ body {
 <section id="membershipPage" class="page">
   <h2 class="section-title">Choose Your <span>Experience</span></h2>
   <div class="plans">
-    <div class="plan"><h3>FREE</h3><div class="price">₹0</div><p>Explore LIT ZURA.</p></div>
+    <div class="plan"><h3>FREE</h3><div class="price">₹11</div><p>Explore LIT ZURA.</p></div>
     <div class="plan featured"><h3>PREMIUM</h3><div class="price">Coming Soon</div><p>Premium membership is being planned.</p></div>
   </div>
   <p class="note">No payments or subscriptions are currently being collected.</p>
@@ -210,6 +210,17 @@ body {
     <div class="admin-grid">
       <label>Anime title<input id="newAnimeTitle" class="field"></label>
       <label>Genre<input id="newAnimeGenre" class="field" placeholder="Romance, Action..."></label>
+      <label>
+  Rating (out of 10)
+  <input
+    id="newAnimeRating"
+    class="field"
+    type="number"
+    min="0"
+    max="10"
+    step="0.1"
+    placeholder="Example: 9.2">
+      </label>
       <label class="wide">
   Anime Cover Image
   <input
@@ -485,6 +496,11 @@ function animeCard(a) {
       <div class="anime-info">
         <h3>${esc(a.title)}</h3>
         <div class="muted">${esc(a.genre || "Anime")}</div>
+
+        <div style="color:#f5c542;margin:6px 0;font-weight:bold">
+          ⭐ ${Number(a.rating || 0).toFixed(1)}/10
+        </div>
+
         <button class="small-btn"
           onclick="openAnime('${esc(a.id)}')">
           View Episodes
@@ -605,8 +621,11 @@ window.openAnime = async function(id) {
       : ""
     }
     <h2 class="section-title">${esc(anime.title)}</h2>
-    <p class="muted">${esc(anime.genre || "Anime")}</p>
-    <p>${esc(anime.description || "")}</p>
+<p class="muted">${esc(anime.genre || "Anime")}</p>
+<p style="color:#f5c542;font-weight:bold;margin:8px 0">
+  ⭐ ${Number(anime.rating || 0).toFixed(1)}/10
+</p>
+<p>${esc(anime.description || "")}</p>
     <div id="seasonContainer">Loading seasons...</div>
   `;
 
@@ -1128,6 +1147,7 @@ window.addAnime = async function() {
 
   const title = $("newAnimeTitle").value.trim();
   const genre = $("newAnimeGenre").value.trim();
+  const rating = Number($("newAnimeRating").value);
   const description =
     $("newAnimeDescription").value.trim();
 
@@ -1135,7 +1155,14 @@ window.addAnime = async function() {
     adminMessage("Enter an anime title.");
     return;
   }
-
+  if (
+  $("newAnimeRating").value === "" ||
+  rating < 0 ||
+  rating > 10
+) {
+  adminMessage("Enter a rating between 0 and 10.");
+  return;
+}
   if (!selectedAnimeCover) {
     adminMessage("Please choose an anime cover from your gallery.");
     return;
@@ -1199,6 +1226,7 @@ window.addAnime = async function() {
 
     $("newAnimeTitle").value = "";
     $("newAnimeGenre").value = "";
+    $("newAnimeRating").value = "";
     $("newAnimeCoverFile").value = "";
     $("newAnimeDescription").value = "";
     $("newAnimePopular").checked = false;
@@ -1365,20 +1393,95 @@ window.addEpisode = async function() {
   }
 };
 
-function renderAdminAnime() {
+async function renderAdminAnime() {
   const host = $("adminAnimeList");
   if (!host) return;
 
-  host.innerHTML = animeList.length
-    ? animeList.map(a => `
-        <div class="admin-post">
-          <span>${esc(a.title)}</span>
-          <span class="muted">${esc(a.genre || "")}</span>
-        </div>
-      `).join("")
-    : `<p class="muted">No anime published yet.</p>`;
-}
+  if (!animeList.length) {
+    host.innerHTML = `<p class="muted">No anime published yet.</p>`;
+    return;
+  }
 
+  let html = "";
+
+  for (const anime of animeList) {
+    html += `
+      <div class="admin-post">
+        <h3>${esc(anime.title)}</h3>
+      </div>
+    `;
+
+    const seasons = await getDocs(
+      query(
+        collection(db, "anime_catalog", anime.id, "seasons"),
+        orderBy("seasonNumber", "asc")
+      )
+    );
+
+    for (const seasonDoc of seasons.docs) {
+      const season = seasonDoc.data();
+
+      const episodes = await getDocs(
+        query(
+          collection(
+            db, "anime_catalog", anime.id,
+            "seasons", seasonDoc.id, "episodes"
+          ),
+          orderBy("episodeNumber", "asc")
+        )
+      );
+
+      html += `<h4>Season ${esc(season.seasonNumber)}</h4>`;
+
+      for (const epDoc of episodes.docs) {
+        const ep = epDoc.data();
+
+        html += `
+          <div class="admin-post">
+            <span>Episode ${esc(ep.episodeNumber)}</span>
+            <button class="small-btn"
+              onclick="deleteEpisode('${anime.id}','${seasonDoc.id}','${epDoc.id}')">
+              Delete
+            </button>
+          </div>
+        `;
+      }
+    }
+  }
+
+  host.innerHTML = html;
+}
+window.deleteEpisode = async function(animeId, seasonId, episodeId) {
+  if (!isAdmin) {
+    adminMessage("Admin login required.");
+    return;
+  }
+
+  const confirmDelete = confirm(
+    "Are you sure you want to delete this episode?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    await deleteDoc(
+      doc(
+        db,
+        "anime_catalog", animeId,
+        "seasons", seasonId,
+        "episodes", episodeId
+      )
+    );
+
+    adminMessage("Episode deleted successfully!");
+
+    await loadAnime();
+
+  } catch (error) {
+    console.error("Delete episode error:", error);
+    adminMessage("Could not delete episode: " + error.message);
+  }
+};
 /* PART 6 — EPISODE SEASON DROPDOWN */
 
 $("episodeAnime").addEventListener("change", function() {

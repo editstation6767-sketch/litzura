@@ -384,6 +384,7 @@ import {
   getDocs,
   doc,
   deleteDoc,
+  updateDoc,
   getDoc,
   setDoc,
   serverTimestamp,
@@ -1217,6 +1218,7 @@ window.addAnime = async function() {
     await addDoc(collection(db, "anime_catalog"), {
       title,
       genre,
+      rating, 
       coverUrl,
       description,
       popular: $("newAnimePopular").checked,
@@ -1394,6 +1396,7 @@ window.addEpisode = async function() {
 };
 
 
+
 async function renderAdminAnime() {
   const host = $("adminAnimeList");
   if (!host) return;
@@ -1409,6 +1412,12 @@ async function renderAdminAnime() {
     html += `
       <div class="admin-post">
         <h3>${esc(anime.title)}</h3>
+
+        <button class="small-btn"
+          onclick="editAnime('${anime.id}')">
+          Edit Anime
+        </button>
+
         <button class="small-btn"
           onclick="deleteAnime('${anime.id}')">
           Delete Anime
@@ -1439,6 +1448,12 @@ async function renderAdminAnime() {
       html += `
         <div class="admin-post">
           <h4>Season ${esc(season.seasonNumber)}</h4>
+
+          <button class="small-btn"
+            onclick="editSeason('${anime.id}','${seasonDoc.id}')">
+            Edit Season
+          </button>
+
           <button class="small-btn"
             onclick="deleteSeason('${anime.id}','${seasonDoc.id}')">
             Delete Season
@@ -1452,6 +1467,12 @@ async function renderAdminAnime() {
         html += `
           <div class="admin-post">
             <span>Episode ${esc(ep.episodeNumber)}</span>
+
+            <button class="small-btn"
+              onclick="editEpisode('${anime.id}','${seasonDoc.id}','${epDoc.id}')">
+              Edit Episode
+            </button>
+
             <button class="small-btn"
               onclick="deleteEpisode('${anime.id}','${seasonDoc.id}','${epDoc.id}')">
               Delete
@@ -1464,8 +1485,180 @@ async function renderAdminAnime() {
 
   host.innerHTML = html;
 }
+window.editAnime = async function(animeId) {
+  if (!isAdmin) return;
 
+  try {
+    const animeRef = doc(db, "anime_catalog", animeId);
+    const snap = await getDoc(animeRef);
 
+    if (!snap.exists()) {
+      adminMessage("Anime not found.");
+      return;
+    }
+
+    const anime = snap.data();
+
+    const title = prompt("Anime title:", anime.title || "");
+    if (title === null) return;
+
+    const genre = prompt("Genre:", anime.genre || "");
+    if (genre === null) return;
+
+    const ratingText = prompt(
+      "Rating (0–10):",
+      anime.rating ?? ""
+    );
+    if (ratingText === null) return;
+
+    const rating = Number(ratingText);
+
+    if (
+      ratingText.trim() === "" ||
+      !Number.isFinite(rating) ||
+      rating < 0 ||
+      rating > 10
+    ) {
+      adminMessage("Enter a rating between 0 and 10.");
+      return;
+    }
+
+    const description = prompt(
+      "Description:",
+      anime.description || ""
+    );
+    if (description === null) return;
+
+    await updateDoc(animeRef, {
+      title: title.trim(),
+      genre: genre.trim(),
+      rating,
+      description: description.trim()
+    });
+
+    adminMessage("Anime updated successfully!");
+    await loadAnime();
+
+  } catch (error) {
+    adminMessage("Update failed: " + error.message);
+  }
+};
+window.editSeason = async function(animeId, seasonId) {
+  if (!isAdmin) return;
+
+  try {
+    const seasonRef = doc(
+      db, "anime_catalog", animeId,
+      "seasons", seasonId
+    );
+
+    const snap = await getDoc(seasonRef);
+
+    if (!snap.exists()) {
+      adminMessage("Season not found.");
+      return;
+    }
+
+    const season = snap.data();
+
+    const numberText = prompt(
+      "Season number:",
+      String(season.seasonNumber || 1)
+    );
+    if (numberText === null) return;
+
+    const seasonNumber = Number(numberText);
+
+    if (!Number.isInteger(seasonNumber) || seasonNumber < 1) {
+      adminMessage("Enter a valid season number.");
+      return;
+    }
+
+    const title = prompt(
+      "Season title:",
+      season.title || ""
+    );
+    if (title === null) return;
+
+    await updateDoc(seasonRef, {
+      seasonNumber,
+      title: title.trim()
+    });
+
+    adminMessage("Season updated successfully!");
+    await loadAnime();
+
+  } catch (error) {
+    adminMessage("Update failed: " + error.message);
+  }
+}; 
+window.editEpisode = async function(animeId, seasonId, episodeId) {
+  if (!isAdmin) return;
+
+  try {
+    const episodeRef = doc(
+      db, "anime_catalog", animeId,
+      "seasons", seasonId,
+      "episodes", episodeId
+    );
+
+    const snap = await getDoc(episodeRef);
+
+    if (!snap.exists()) {
+      adminMessage("Episode not found.");
+      return;
+    }
+
+    const episode = snap.data();
+
+    const numberText = prompt(
+      "Episode number:",
+      String(episode.episodeNumber || 1)
+    );
+    if (numberText === null) return;
+
+    const episodeNumber = Number(numberText);
+
+    if (!Number.isInteger(episodeNumber) || episodeNumber < 1) {
+      adminMessage("Enter a valid episode number.");
+      return;
+    }
+
+    const title = prompt(
+      "Episode title:",
+      episode.title || ""
+    );
+    if (title === null) return;
+
+    const videoUrl = prompt(
+      "Episode video URL:",
+      episode.videoUrl || episode.url || ""
+    );
+    if (videoUrl === null) return;
+
+    try {
+      const parsedUrl = new URL(videoUrl.trim());
+      if (parsedUrl.protocol !== "https:") {
+        throw new Error("HTTPS required");
+      }
+    } catch {
+      adminMessage("Enter a valid HTTPS video URL.");
+      return;
+    }
+
+    await updateDoc(episodeRef, {
+      episodeNumber,
+      title: title.trim(),
+      videoUrl: videoUrl.trim()
+    });
+
+    adminMessage("Episode updated successfully!");
+    await loadAnime();
+
+  } catch (error) {
+    adminMessage("Update failed: " + error.message);
+  }
+};  
 window.deleteEpisode = async function(animeId, seasonId, episodeId) {
   if (!isAdmin) return;
 

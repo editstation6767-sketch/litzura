@@ -1,209 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="LIT ZURA — Anime. Beyond Limits. Discover anime worlds, episodes and stories.">
 <title>LIT ZURA | Anime Beyond Limits</title>
-
 <style>
-:root{--bg:#080808;--panel:#151515;--gold:#f5c542;--text:#fff;--muted:#aaa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:50;background:#111;border-bottom:1px solid #594515;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--gold)}
-.nav{display:flex;gap:7px;flex-wrap:wrap}
-.gold-btn{background:var(--gold);color:#080808;border:0;border-radius:6px;padding:10px 13px;font-weight:bold}
-.ghost{background:#191919;color:var(--gold);border:1px solid #66521b;border-radius:6px;padding:9px 12px}
-.page{display:none;padding:28px 5%;min-height:65vh}
-.page.active{display:block}
-.hero{padding:65px 7%;min-height:340px;background:radial-gradient(ellipse at 80% 40%,#59420d,#17120a 35%,#080808 75%);display:flex;align-items:center}
-.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:12px 0}
-.hero h1 span,.section-title span{color:var(--gold)}
-.hero p{color:#ccc;max-width:500px}
-.tag{color:var(--gold);letter-spacing:3px;font-size:12px}
-.section{margin:28px 0 40px}
-.section-title{font-size:24px;margin:0 0 8px}
-.sub,.muted{color:var(--muted)}
-.anime-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.anime-card{background:var(--panel);border:1px solid #333;border-radius:8px;overflow:hidden}
-.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222;display:block}
-.cover-fallback{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:12px;color:var(--gold);font-weight:bold;background:#211b0e}
-.anime-info{padding:10px}
-.anime-info h3{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}
-.small-btn{background:#191919;color:var(--gold);border:1px solid #66521b;border-radius:5px;padding:7px 9px;margin-top:7px}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
-.field{width:100%;min-width:0;padding:11px;background:#191919;color:white;border:1px solid #555;border-radius:6px}
-.controls .field{flex:1;min-width:130px}
-.empty,.note{padding:20px;border:1px dashed #594515;border-radius:8px;color:var(--muted);text-align:center}
-.detail-head{display:flex;gap:15px;margin:20px 0;align-items:flex-start}
-.detail-cover{width:115px;aspect-ratio:3/4;object-fit:cover;background:#222;border-radius:7px}
-.season{background:var(--panel);border:1px solid #594515;border-radius:8px;margin:13px 0;padding:12px}
-.season-head{color:var(--gold);font-weight:bold;margin-bottom:10px}
-.episode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.episode-btn{background:#222;color:white;border:1px solid #444;border-radius:5px;padding:10px;text-align:left}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.plan{background:var(--panel);border:1px solid #444;border-radius:8px;padding:18px}
-.plan.featured{border-color:var(--gold)}
-.price{font-size:24px;color:var(--gold)}
-footer{padding:30px 5%;text-align:center;border-top:1px solid #333;color:#aaa}
-footer strong{color:var(--gold)}
-.admin-panel{display:none;text-align:left;background:#111;border:1px solid var(--gold);border-radius:9px;padding:16px;margin-top:18px}
-.admin-panel.open{display:block}
-.admin-panel h2,.admin-panel h3{color:var(--gold)}
-.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.admin-grid label{font-size:13px;color:#ddd}
-.admin-grid input,.admin-grid textarea,.admin-grid select{margin-top:5px}
-.wide{grid-column:1/-1}
-.message{color:var(--gold);min-height:22px}
-.hidden{display:none!important}
-.modal,.player-modal{display:none;position:fixed;inset:0;background:#000e;z-index:200;align-items:center;justify-content:center;padding:12px}
-.modal.open,.player-modal.open{display:flex}
-.modal-box,.player-shell{width:min(650px,100%);max-height:92vh;overflow:auto;background:#151515;border:1px solid var(--gold);border-radius:9px;padding:16px}
-.modal-head,.player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.close{background:none;border:0;color:white;font-size:26px}
-.media{aspect-ratio:16/9;background:#000;margin-top:10px}
-.media video,.media iframe{width:100%;height:100%;border:0;display:block}
-.player-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.player-bottom button{background:#222;color:var(--gold);border:1px solid #555;padding:9px;border-radius:5px}
-.admin-post{display:flex;justify-content:space-between;gap:10px;background:#222;padding:9px;margin:7px 0}
-@media(max-width:560px){
-.topbar{flex-direction:column;align-items:stretch}
-.nav{display:grid;grid-template-columns:repeat(4,1fr)}
-.nav button{font-size:11px;padding:9px 3px}
-.hero{padding:45px 5%;min-height:300px}
-.page{padding:22px 4%}
-.admin-grid,.plans{grid-template-columns:1fr}
-.episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-} 
-  @media(max-width:560px){
-  .topbar{flex-direction:column;align-items:stretch}
-  .hero{padding:45px 5%;min-height:300px}
-  .page{padding:22px 4%}
-  .admin-grid,.plans{grid-template-columns:1fr}
-  .episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+:root{--bg:#080808;--panel:#141414;--panel2:#1c1a15;--gold:#f5c542;--gold2:#c99b22;--text:#fff;--muted:#aaa;--line:#302817;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;padding-bottom:76px}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;min-height:66px;padding:10px clamp(14px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(8,8,8,.96);border-bottom:1px solid #3b3018;backdrop-filter:blur(14px)}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px;white-space:nowrap}.logo span{color:var(--gold)}.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nav button,.ghost{background:transparent;border:1px solid transparent;color:#ddd;padding:9px 12px;border-radius:999px}.nav button:hover,.nav button:focus-visible,.ghost:hover{color:var(--gold);border-color:#65501c}.top-actions{display:flex;gap:8px;align-items:center}.gold-btn{background:var(--gold);color:#090909;border:0;border-radius:999px;padding:11px 18px;font-weight:800;box-shadow:0 5px 22px #f5c54222}.gold-btn:hover{background:#ffda69;transform:translateY(-1px)}
+.page{display:none;padding:28px clamp(14px,4vw,52px);min-height:65vh}.page.active{display:block}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:440px;border:1px solid #4a3a19;border-radius:20px;padding:clamp(28px,5vw,68px);display:flex;align-items:flex-end;background:radial-gradient(ellipse at 75% 20%,#806022 0,transparent 34%),radial-gradient(ellipse at 55% 60%,#342514 0,transparent 55%),linear-gradient(110deg,#19130b,#080808 72%)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080808 0%,#080808d9 38%,#08080833 100%),linear-gradient(0deg,#080808 0%,transparent 55%)}.hero-art{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 72% 42%,#d49a3b55,transparent 23%),radial-gradient(circle at 82% 70%,#7a351d66,transparent 30%);}
+.hero-content{max-width:610px}.tag{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-2px;margin:15px 0}.hero h1 span,.section-title span{color:var(--gold)}.hero p{max-width:520px;color:#d0c9bd;line-height:1.6}.hero-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#ddd;font-size:13px;margin:14px 0}.pill{background:#ffffff20;border:1px solid #ffffff25;border-radius:99px;padding:6px 10px}.hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.hero-actions .ghost{border-color:#75602e;color:#fff}
+.section{margin:34px 0 42px}.genre-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.genre-tiles button{min-height:62px;border:1px solid #473817;border-radius:10px;background:linear-gradient(135deg,#292012,#121212);color:#f5c542;font-weight:700}.genre-tiles button:hover{border-color:#f5c542;background:#241d10}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-title{font-size:clamp(19px,2.2vw,25px);margin:0;font-weight:750}.section-link{color:var(--gold);background:none;border:0}.sub,.muted{color:var(--muted)}.anime-grid{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#70551b #171717}.anime-card{flex:0 0 clamp(142px,17vw,205px);min-width:0;background:transparent;border:0;border-radius:11px;overflow:hidden;scroll-snap-align:start;transition:transform .2s}.anime-card:hover{transform:translateY(-4px)}.cover,.cover-fallback{width:100%;aspect-ratio:16/10;object-fit:cover;background:#211b0e;display:grid;place-items:center;border-radius:10px;cursor:pointer}.cover-fallback{aspect-ratio:16/10;color:var(--gold);font-weight:bold;text-align:center;padding:12px;border:1px solid #55431d}.anime-info{padding:8px 1px}.anime-info h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}.anime-info .muted{font-size:12px}.small-btn{background:#191919;color:var(--gold);border:1px solid #66521b;border-radius:999px;padding:7px 11px;margin-top:7px}.continue-card .cover{aspect-ratio:16/9}.progress-track{height:3px;background:#555;margin-top:-3px;position:relative}.progress-track span{display:block;height:3px;background:var(--gold);width:32%}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.field{width:100%;min-width:0;padding:12px 14px;background:#171717;color:white;border:1px solid #4b4028;border-radius:9px;outline:none}.field:focus{border-color:var(--gold)}.controls .field{flex:1;min-width:150px}.empty,.note{padding:22px;border:1px dashed #594515;border-radius:12px;color:var(--muted);text-align:center;min-width:100%}.detail-head{display:flex;gap:18px;margin:20px 0;align-items:flex-start}.detail-cover{width:155px;aspect-ratio:3/4;object-fit:cover;background:#222;border-radius:12px}.season{background:var(--panel);border:1px solid #594515;border-radius:12px;margin:13px 0;padding:16px}.season-head{color:var(--gold);font-weight:bold;margin-bottom:10px}.episode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}.episode-btn{background:#222;color:white;border:1px solid #444;border-radius:8px;padding:12px;text-align:left}.episode-btn:hover{border-color:var(--gold)}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}.plan{background:var(--panel);border:1px solid #444;border-radius:14px;padding:22px}.plan.featured{border-color:var(--gold)}.price{font-size:26px;color:var(--gold)}footer{padding:28px clamp(14px,4vw,52px);text-align:center;border-top:1px solid #332a19;color:#aaa}footer strong{color:var(--gold)}
+.admin-panel{display:none;text-align:left;background:#111;border:1px solid var(--gold);border-radius:14px;padding:18px;margin:18px auto 0;max-width:1050px}.admin-panel.open{display:block}.admin-panel h2,.admin-panel h3{color:var(--gold)}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-grid label{font-size:13px;color:#ddd}.admin-grid input,.admin-grid textarea,.admin-grid select{margin-top:5px}.wide{grid-column:1/-1}.message{color:var(--gold);min-height:22px}.hidden{display:none!important}.modal,.player-modal{display:none;position:fixed;inset:0;background:#000e;z-index:200;align-items:center;justify-content:center;padding:12px}.modal.open,.player-modal.open{display:flex}.modal-box,.player-shell{width:min(650px,100%);max-height:92vh;overflow:auto;background:#151515;border:1px solid var(--gold);border-radius:16px;padding:18px}.modal-head,.player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{background:none;border:0;color:white;font-size:28px}.media{aspect-ratio:16/9;background:#000;margin-top:10px}.media video,.media iframe{width:100%;height:100%;border:0;display:block}.player-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.player-bottom button{background:#222;color:var(--gold);border:1px solid #555;padding:9px 12px;border-radius:8px}.admin-post{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#222;padding:10px;margin:7px 0;border-radius:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:999;display:grid;grid-template-columns:repeat(4,1fr);background:#080808f5;border-top:1px solid #8b6a20;padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottom-nav button{background:transparent;border:0;color:#c9a227;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px}.bottom-nav button span{font-size:11px;color:#ddd}
+@media(min-width:1050px){.home-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:26px;align-items:start}.home-main .hero{min-height:430px}.home-side{padding-top:4px}.home-side .anime-card{flex-basis:145px}}
+@media(max-width:700px){.topbar{flex-wrap:wrap;padding:10px 14px}.nav{order:3;width:100%;justify-content:center}.nav button{font-size:12px;padding:7px}.top-actions{margin-left:auto}.page{padding:18px 14px}.hero{min-height:370px;padding:26px 20px}.hero h1{font-size:46px}.anime-card{flex-basis:145px}.plans,.admin-grid{grid-template-columns:1fr}.wide{grid-column:auto}.detail-head{flex-direction:column}.detail-cover{width:125px}}
 
-/* BOTTOM NAVIGATION */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 999;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #080808;
-  border-top: 1px solid #c9a227;
-  padding: 8px 4px;
-  padding-bottom: calc(8px + env(safe-area-inset-bottom));
-}
+/* LIT ZURA CINEMATIC REFERENCE LAYOUT */
+body{background:#090807;color:#f7f5f0;padding-bottom:0}
+.topbar{background:#090807;border:0;min-height:58px;padding:9px clamp(16px,3vw,42px)}
+.logo{font-size:23px;letter-spacing:2.5px}.nav{gap:4px}.nav button{font-size:13px;color:#ddd}.gold-btn{background:#f4c542;color:#080808}
+.page{padding:0 clamp(14px,3vw,42px);min-height:70vh}.page.active{display:block}
+#homePage{padding-top:12px}
+.home-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(310px,1fr);gap:clamp(20px,3vw,38px);align-items:start;max-width:1600px;margin:0 auto}
+.home-main,.home-side{min-width:0}.hero{min-height:470px;height:min(54vw,570px);max-height:570px;border:0;border-radius:14px;padding:28px 28px 34px;align-items:flex-end;background:#17120e;background-size:cover;background-position:center;box-shadow:inset 0 -180px 140px -50px #080604}
+.hero:before{background:linear-gradient(90deg,#080706b8 0%,#08070655 58%,transparent 100%),linear-gradient(0deg,#080706 0%,#080706a6 24%,transparent 78%)}
+.hero-art{background:radial-gradient(circle at 70% 30%,#c38c3b22,transparent 35%)}
+.hero-content{max-width:570px;position:relative}.tag{letter-spacing:1px;color:#f5c542}.hero h1{font-size:clamp(36px,4vw,58px);letter-spacing:-1.5px;margin:9px 0}.hero h1 span{color:#fff}.hero-meta{font-size:12px;margin:10px 0}.hero p{font-size:12px;line-height:1.45;max-width:440px;margin:8px 0;color:#e5dfd5}.hero-actions{margin-top:16px}.hero-actions .gold-btn{background:#fff;color:#111;box-shadow:none}.hero-actions .ghost{border-color:#777;border-radius:99px;font-size:12px}
+.hero-dots{position:absolute;right:24px;bottom:26px;display:flex;gap:7px}.hero-dots i{display:block;width:44px;height:3px;background:#888;border-radius:5px}.hero-dots i:first-child{background:#fff}
+.section{margin:25px 0 34px}.section-head{margin-bottom:12px}.section-title{font-size:18px;font-weight:600;color:#fff}.section-title span{color:inherit}.section-link{font-size:12px;color:#eee;border:1px solid #333;border-radius:20px;padding:8px 13px}
+.poster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.poster-grid .anime-card{width:auto;min-width:0;flex:auto;overflow:visible}.poster-grid .cover,.poster-grid .cover-fallback{aspect-ratio:16/10;border-radius:7px}.poster-grid .anime-info{padding:5px 0}.poster-grid .anime-info h3{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.poster-grid .anime-info .muted,.poster-grid .anime-info>div[style]{display:none}.poster-grid .small-btn{display:none}
+.home-side{padding-top:0}.side-section{margin:12px 0 34px}.side-section .section-title{font-size:17px;margin:0 0 14px}.side-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.side-strip .anime-card{min-width:0;flex:auto;width:auto}.side-strip .cover,.side-strip .cover-fallback{aspect-ratio:16/10;border-radius:7px}.side-strip .anime-info{padding:5px 0}.side-strip .anime-info h3{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-strip .anime-info .muted,.side-strip .anime-info>div[style],.side-strip .small-btn{display:none}
+.studio-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.studio{text-align:center;min-width:0}.studio-mark{width:clamp(58px,6vw,88px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:radial-gradient(circle,#27345d,#07134a 70%);border:1px solid #333;color:#fff;font-weight:900;font-size:11px;letter-spacing:-.5px;text-align:center;padding:5px}.studio:nth-child(2) .studio-mark{background:radial-gradient(circle,#e8e8e8,#a9b9d8);color:#333}.studio:nth-child(3) .studio-mark{background:radial-gradient(circle,#233b5c,#03050a)}.studio:nth-child(4) .studio-mark{background:radial-gradient(circle,#d4c6a0,#596b65);color:#222}.studio:nth-child(5) .studio-mark{background:radial-gradient(circle,#202020,#000)}.studio small{font-size:10px;line-height:1.2;display:block;color:#ddd}
+.genre-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.genre-card{min-height:94px;border:0;border-radius:8px;overflow:hidden;position:relative;color:#fff;font-size:15px;font-weight:600;background:linear-gradient(135deg,#38281c,#111);display:flex;align-items:flex-end;justify-content:center;padding:12px 5px;text-shadow:0 2px 6px #000}.genre-card:nth-child(2){background:linear-gradient(135deg,#43503a,#171b15)}.genre-card:nth-child(3){background:linear-gradient(135deg,#3d4146,#0a0b0c)}.genre-card:nth-child(4){background:linear-gradient(135deg,#24384a,#0a0d12)}.genre-card:nth-child(5){background:linear-gradient(135deg,#48352a,#12100e)}.genre-card:nth-child(6){background:linear-gradient(135deg,#573a3a,#151010)}
+.continue-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.continue-grid .anime-card{flex:auto;min-width:0}.continue-grid .cover,.continue-grid .cover-fallback{aspect-ratio:16/10}.progress-track{height:3px;margin:0 0 3px;background:#777}.progress-track span{background:#e22;width:35%}
+.genre-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.controls .field{background:#171717}.detail-head{gap:20px}
+footer{margin-top:35px}
+@media(max-width:1050px){.home-layout{grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);gap:20px}.hero{min-height:410px}.poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.continue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{flex-wrap:wrap}.nav{order:3;width:100%;justify-content:center}.home-layout{display:flex;flex-direction:column}.home-main,.home-side{width:100%}.hero{height:430px;min-height:380px;padding:22px 18px}.hero h1{font-size:42px}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.side-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.genre-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-row{gap:5px}.studio small{font-size:9px}.studio-mark{width:58px}.page{padding-left:14px;padding-right:14px}}
 
-.bottom-nav button {
-  background: transparent;
-  border: none;
-  color: #c9a227;
-  font-size: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 2px;
-}
-
-.bottom-nav button span {
-  font-size: 11px;
-}
-
-body {
-  padding-bottom: 75px;
-}
-</style>
+  </style>
 </head>
-
 <body>
-
 <header class="topbar">
   <div class="logo">LIT <span>ZURA</span></div>
-
-  <button
-    id="accountButton"
-    class="ghost"
-    onclick="openProfile()">
-    ♙ Account
-  </button>
-</header>
-
-<main>
-
-<section id="homePage" class="page active">
-  <div class="hero">
-    <div>
-      <div class="tag">WELCOME TO A NEW WORLD</div>
-      <h1>ANIME.<br><span>BEYOND LIMITS.</span></h1>
-      <p>Discover unforgettable worlds and stories waiting to come alive.</p>
-      <button class="gold-btn" onclick="showPage('search')">Explore Anime</button>
-    </div>
-  </div>
-  <div id="homeSections"></div>
-  <div class="section">
-    <h2 class="section-title">Continue <span>Watching</span></h2>
-    <div id="continueGrid" class="anime-grid"></div>
-  </div>
-</section>
-
-<section id="searchPage" class="page">
-  <h2 class="section-title">Search <span>Anime</span></h2>
-  <div class="controls">
-    <input id="searchInput" class="field" placeholder="Search anime..." oninput="renderSearch()">
-    <select id="genreFilter" class="field" onchange="renderSearch()">
-      <option value="all">All categories</option>
-      <option>Romance</option><option>Adventure</option>
-      <option>Action</option><option>Fantasy</option>
-      <option>Drama</option><option>Comedy</option>
-      <option>Sci-Fi</option><option>Horror</option>
-    </select>
-    <select id="sortFilter" class="field" onchange="renderSearch()">
-      <option value="az">Name: A–Z</option>
-      <option value="za">Name: Z–A</option>
-    </select>
-  </div>
-  <div id="searchResults" class="anime-grid"></div>
-</section>
-
-<section id="detailPage" class="page">
-  <button class="ghost" onclick="showPage('search')">← Back</button>
-  <div id="animeDetail"></div>
-</section>
-
-<section id="membershipPage" class="page">
-  <h2 class="section-title">Choose Your <span>Experience</span></h2>
-  <div class="plans">
-    <div class="plan"><h3>FREE</h3><div class="price">₹11</div><p>Explore LIT ZURA.</p></div>
-    <div class="plan featured"><h3>PREMIUM</h3><div class="price">Coming Soon</div><p>Premium membership is being planned.</p></div>
-  </div>
-  <p class="note">No payments or subscriptions are currently being collected.</p>
-</section>
-
-<section id="aboutPage" class="page">
-  <h2 class="section-title">About <span>LIT ZURA</span></h2>
-  <p class="note">Welcome to the LIT ZURA universe. Anime. Beyond Limits.</p>
-</section>
-
-</main>
-
-<footer>
-  <strong>LIT ZURA</strong><br>
-  Anime. Beyond Limits.
-  <div style="margin-top:15px">
-    <button id="adminToggle" class="ghost hidden" onclick="toggleAdmin()">⚙ Admin Dashboard</button>
+  <nav class="nav" aria-label="Main navigation">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('search')">Anime</button>
+    <button onclick="showPage('membership')">Membership</button>
+    <button onclick="showPage('about')">About</button>
+  </nav>
+  <div class="top-actions">
+    <button class="ghost" onclick="showPage('search')" aria-label="Search anime">⌕ Search</button>
     <button id="loginButton" class="gold-btn" onclick="openAuth()">♛ Login</button>
+    <button id="accountButton" class="ghost" onclick="openProfile()">♙ Account</button>
   </div>
-
+</header>
+<main>
+<section id="homePage" class="page active">
+ <div class="home-layout">
+  <div class="home-main">
+   <div class="hero" id="featuredHero"><div class="hero-art"></div><div class="hero-content">
+    <div class="hero-meta"><span class="pill" id="featuredStatus">FEATURED ANIME</span><span id="featuredYear">LIT ZURA</span><span id="featuredGenre">Anime • Adventure</span></div>
+    <h1 id="featuredTitle">ANIME.<br><span>BEYOND LIMITS.</span></h1>
+    <p id="featuredDescription">Discover unforgettable worlds, legendary heroes and stories waiting to come alive.</p>
+    <div class="hero-actions"><button class="gold-btn" id="featuredWatch" onclick="showPage('search')">▶ Watch Now</button><button class="ghost" id="featuredDetails" onclick="showPage('search')">Details ↗</button></div>
+   </div><div class="hero-dots"><i></i><i></i><i></i></div></div>
+   <div class="section"><div class="section-head"><h2 class="section-title">Trending <span>Anime</span></h2><button class="section-link" onclick="showPage('search')">View All ↗</button></div><div id="trendingGrid" class="poster-grid"></div></div>
+   <div class="section"><div class="section-head"><h2 class="section-title">Continue Watching</h2><button class="section-link" onclick="showPage('search')">View All ↗</button></div><div id="continueGrid" class="continue-grid"></div></div>
+   <div id="homeSections"></div>
+  </div>
+  <aside class="home-side">
+   <div class="side-section"><h2 class="section-title">Continue Watching</h2><div id="sideContinueGrid" class="side-strip"></div></div>
+   <div class="side-section"><h2 class="section-title">Horror</h2><div id="horrorGrid" class="side-strip"></div></div>
+   <div class="side-section"><h2 class="section-title">Only the Best Studios, Only for You</h2><div class="studio-row"><div class="studio"><div class="studio-mark">TOEI</div><small>Toei Animation</small></div><div class="studio"><div class="studio-mark">MAPPA</div><small>MAPPA</small></div><div class="studio"><div class="studio-mark">UFOTABLE</div><small>Ufotable</small></div><div class="studio"><div class="studio-mark">MADHOUSE</div><small>Madhouse</small></div><div class="studio"><div class="studio-mark">BONES</div><small>Bones Film</small></div></div></div>
+   <div class="side-section"><h2 class="section-title">Genres</h2><div class="genre-cards"><button class="genre-card" onclick="filterHomeGenre('Action')">Action</button><button class="genre-card" onclick="filterHomeGenre('Adventure')">Adventure</button><button class="genre-card" onclick="filterHomeGenre('Horror')">Horror</button><button class="genre-card" onclick="filterHomeGenre('Crime')">Crime</button><button class="genre-card" onclick="filterHomeGenre('Drama')">Drama</button><button class="genre-card" onclick="filterHomeGenre('Romance')">Romance</button></div></div>
+  </aside>
+ </div>
+</section>
+<section id="searchPage" class="page"><div class="section-head"><h2 class="section-title">Discover <span>Anime</span></h2></div><div class="controls"><input id="searchInput" class="field" placeholder="Search anime..." oninput="renderSearch()"><select id="genreFilter" class="field" onchange="renderSearch()"><option value="all">All categories</option><option>Romance</option><option>Adventure</option><option>Action</option><option>Fantasy</option><option>Drama</option><option>Comedy</option><option>Sci-Fi</option><option>Horror</option></select><select id="sortFilter" class="field" onchange="renderSearch()"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div><div id="searchResults" class="anime-grid"></div></section>
+<section id="detailPage" class="page"><button class="ghost" onclick="showPage('search')">← Back</button><div id="animeDetail"></div></section>
+<section id="membershipPage" class="page"><h2 class="section-title">Choose Your <span>Experience</span></h2><div class="plans"><div class="plan"><h3>FREE</h3><div class="price">Explore</div><p>Discover the LIT ZURA anime universe.</p></div><div class="plan featured"><h3>PREMIUM</h3><div class="price">Coming Soon</div><p>Premium membership is being planned.</p></div></div><p class="note">No payments or subscriptions are currently being collected.</p></section>
+<section id="aboutPage" class="page"><h2 class="section-title">About <span>LIT ZURA</span></h2><p class="note">Welcome to the LIT ZURA universe. Anime. Beyond Limits.</p></section>
+</main>
+<footer><strong>LIT ZURA</strong><br>Anime. Beyond Limits.<div style="margin-top:15px"><button id="adminToggle" class="ghost hidden" onclick="toggleAdmin()">⚙ Admin Dashboard</button></div>
   <div id="adminPanel" class="admin-panel">
     <h2>Admin Dashboard</h2>
     <h3>Add Anime</h3>
@@ -265,12 +149,7 @@ body {
     <div id="adminAnimeList"></div>
   </div>
 </footer>
-<nav class="bottom-nav">
-  <button onclick="showPage('home')">🏠<span>Home</span></button>
-  <button onclick="showPage('search')">⌕<span>Search</span></button>
-  <button onclick="showPage('membership')">♛<span>Membership</span></button>
-  <button onclick="showPage('about')">ⓘ<span>About Us</span></button>
-</nav>
+  <nav class="bottom-nav"><button onclick="showPage('home')">⌂<span>Home</span></button><button onclick="showPage('search')">⌕<span>Search</span></button><button onclick="showPage('membership')">♛<span>Membership</span></button><button onclick="showPage('about')">ⓘ<span>About Us</span></button></nav>
   <div id="profileModal" class="modal">
   <div class="modal-box">
 
@@ -391,7 +270,7 @@ import {
   query,
   orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-  
+
 const firebaseConfig = {
   apiKey: "AIzaSyBH-Wmw2H3EsTDPyWWPTqQsu4R8joKNHXE",
   authDomain: "litzura.firebaseapp.com",
@@ -478,8 +357,7 @@ function progressAnime() {
     .map(([id]) => animeList.find(a => a.id === id))
     .filter(Boolean);
 }
-
-// PART 3 — HOMEPAGE, SEARCH AND ANIME DETAILS
+  // PART 4 — HOMEPAGE, SEARCH AND ANIME DETAILS
 
 function animeCard(a) {
   return `
@@ -497,11 +375,9 @@ function animeCard(a) {
       <div class="anime-info">
         <h3>${esc(a.title)}</h3>
         <div class="muted">${esc(a.genre || "Anime")}</div>
-
         <div style="color:#f5c542;margin:6px 0;font-weight:bold">
           ⭐ ${Number(a.rating || 0).toFixed(1)}/10
         </div>
-
         <button class="small-btn"
           onclick="openAnime('${esc(a.id)}')">
           View Episodes
@@ -524,26 +400,84 @@ function renderSection(title, items) {
   `;
 }
 
+function filterHomeGenre(genre) {
+  showPage('search');
+  const field = $('genreFilter');
+
+  if (field) {
+    const option = [...field.options].find(
+      o => o.value.toLowerCase() === genre.toLowerCase() ||
+           o.text.toLowerCase() === genre.toLowerCase()
+    );
+
+    if (option) field.value = option.value;
+    else field.value = 'all';
+  }
+
+  const input = $('searchInput');
+  if (input) input.value = '';
+
+  renderSearch();
+}
+
+window.filterHomeGenre = filterHomeGenre;
+
 function renderHome() {
   const recent = progressAnime();
+  const trending = animeList.filter(a => a.trending || a.popular);
+  const featured = trending[0] || animeList[0];
 
-  $("homeSections").innerHTML =
-    renderSection("Recently Watched", recent) +
-    renderSection("Popular",
-      animeList.filter(a => a.popular)) +
-    renderSection("Trending",
-      animeList.filter(a => a.trending)) +
-    renderSection("Romance",
-      animeList.filter(a =>
-        (a.genre || "").toLowerCase() === "romance")) +
-    renderSection("Adventure",
-      animeList.filter(a =>
-        (a.genre || "").toLowerCase() === "adventure")) +
-    renderSection("All Anime", animeList);
+  if (featured) {
+    const hero = $('featuredHero');
+    const title = $('featuredTitle');
+    const desc = $('featuredDescription');
+    const genre = $('featuredGenre');
+    const details = $('featuredDetails');
+    const watch = $('featuredWatch');
 
-  $("continueGrid").innerHTML = recent.length
-    ? recent.map(animeCard).join("")
-    : `<div class="empty">Your watched anime will appear here.</div>`;
+    if (hero && featured.coverUrl) {
+      hero.style.backgroundImage =
+        `linear-gradient(90deg,#080706b8 0%,#08070655 58%,transparent 100%),linear-gradient(0deg,#080706 0%,#080706a6 24%,transparent 78%),url("${esc(featured.coverUrl)}")`;
+    }
+
+    if (title) title.textContent = featured.title || 'Featured Anime';
+    if (desc) desc.textContent = featured.description || 'Discover this story and explore its episodes on LIT ZURA.';
+    if (genre) genre.textContent = featured.genre || 'Anime';
+    if (details) details.onclick = () => openAnime(featured.id);
+    if (watch) watch.onclick = () => openAnime(featured.id);
+
+    const status = $('featuredStatus');
+    if (status) {
+      status.textContent = featured.trending
+        ? 'TRENDING NOW'
+        : 'FEATURED ANIME';
+    }
+  }
+
+  const cardHTML = items =>
+    items.length
+      ? items.map(animeCard).join('')
+      : '<div class="empty">Anime will appear here when published.</div>';
+
+  $('trendingGrid').innerHTML =
+    cardHTML(trending.length ? trending : animeList);
+
+  $('continueGrid').innerHTML =
+    recent.length
+      ? recent.map(animeCard).join('')
+      : '<div class="empty">Your watched anime will appear here.</div>';
+
+  $('sideContinueGrid').innerHTML = cardHTML(recent.slice(0,3));
+
+  const horror = animeList.filter(a =>
+    (a.genre || '').toLowerCase().includes('horror')
+  );
+
+  $('horrorGrid').innerHTML = cardHTML(horror.slice(0,3));
+
+  $('homeSections').innerHTML =
+    renderSection('Popular Anime', animeList.filter(a => a.popular)) +
+    renderSection('All Anime', animeList);
 }
 
 window.renderSearch = function() {
@@ -600,9 +534,8 @@ async function loadAnime() {
   }
 
   renderHome();
-renderSearch();
-refreshAdminSelects();
-  
+  renderSearch();
+  refreshAdminSelects();
 }
 
 window.openAnime = async function(id) {
@@ -611,6 +544,7 @@ window.openAnime = async function(id) {
 
   currentAnime = anime;
   currentEpisodes = [];
+
   $("animeDetail").innerHTML = `
     ${
       anime.coverUrl
@@ -622,11 +556,11 @@ window.openAnime = async function(id) {
       : ""
     }
     <h2 class="section-title">${esc(anime.title)}</h2>
-<p class="muted">${esc(anime.genre || "Anime")}</p>
-<p style="color:#f5c542;font-weight:bold;margin:8px 0">
-  ⭐ ${Number(anime.rating || 0).toFixed(1)}/10
-</p>
-<p>${esc(anime.description || "")}</p>
+    <p class="muted">${esc(anime.genre || "Anime")}</p>
+    <p style="color:#f5c542;font-weight:bold;margin:8px 0">
+      ⭐ ${Number(anime.rating || 0).toFixed(1)}/10
+    </p>
+    <p>${esc(anime.description || "")}</p>
     <div id="seasonContainer">Loading seasons...</div>
   `;
 
@@ -651,8 +585,7 @@ window.openAnime = async function(id) {
       const episodeSnap = await getDocs(
         query(
           collection(
-            db,
-            "anime_catalog", id,
+            db, "anime_catalog", id,
             "seasons", season.id,
             "episodes"
           ),
@@ -674,7 +607,7 @@ window.openAnime = async function(id) {
         <div class="section">
           <h3>Season ${esc(season.seasonNumber)}</h3>
           <div class="episode-list">
-            ${episodes.map((ep, index) => `
+            ${episodes.map(ep => `
               <button class="episode-btn"
                 onclick="playEpisode('${esc(ep.id)}')">
                 Episode ${esc(ep.episodeNumber)}
@@ -699,46 +632,80 @@ window.openAnime = async function(id) {
 
 loadAnime();
 
-/* PART 4 — VIDEO PLAYER AND AUTONEXT */
+/* END OF PART 4 — PART 5 STARTS WITH VIDEO PLAYER */
+  // PART 5 — VIDEO PLAYER AND PLAYBACK FUNCTIONS
 
 function getVideoSource(url) {
+  if (!url) return null;
+
   try {
-    const u = new URL(url);
-    if (u.protocol !== "https:") return null;
+    const parsed = new URL(url.trim());
 
-    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.href)) {
-      return { type: "video", url: u.href };
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
     }
 
-    if (u.hostname.includes("youtube.com")) {
-      const id = u.searchParams.get("v");
+    const host = parsed.hostname.toLowerCase();
+
+    // Direct video files
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(parsed.pathname + parsed.search)) {
+      return {
+        type: "video",
+        url: parsed.href
+      };
+    }
+
+    // YouTube
+    if (
+      host === "youtube.com" ||
+      host === "www.youtube.com" ||
+      host === "m.youtube.com"
+    ) {
+      if (parsed.pathname === "/watch") {
+        const id = parsed.searchParams.get("v");
+        if (id) {
+          return {
+            type: "iframe",
+            url: "https://www.youtube.com/embed/" + encodeURIComponent(id)
+          };
+        }
+      }
+
+      if (parsed.pathname.startsWith("/embed/")) {
+        return { type: "iframe", url: parsed.href };
+      }
+    }
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+
       if (id) {
         return {
-          type: "frame",
-          url: "https://www.youtube.com/embed/" +
-            encodeURIComponent(id) + "?autoplay=1"
+          type: "iframe",
+          url: "https://www.youtube.com/embed/" + encodeURIComponent(id)
         };
       }
     }
 
-    if (u.hostname === "youtu.be") {
-      const id = u.pathname.slice(1);
-      if (id) {
-        return {
-          type: "frame",
-          url: "https://www.youtube.com/embed/" +
-            encodeURIComponent(id) + "?autoplay=1"
-        };
+    // Rumble embed links
+    if (host === "rumble.com" || host === "www.rumble.com") {
+      if (parsed.pathname.startsWith("/embed/")) {
+        return { type: "iframe", url: parsed.href };
       }
     }
 
-    if (u.hostname.includes("rumble.com")) {
-      return { type: "frame", url: u.href };
+    // Other HTTPS embed links
+    if (parsed.pathname.includes("/embed/")) {
+      return { type: "iframe", url: parsed.href };
     }
 
-    return { type: "frame", url: u.href };
+    return {
+      type: "iframe",
+      url: parsed.href
+    };
 
-  } catch {
+  } catch (error) {
+    console.error("Invalid video URL:", error);
     return null;
   }
 }
@@ -746,85 +713,123 @@ function getVideoSource(url) {
 window.playEpisode = function(id) {
   const index = currentEpisodes.findIndex(ep => ep.id === id);
 
-  if (index < 0) return;
+  if (index === -1) {
+    alert("Episode not found.");
+    return;
+  }
 
   currentEpisodeIndex = index;
-  startCurrentEpisode();
+  playCurrentEpisode();
 };
 
-function startCurrentEpisode() {
-  const ep = currentEpisodes[currentEpisodeIndex];
-  if (!ep) return;
+function playCurrentEpisode() {
+  const episode = currentEpisodes[currentEpisodeIndex];
 
-  const source = getVideoSource(ep.videoUrl || ep.url);
+  if (!episode) return;
+
+  const video = $("mediaVideo");
+  const frame = $("mediaFrame");
+
+  const videoURL =
+    episode.videoUrl ||
+    episode.episodeUrl ||
+    episode.url ||
+    "";
+
+  const source = getVideoSource(videoURL);
 
   if (!source) {
-    alert("This video URL is invalid or unsupported.");
+    alert("This video link is invalid or unsupported.");
     return;
   }
 
   $("playerTitle").textContent =
-    currentAnime.title + " — Season " +
-    ep.seasonNumber + " Episode " + ep.episodeNumber;
+    episode.title ||
+    "Episode " + (episode.episodeNumber || "");
+
+  $("playerStatus").textContent = "Loading episode...";
 
   $("playerModal").classList.add("open");
-
-  const video = $("mediaVideo");
-  const frame = $("mediaFrame");
 
   video.pause();
   video.removeAttribute("src");
   video.load();
 
-  frame.src = "about:blank";
+  frame.removeAttribute("src");
+
+  video.classList.add("hidden");
+  frame.classList.add("hidden");
 
   if (source.type === "video") {
-    frame.classList.add("hidden");
     video.classList.remove("hidden");
-
     video.src = source.url;
 
     video.onloadedmetadata = () => {
       const saved = getProgress()[currentAnime.id];
 
-      if (saved && saved.episodeId === ep.id) {
-        video.currentTime = Number(saved.time) || 0;
+      if (
+        saved &&
+        saved.episodeId === episode.id &&
+        saved.time > 0 &&
+        saved.time < video.duration
+      ) {
+        video.currentTime = saved.time;
       }
-
-      video.play().catch(() => {
-        $("playerStatus").textContent =
-          "Press Play to start the episode.";
-      });
     };
 
-    video.load();
+    video.onplay = () => {
+      $("playerStatus").textContent = "Now playing";
+    };
+
+    video.onerror = () => {
+      $("playerStatus").textContent =
+        "Video could not be loaded. Check the video link.";
+    };
+
+    video.onended = () => {
+      playNext();
+    };
+
+    video.ontimeupdate = () => {
+      if (
+        currentAnime &&
+        video.currentTime > 0 &&
+        Math.floor(video.currentTime) % 5 === 0
+      ) {
+        saveProgress(
+          currentAnime.id,
+          episode.id,
+          video.currentTime
+        );
+      }
+    };
 
   } else {
-    video.classList.add("hidden");
     frame.classList.remove("hidden");
     frame.src = source.url;
 
     $("playerStatus").textContent =
-      "Use Next Episode if this embed does not autoplay.";
+      "External video player. Playback controls depend on the provider.";
   }
 }
 
 window.playNext = function() {
-  if (currentEpisodeIndex < 0) return;
-
   if (currentEpisodeIndex < currentEpisodes.length - 1) {
     currentEpisodeIndex++;
-    startCurrentEpisode();
+    playCurrentEpisode();
   } else {
     $("playerStatus").textContent =
-      "You have completed all available episodes!";
+      "You have reached the last available episode.";
   }
 };
 
 window.playPrevious = function() {
   if (currentEpisodeIndex > 0) {
     currentEpisodeIndex--;
-    startCurrentEpisode();
+    playCurrentEpisode();
+  } else {
+    $("playerStatus").textContent =
+      "This is the first available episode.";
   }
 };
 
@@ -832,136 +837,35 @@ window.closePlayer = function() {
   const video = $("mediaVideo");
   const frame = $("mediaFrame");
 
+  if (currentAnime && currentEpisodeIndex >= 0) {
+    const episode = currentEpisodes[currentEpisodeIndex];
+
+    if (episode && video.currentTime > 0) {
+      saveProgress(
+        currentAnime.id,
+        episode.id,
+        video.currentTime
+      );
+    }
+  }
+
   video.pause();
   video.removeAttribute("src");
   video.load();
 
-  frame.src = "about:blank";
+  frame.removeAttribute("src");
 
   $("playerModal").classList.remove("open");
 };
 
-$("mediaVideo").addEventListener("ended", () => {
-  playNext();
-});
-
-$("mediaVideo").addEventListener("timeupdate", () => {
-  const ep = currentEpisodes[currentEpisodeIndex];
-
-  if (ep && currentAnime) {
-    saveProgress(
-      currentAnime.id,
-      ep.id,
-      $("mediaVideo").currentTime
-    );
+$("playerModal").addEventListener("click", event => {
+  if (event.target === $("playerModal")) {
+    closePlayer();
   }
 });
 
-/* PART 5 — ADMIN DASHBOARD AND FIREBASE */
-
-function adminMessage(message) {
-  $("adminMessage").textContent = message;
-}
-
-function refreshAdminSelects() {
-  const options = animeList.map(a =>
-    `<option value="${esc(a.id)}">${esc(a.title)}</option>`
-  ).join("");
-
-  $("seasonAnime").innerHTML =
-    `<option value="">Choose Anime</option>` + options;
-
-  $("episodeAnime").innerHTML =
-    `<option value="">Choose Anime</option>` + options;
-
-  renderAdminAnime();
-}
-async function loadUserProfile() {
-  if (!currentUser) return;
-
-  try {
-    const profileRef = doc(db, "users", currentUser.uid);
-    const profileSnap = await getDoc(profileRef);
-
-    userProfile = {
-      displayName: currentUser.displayName || "",
-      photoURL: currentUser.photoURL || ""
-    };
-
-    if (profileSnap.exists()) {
-      userProfile = {
-        ...userProfile,
-        ...profileSnap.data()
-      };
-    }
-
-    $("accountButton").textContent =
-      "♙ " + (userProfile.displayName || "Account");
-
-  } catch (error) {
-    console.error("Profile loading error:", error);
-  }
-}
-
-window.openProfile = function() {
-  if (!currentUser) {
-    window.openAuth();
-    return;
-  }
-
-  $("profileName").value = userProfile.displayName || "";
-  $("profileEmail").textContent = currentUser.email || "";
-
-  $("profilePreview").src =
-    userProfile.photoURL ||
-    "https://placehold.co/120x120/151515/f5c542?text=USER";
-
-  $("profileMessage").textContent = "";
-  $("profileModal").classList.add("open");
-};
-
-window.closeProfile = function() {
-  $("profileModal").classList.remove("open");
-};
-
-window.previewProfilePhoto = function(event) {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    alert("Please choose an image.");
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    alert("Image must be smaller than 5 MB.");
-    event.target.value = "";
-    return;
-  }
-
-  selectedProfilePhoto = file;
-
-  $("profilePreview").src = URL.createObjectURL(file);
-  $("profileMessage").textContent = "Photo selected!";
-};
-
-window.saveProfile = async function() {
-  if (!currentUser) return;
-
-  const name = $("profileName").value.trim();
-
-  if (!name) {
-    $("profileMessage").textContent = "Please enter your name.";
-    return;
-  }
-
-  if (name.length > 50) {
-    $("profileMessage").textContent = "Name must be 50 characters or less.";
-    return;
-  }
-
-  try {
+/* END OF PART 5 — PART 6 STARTS WITH PROFILE AND LOGIN FUNCTIONS */
+    try {
     $("profileMessage").textContent = "Saving profile...";
 
     let photoURL = userProfile.photoURL || "";
@@ -1204,21 +1108,23 @@ window.addAnime = async function() {
         };
 
         img.onerror = () => {
-  reject(new Error("Could not process this cover image. Try another image."));
-};
+          reject(new Error("Could not process this cover image. Try another image."));
+        };
+
         img.src = reader.result;
       };
 
       reader.onerror = () => {
-  reject(new Error("Could not read the selected image. Please choose it again."));
-};
+        reject(new Error("Could not read the selected image. Please choose it again."));
+      };
+
       reader.readAsDataURL(selectedAnimeCover);
     });
 
     await addDoc(collection(db, "anime_catalog"), {
       title,
       genre,
-      rating, 
+      rating,
       coverUrl,
       description,
       popular: $("newAnimePopular").checked,
@@ -1241,13 +1147,13 @@ window.addAnime = async function() {
     adminMessage("Anime added successfully!");
     await loadAnime();
 
-} catch (error) {
-  console.error("Add Anime Error:", error);
+  } catch (error) {
+    console.error("Add Anime Error:", error);
 
-  adminMessage(
-    "Could not add anime: " +
-    (error?.message || String(error))
-  );
+    adminMessage(
+      "Could not add anime: " +
+      (error?.message || String(error))
+    );
   }
 };
 
@@ -1284,7 +1190,6 @@ window.addSeason = async function() {
 
     adminMessage("Season added successfully!");
 
-    // Automatically select this anime in Episode form
     $("episodeAnime").value = animeId;
     await fillSeasonOptions();
 
@@ -1339,7 +1244,7 @@ window.addEpisode = async function() {
   const seasonId = $("episodeSeason").value;
   const episodeNumber =
     Number($("episodeNumber").value);
-  const title = $("episodeTitle").value.trim();
+    const title = $("episodeTitle").value.trim();
   const videoUrl = $("episodeUrl").value.trim();
 
   if (!animeId || !seasonId ||
@@ -1485,6 +1390,7 @@ async function renderAdminAnime() {
 
   host.innerHTML = html;
 }
+
 window.editAnime = async function(animeId) {
   if (!isAdmin) return;
 
@@ -1543,7 +1449,7 @@ window.editAnime = async function(animeId) {
     adminMessage("Update failed: " + error.message);
   }
 };
-window.editSeason = async function(animeId, seasonId) {
+  window.editSeason = async function(animeId, seasonId) {
   if (!isAdmin) return;
 
   try {
@@ -1591,7 +1497,8 @@ window.editSeason = async function(animeId, seasonId) {
   } catch (error) {
     adminMessage("Update failed: " + error.message);
   }
-}; 
+};
+
 window.editEpisode = async function(animeId, seasonId, episodeId) {
   if (!isAdmin) return;
 
@@ -1638,6 +1545,7 @@ window.editEpisode = async function(animeId, seasonId, episodeId) {
 
     try {
       const parsedUrl = new URL(videoUrl.trim());
+
       if (parsedUrl.protocol !== "https:") {
         throw new Error("HTTPS required");
       }
@@ -1658,7 +1566,8 @@ window.editEpisode = async function(animeId, seasonId, episodeId) {
   } catch (error) {
     adminMessage("Update failed: " + error.message);
   }
-};  
+};
+
 window.deleteEpisode = async function(animeId, seasonId, episodeId) {
   if (!isAdmin) return;
 
@@ -1758,4 +1667,3 @@ $("episodeAnime").addEventListener("change", function() {
 
 </body>
 </html>
-

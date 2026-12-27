@@ -122,6 +122,303 @@ footer strong{color:var(--gold)}
 body {
   padding-bottom: 75px;
 }
+  
+/* ===== LIT ZURA PREMIUM REDESIGN ===== */
+
+:root {
+  --bg: #080808;
+  --panel: #151515;
+  --gold: #f5c542;
+  --text: #fff;
+  --muted: #aaa;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #211805 0%, #080808 45%);
+  color: var(--text);
+}
+
+/* TOP HEADER */
+.topbar {
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #8b6b1c;
+  padding: 14px 5%;
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 18px #f5c54255;
+}
+
+.nav button,
+#accountButton {
+  transition: 0.25s ease;
+}
+
+.nav button:hover,
+#accountButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px #f5c54255;
+}
+
+/* CINEMATIC HERO */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  padding: 65px 7%;
+  border-bottom: 1px solid #594515;
+  background:
+    radial-gradient(ellipse at 80% 45%, #76520e 0%, transparent 42%),
+    linear-gradient(110deg, #080808 10%, #211805 65%, #080808 100%);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-shadow: 0 5px 25px #000;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ddd;
+}
+
+.hero .gold-btn {
+  margin-top: 12px;
+  padding: 13px 22px;
+  box-shadow: 0 0 22px #f5c54244;
+}
+
+/* SECTION HEADINGS */
+.section {
+  margin: 35px 0 45px;
+}
+
+.section-title {
+  font-size: 23px;
+  font-weight: 800;
+  border-left: 4px solid var(--gold);
+  padding-left: 12px;
+}
+
+/* HORIZONTAL STREAMING ROWS */
+.section > .anime-grid {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #8b6b1c #151515;
+}
+
+.section > .anime-grid .anime-card {
+  flex: 0 0 155px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* ANIME CARDS */
+.anime-card {
+  background: linear-gradient(145deg, #1c1c1c, #101010);
+  border: 1px solid #393123;
+  border-radius: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.anime-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 24px #f5c54222;
+}
+
+.cover {
+  transition: transform 0.3s ease;
+}
+
+.anime-card:hover .cover {
+  transform: scale(1.025);
+}
+
+.anime-info {
+  background: linear-gradient(180deg, #181818, #101010);
+}
+
+.anime-info h3 {
+  line-height: 1.4;
+}
+
+/* BUTTONS */
+.gold-btn,
+.ghost,
+.small-btn {
+  transition: 0.2s ease;
+}
+
+.gold-btn:hover {
+  background: #ffe080;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #f5c54244;
+}
+
+.ghost:hover,
+.small-btn:hover {
+  background: #30250c;
+  border-color: var(--gold);
+}
+
+/* SEARCH AND INPUTS */
+.field {
+  background: #111;
+  border: 1px solid #4b4028;
+  border-radius: 8px;
+  padding: 13px;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #f5c54222;
+}
+
+.controls {
+  gap: 12px;
+}
+
+/* DETAILS */
+.detail-head {
+  background: #121212;
+  border: 1px solid #493b1c;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.detail-cover {
+  border: 1px solid #8b6b1c;
+}
+
+.season {
+  background: linear-gradient(145deg, #191919, #101010);
+  border-color: #6b5119;
+  border-radius: 10px;
+}
+
+.episode-btn {
+  border-radius: 7px;
+  transition: 0.2s ease;
+}
+
+.episode-btn:hover {
+  background: #30250c;
+  border-color: var(--gold);
+}
+
+/* MEMBERSHIP */
+.plan {
+  background: linear-gradient(145deg, #1d1a12, #111);
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 25px #f5c54220;
+}
+
+.plan.featured {
+  box-shadow: 0 0 22px #f5c54218;
+}
+
+/* ADMIN PANEL */
+.admin-panel {
+  background: #101010;
+  box-shadow: 0 0 25px #f5c54212;
+}
+
+.admin-panel input,
+.admin-panel textarea,
+.admin-panel select {
+  background: #191919;
+  color: white;
+}
+
+/* MODALS AND VIDEO PLAYER */
+.modal,
+.player-modal {
+  backdrop-filter: blur(8px);
+}
+
+.modal-box,
+.player-shell {
+  background: #111;
+  border: 1px solid var(--gold);
+  border-radius: 13px;
+  box-shadow: 0 15px 60px #000;
+}
+
+.media {
+  border: 1px solid #594515;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+  background: rgba(8, 8, 8, 0.97);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #a17b20;
+  box-shadow: 0 -5px 25px #0009;
+}
+
+.bottom-nav button {
+  transition: 0.2s ease;
+}
+
+.bottom-nav button:hover {
+  color: #ffe080;
+}
+
+/* MOBILE POLISH */
+@media (max-width: 560px) {
+  .hero {
+    min-height: 320px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 55px);
+  }
+
+  .section > .anime-grid .anime-card {
+    flex-basis: 135px;
+  }
+
+  .anime-grid:not(.section > .anime-grid) {
+    gap: 10px;
+  }
+
+  .anime-info {
+    padding: 8px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .page {
+    padding-top: 20px;
+  }
+}
+
 </style>
 </head>
 

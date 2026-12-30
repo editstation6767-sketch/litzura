@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>LIT ZURA | Anime Beyond Limits</title>
+<!-- LIT ZURA V27: additive player controls and theme-aware player styling -->
 
 <style>
 :root{--bg:#080808;--panel:#151515;--gold:#f5c542;--text:#fff;--muted:#aaa}
@@ -70,6 +71,15 @@ footer strong{color:var(--gold)}
 .media video,.media iframe{width:100%;height:100%;border:0;display:block}
 .player-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .player-bottom button{background:#222;color:var(--gold);border:1px solid #555;padding:9px;border-radius:5px}
+.lz-player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px;background:#101010;border:1px solid var(--theme-line,var(--gold));border-radius:9px}
+.lz-player-controls button,.lz-player-controls select{background:#202020;color:var(--theme-accent,var(--gold));border:1px solid var(--theme-line,var(--gold));border-radius:7px;padding:9px 10px;min-height:38px}
+.lz-player-controls label{display:flex;align-items:center;gap:6px;color:#ddd;font-size:12px}
+.lz-player-controls select{padding:8px}
+.player-details{margin-top:12px;padding:12px;background:#111;border:1px solid #333;border-radius:9px}
+.player-details strong{color:var(--theme-accent,var(--gold))}
+.player-details p{margin-top:5px;font-size:12px}
+.player-shell{width:min(920px,100%);max-height:96vh}
+@media(max-width:560px){.player-modal{padding:5px}.player-shell{max-height:97vh;padding:10px}.lz-player-controls{gap:6px}.lz-player-controls button{flex:1;padding:8px 6px;font-size:12px}.lz-player-controls label{flex:1;justify-content:space-between}.lz-player-controls select{max-width:92px}}
 .admin-post{display:flex;justify-content:space-between;gap:10px;background:#222;padding:9px;margin:7px 0}
 @media(max-width:560px){
 .topbar{flex-direction:column;align-items:stretch}
@@ -138,6 +148,40 @@ body {
     radial-gradient(ellipse at top, #211805 0%, #080808 45%);
   color: var(--text);
 }
+
+/* HOME TAGLINE */
+.home-tagline {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  color: var(--gold, #f5c542);
+  font-size: clamp(14px, 2vw, 19px);
+  font-weight: 800;
+  letter-spacing: .25px;
+  text-shadow: 0 0 16px #f5c54233;
+}
+.home-tagline[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .home-tagline { text-align: left; font-size: 14px; line-height: 1.3; }
+}
+
+/* ADMIN QUICK ACCESS */
+#adminPlus {
+  color: var(--gold, #f5c542);
+  font-size: 25px;
+  font-weight: 800;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: 1px solid var(--gold, #f5c542);
+  border-radius: 50%;
+  background: #17130a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#adminPlus[hidden] { display: none !important; }
 
 /* TOP HEADER */
 .topbar {
@@ -338,6 +382,35 @@ body {
   box-shadow: 0 0 22px #f5c54218;
 }
 
+.membership-login-important {
+  margin: 12px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold, #f5c542);
+  border-left: 4px solid var(--gold, #f5c542);
+  border-radius: 9px;
+  background: #17130a;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.membership-login-important strong { color: var(--gold, #f5c542); }
+
+.membership-subtitle { color: var(--muted, #aaa); margin: 6px 0 16px; }
+.unlock-heading { color: var(--gold, #f5c542); margin: 12px 0 8px; font-size: 14px; }
+.unlock-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.unlock-list li { position: relative; padding-left: 23px; color: var(--text, #fff); font-size: 14px; line-height: 1.45; }
+.unlock-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold, #f5c542); font-weight: 900; }
+.membership-notice { margin-top: 18px; line-height: 1.5; }
+
+.membership-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.membership-plan { padding: 20px; border: 1px solid #594515; }
+.membership-plan .price { font-size: clamp(25px, 5vw, 36px); font-weight: 900; color: var(--gold, #f5c542); }
+.membership-plan .price span { font-size: 13px; font-weight: 600; color: var(--muted, #aaa); }
+@media (max-width: 560px) {
+  .membership-plans { grid-template-columns: 1fr; }
+  .membership-plan { padding: 17px; }
+}
+
 /* ADMIN PANEL */
 .admin-panel {
   background: #101010;
@@ -419,81 +492,557 @@ body {
   }
 }
 
+
+.page{display:none;padding:22px 26px;min-height:55vh}.page.active{display:block}
+.gold-btn{background:var(--theme-accent,var(--gold));color:#080808;border:0;border-radius:8px;padding:10px 14px;font-weight:800}
+.ghost,.small-btn{background:#191919;color:var(--theme-accent,var(--gold));border:1px solid var(--theme-accent,var(--gold));border-radius:8px;padding:9px 12px}
+.field{width:100%;min-width:0;padding:11px;background:#191919;color:white;border:1px solid #555;border-radius:8px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.controls .field{flex:1;min-width:130px}
+.anime-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:13px}
+.anime-card{position:relative;min-width:0;background:#151515;border:1px solid #393123;border-radius:12px;overflow:hidden}
+.cover,.cover-fallback{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222;display:grid;place-items:center}
+.cover-fallback{color:var(--theme-accent,var(--gold));font-weight:bold;text-align:center;padding:12px}
+.anime-info{padding:9px}.anime-info h3{font-size:13px;line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
+.section{margin:24px 0}.section-title{font-size:20px;margin:0 0 10px}
+.sub,.muted{color:#aaa}.empty,.note{padding:20px;border:1px dashed #594515;border-radius:10px;color:#aaa;text-align:center}
+.detail-head{display:flex;gap:15px;margin:20px 0;align-items:flex-start;background:#121212;border:1px solid #493b1c;border-radius:10px;padding:14px}
+.detail-cover{width:115px;aspect-ratio:3/4;object-fit:cover;background:#222;border-radius:7px}
+.season{background:#191919;border:1px solid #6b5119;border-radius:10px;margin:13px 0;padding:12px}
+.season-head{color:var(--theme-accent,var(--gold));font-weight:bold;margin-bottom:10px}
+.episode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.episode-btn{background:#222;color:white;border:1px solid #444;border-radius:7px;padding:10px;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plan{background:#191919;border:1px solid #444;border-radius:10px;padding:18px}.plan.featured{border-color:var(--theme-accent,var(--gold))}
+.price{font-size:24px;color:var(--theme-accent,var(--gold))}
+.admin-panel{display:none;text-align:left;background:#111;border:1px solid var(--theme-accent,var(--gold));border-radius:12px;padding:16px;margin:18px auto;max-width:1000px}.admin-panel.open{display:block}
+.admin-panel h2,.admin-panel h3{color:var(--theme-accent,var(--gold))}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-grid label{font-size:13px;color:#ddd}.admin-grid input,.admin-grid textarea,.admin-grid select{margin-top:5px}.wide{grid-column:1/-1}
+.message{color:var(--theme-accent,var(--gold));min-height:22px}.hidden{display:none!important}
+.modal,.player-modal{display:none;position:fixed;inset:0;background:#000e;z-index:200;align-items:center;justify-content:center;padding:12px}.modal.open,.player-modal.open{display:flex}
+.modal-box,.player-shell{width:min(650px,100%);max-height:92vh;overflow:auto;background:#151515;border:1px solid var(--theme-accent,var(--gold));border-radius:13px;padding:16px}
+.modal-head,.player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{background:none;border:0;color:white;font-size:26px}
+.media{aspect-ratio:16/9;background:#000;margin-top:10px;border-radius:8px;overflow:hidden}.media video,.media iframe{width:100%;height:100%;border:0;display:block}
+.player-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.player-bottom button{background:#222;color:var(--theme-accent,var(--gold));border:1px solid #555;padding:9px;border-radius:5px}
+.admin-post{display:flex;justify-content:space-between;gap:10px;background:#222;padding:9px;margin:7px 0}
+.section>.anime-grid{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 9px;scroll-snap-type:x proximity}
+.section>.anime-grid::-webkit-scrollbar{display:none}
+.section>.anime-grid .anime-card{flex:0 0 142px;scroll-snap-align:start}
+.profile-card{max-width:620px;margin:10px auto;padding:20px;background:#111;border:1px solid #594515;border-radius:15px}
+.profile-card label{display:block;margin:12px 0 5px;color:#ddd}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.page-head h2{margin:0}
+@media(max-width:760px){.page{padding:16px 12px}.plans,.admin-grid{grid-template-columns:1fr}.episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}.section>.anime-grid .anime-card{flex-basis:132px}}
+
+:root{--bg:#070706;--panel:#10100e;--gold:#f5c542;--gold2:#ffdf68;--muted:#aaa99f;--line:#3b3215}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:148px;background:linear-gradient(180deg,#090907,#11100a 72%,#070706);border-right:1px solid #6b5010;z-index:10;display:flex;flex-direction:column;padding:20px 12px}
+.brand{color:var(--gold);text-align:center;font-weight:900;font-style:italic;font-size:19px;line-height:1.1;margin:4px 0 34px;text-shadow:0 0 16px #e5aa22}
+.brand-mark{font-size:48px;display:block;line-height:1;margin-bottom:8px}
+.nav{display:grid;gap:10px;position:relative}
+.nav button{border:1px solid transparent;background:transparent;color:#ddd;text-align:left;padding:12px 11px;border-radius:13px;font-size:13px;display:flex;align-items:center;gap:12px}
+.nav button span{font-size:19px;width:20px;text-align:center}
+.profile-menu{position:absolute;z-index:60;top:calc(100% + 8px);left:0;width:230px;padding:15px;background:#11110f;border:1px solid #806018;border-radius:15px;box-shadow:0 14px 35px #000d;color:#fff}
+.profile-menu[hidden]{display:none!important}
+.profile-menu-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid #3b3215;margin-bottom:9px}
+.profile-photo{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#ffe38a;background:radial-gradient(circle at 50% 30%,#9d91c5,#29213d 65%,#111);border:2px solid #c69b2e;box-shadow:0 0 14px #d9a52d44}
+.profile-menu-head strong{display:block;font-size:14px}.profile-menu-head small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.profile-menu button{width:100%;border:0;background:transparent;color:#eee;text-align:left;padding:10px;border-radius:8px;font-size:13px}
+.profile-menu button:hover{background:#5a451766;color:#ffe28a}
+.nav button.active,.nav button:hover{color:#fff0a6;background:linear-gradient(90deg,#60440088,#171207);border-color:#b8870b;box-shadow:0 0 16px #e6aa2226}
+.premium{margin-top:36px;border:1px solid #b88a12;border-radius:17px;padding:15px 9px;text-align:center;background:linear-gradient(145deg,#1a1608,#090907);box-shadow:0 0 18px #d69c1718}
+.premium .crown{font-size:32px;color:var(--gold)}
+.premium strong{display:block;color:var(--gold);margin:5px 0 8px}
+.premium p{font-size:11px;line-height:1.5;color:#c8c3b3;margin:0 0 12px}
+.premium button{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:8px 12px;font-size:11px;font-weight:800}
+.sidebar-foot{margin-top:auto;border-top:1px solid #292619;padding-top:20px;color:var(--gold);font-weight:900;font-style:italic;font-size:16px}
+.sidebar-foot small{display:block;color:#ddd;font-style:normal;font-weight:400;font-size:10px;margin-top:5px}
+.main{margin-left:148px;min-height:100vh}
+.topbar{height:78px;position:sticky;top:0;z-index:8;background:#080806ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 28px}
+.topbrand{display:flex;align-items:center;gap:12px;color:var(--gold);font-style:italic;font-weight:900;font-size:24px;min-width:220px}
+.topbrand .triangle{font-size:34px}
+.topbrand small{display:block;font-size:12px;font-style:normal;font-weight:600;margin-top:1px}
+.search[hidden]{display:none!important}
+.search{position:relative;height:43px;flex:1;max-width:620px;border:1px solid #514521;border-radius:25px;background:#10100f;display:flex;align-items:center;padding:0 17px;gap:12px;box-shadow:inset 0 0 0 1px #ffffff08}
+.search span{font-size:21px;color:#aaa}
+.search input{border:0;outline:0;background:transparent;color:white;width:100%;font-size:14px}
+.search-suggestions{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:40;padding:13px;background:#11110f;border:1px solid #78601d;border-radius:14px;box-shadow:0 14px 32px #000c}
+.search-suggestions[hidden]{display:none!important}
+.search-suggestions strong{display:block;color:var(--gold);font-size:12px;letter-spacing:.2px;margin:0 4px 8px}
+.search-suggestions button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#eee;font-size:13px}
+.search-suggestions button:hover,.search-suggestions button:focus{background:#5a451766;color:#ffe28a;outline:none}
+.search-suggestions button span{color:var(--gold);margin-right:8px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:20px}
+.icon-btn{background:none;border:0;color:#eee;font-size:23px}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid #9e791e;background:radial-gradient(circle at 50% 30%,#9d91c5,#29213d 65%,#111);display:grid;place-items:center;font-size:22px}
+.profile-avatar-stage{display:flex;justify-content:center;align-items:center;padding:26px 0 6px}
+.profile-avatar-stage .avatar{width:88px;height:88px;font-size:42px;box-shadow:0 0 24px #d9a52d55;border-width:3px}
+.hero[hidden]{display:none!important}
+.hero{height:382px;position:relative;overflow:hidden;border-bottom:2px solid #9c7411;background:radial-gradient(ellipse at 72% 45%,#7447c8 0,#30205f 26%,#10101e 53%,#050505 78%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#050505e8 26%,#05050545 54%,#08050912 100%),radial-gradient(circle at 80% 50%,#9c6aff55,transparent 40%)}
+.hero-art{position:absolute;right:6%;top:-22px;width:49%;height:112%;display:flex;align-items:center;justify-content:center;font-size:clamp(140px,23vw,290px);filter:drop-shadow(0 0 35px #9d70ff88);opacity:.9}
+.hero-copy{position:relative;z-index:1;padding:48px 6%;max-width:540px}
+.trend-pill{display:inline-block;background:linear-gradient(90deg,#f5c542,#ffe98d);color:#171000;border-radius:20px;padding:5px 15px;font-size:13px;font-weight:900}
+.hero h1{font-family:Georgia,serif;font-size:clamp(48px,6.5vw,82px);font-weight:500;font-style:italic;line-height:.82;letter-spacing:-4px;margin:17px 0 22px;text-shadow:0 0 20px #d5aaff77}
+.hero p{color:#eee;font-size:15px;line-height:1.5;max-width:320px}
+.hero-buttons{display:flex;gap:12px;margin-top:20px}
+.primary,.secondary{border-radius:24px;padding:11px 20px;font-size:13px;font-weight:900}
+.primary{border:1px solid #ffe27a;background:linear-gradient(#ffe66b,#e6a900);color:#171000;box-shadow:0 0 18px #ffcf3b77}
+.secondary{border:1px solid #aaa;background:#171717aa;color:white}
+.hero-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#080808b8;border:1px solid #6b6045;color:white;font-size:22px}
+.hero-arrow.left{left:15px}.hero-arrow.right{right:15px}
+.dots{position:absolute;bottom:12px;left:50%;display:flex;gap:9px}
+.dots i{width:12px;height:7px;border-radius:10px;background:#777}.dots i:first-child{background:var(--gold);width:19px}
+.content{padding:22px 26px 50px}
+.shelf{margin-bottom:27px}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.shelf-title{font-size:22px;font-weight:850;display:flex;align-items:center;gap:11px}
+.shelf-title:before{content:"";width:6px;height:27px;border-radius:5px;background:var(--gold);box-shadow:0 0 12px #e9b72e}
+.see-all{background:none;border:0;color:var(--gold);font-size:13px;font-weight:800}
+.rail-wrap{position:relative}
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:2px 2px 8px}
+.rail::-webkit-scrollbar{display:none}
+.poster{position:relative;flex:0 0 clamp(125px,13.2vw,155px);height:211px;border-radius:12px;overflow:hidden;border:1px solid #4c432b;background:#171717;box-shadow:0 5px 15px #0009;transition:.2s}
+.poster:hover{transform:translateY(-5px);border-color:#d7a927;box-shadow:0 8px 25px #d7a92722}
+.poster-art{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;background:radial-gradient(circle at 50% 25%,var(--c1),#101018 70%)}
+.poster-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000e)}
+.poster-name{position:absolute;z-index:1;bottom:10px;left:6px;right:6px;text-align:center;font-weight:850;font-size:14px;line-height:1.1;text-shadow:0 2px 5px #000}
+.rail-arrow{position:absolute;z-index:2;top:43%;width:36px;height:36px;border-radius:50%;background:#090909d9;border:1px solid #76663d;color:white;font-size:21px}
+.rail-arrow.left{left:-9px}.rail-arrow.right{right:-9px}
+.empty{padding:30px;color:#aaa;text-align:center;border:1px dashed #54451c;border-radius:12px}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.collection-grid .poster{width:100%;min-width:0;flex:none}
+.poster-tag{position:absolute;z-index:2;top:8px;left:7px;background:linear-gradient(90deg,#f5c542,#ffe58b);color:#171000;border-radius:10px;padding:4px 6px;font-size:8px;font-weight:950;letter-spacing:.4px}
+.collection-back{background:transparent;border:1px solid #9c771c;color:var(--gold);border-radius:18px;padding:8px 13px;font-weight:800;margin-bottom:16px}
+@media(max-width:760px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.collection-grid .poster{height:clamp(185px,58vw,230px)}}
+footer{text-align:center;color:#777;padding:22px;border-top:1px solid #272316;font-size:12px}
+@media(max-width:760px){
+ .sidebar{width:64px;padding:14px 6px}.brand{font-size:0;margin:3px 0 25px}.brand-mark{font-size:32px}
+ .nav button{justify-content:center;padding:12px 5px;font-size:0}.nav button span{font-size:20px}
+ .premium{padding:10px 3px;margin-top:20px}.premium p,.premium button,.premium strong{display:none}.premium .crown{font-size:22px}
+ .sidebar-foot{font-size:0;text-align:center}.sidebar-foot:before{content:"LZ";font-size:14px}.sidebar-foot small{display:none}
+ .main{margin-left:64px}.topbar{height:62px;padding:0 12px;gap:10px}.topbrand{display:none}.top-actions{gap:9px}.avatar{width:34px;height:34px}
+ .hero{height:340px}.hero-copy{padding:45px 22px}.hero h1{font-size:54px}.hero-art{right:-8%;width:70%;opacity:.52;font-size:180px}
+ .content{padding:19px 13px 35px}.shelf-title{font-size:18px}.poster{flex-basis:128px;height:185px}.rail{gap:9px}
+}
+@media(min-width:761px) and (max-width:1050px){.topbrand{min-width:160px;font-size:20px}.poster{flex-basis:135px}}
+
+/* ===== MOBILE-FIRST RESPONSIVE IMPROVEMENTS (V1 DESIGN PRESERVED) ===== */
+@media (max-width:760px){
+  html,body{width:100%;min-width:0;overflow-x:hidden}
+  .app{min-height:100svh}
+  .sidebar{inset:auto 0 0 0;width:100%;height:68px;padding:0 5px calc(4px + env(safe-area-inset-bottom));
+    border-right:0;border-top:1px solid #806018;background:rgba(8,8,6,.97);backdrop-filter:blur(16px);
+    display:flex;justify-content:center;z-index:30}
+  .brand,.premium,.sidebar-foot{display:none}
+  .nav{display:flex;align-items:stretch;justify-content:space-between;gap:2px;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:1 0 54px;min-width:54px;max-width:90px;min-height:58px;padding:5px 3px 3px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+    text-align:center;font-size:10px;line-height:1.1;border-radius:10px;white-space:nowrap}
+  .nav button span{display:block;width:auto;font-size:19px;line-height:1.15}
+  .nav button.active,.nav button:hover{background:linear-gradient(180deg,#60440055,#171207);border-color:#8d6b16;box-shadow:none}
+  .main{margin-left:0;width:100%;min-height:100svh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .topbar{height:auto;min-height:58px;padding:9px 12px;gap:9px;display:flex;flex-wrap:wrap}
+  .topbrand{display:flex;min-width:0;gap:7px;font-size:18px;line-height:1}
+  .topbrand .triangle{font-size:25px}
+  .topbrand small{font-size:9px;margin-top:3px}
+  .top-actions{margin-left:auto;gap:10px}
+  .icon-btn{font-size:20px;padding:3px}
+  .avatar{width:32px;height:32px;font-size:17px}
+  .search{order:3;flex:1 0 100%;max-width:none;height:39px;padding:0 13px;gap:8px}
+  .search input{font-size:13px;min-width:0}
+  .hero{height:clamp(285px,76vw,340px);min-height:285px}
+  .hero:before{background:linear-gradient(90deg,#050505 0%,#050505e8 32%,#05050570 68%,#08050925 100%),radial-gradient(circle at 83% 48%,#9c6aff55,transparent 42%)}
+  .hero-art{right:-9%;top:0;width:67%;height:100%;font-size:clamp(125px,42vw,175px);opacity:.48}
+  .hero-copy{padding:35px 18px 48px;width:78%;max-width:360px}
+  .trend-pill{font-size:11px;padding:5px 11px}
+  .hero h1{font-size:clamp(43px,12vw,55px);letter-spacing:-2.5px;line-height:.88;margin:15px 0 14px}
+  .hero p{font-size:12px;line-height:1.45;max-width:245px;margin:0}
+  .hero-buttons{gap:8px;margin-top:17px;flex-wrap:wrap}
+  .primary,.secondary{padding:10px 13px;font-size:11px;white-space:nowrap}
+  .hero-arrow{width:30px;height:30px;font-size:18px}
+  .hero-arrow.left{left:7px}.hero-arrow.right{right:7px}
+  .dots{bottom:10px;transform:translateX(-50%)}
+  .content{padding:18px 12px 28px}
+  .shelf{margin-bottom:23px}
+  .shelf-head{margin-bottom:10px;gap:8px}
+  .shelf-title{font-size:17px;gap:8px;min-width:0}
+  .shelf-title:before{height:22px;width:4px;flex:0 0 4px}
+  .see-all{font-size:11px;padding:6px 0;white-space:nowrap}
+  .rail{gap:9px;padding:2px 1px 8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .poster{flex:0 0 clamp(112px,34vw,132px);height:clamp(164px,51vw,190px);scroll-snap-align:start}
+  .poster-art{font-size:66px}
+  .poster-name{font-size:12px;bottom:9px}
+  .rail-arrow{display:none}
+  .empty{padding:22px 12px;font-size:13px}
+  footer{font-size:10px;padding:16px 10px}
+}
+@media(max-width:360px){
+  .topbrand{font-size:16px}.topbrand .triangle{font-size:22px}
+  .hero-copy{width:84%;padding-left:15px}
+  .hero h1{font-size:43px}
+  .hero p{max-width:210px;font-size:11px}
+  .primary,.secondary{padding:9px 10px;font-size:10px}
+  .nav button{flex-basis:49px;min-width:49px;font-size:9px}
+  .poster{flex-basis:112px}
+}
+@media (min-width:761px){
+  .sidebar{overflow-y:auto}
+}
+
+
+/* Theme settings: selectable accent palettes */
+body[data-theme="red"]{--theme-accent:#ef4444;--theme-soft:#ff7777;--theme-line:#5b2020}
+body[data-theme="yellow"]{--theme-accent:#f5c542;--theme-soft:#ffdf68;--theme-line:#5b4818}
+body[data-theme="white"]{--theme-accent:#f4f4f5;--theme-soft:#ffffff;--theme-line:#55565a}
+body[data-theme="pink"]{--theme-accent:#ec4899;--theme-soft:#ff8ac2;--theme-line:#5c2442}
+body[data-theme] .brand,body[data-theme] .topbrand,body[data-theme] .sidebar-foot,
+body[data-theme] .premium .crown,body[data-theme] .premium strong,
+body[data-theme] .premium button,body[data-theme] .see-all,
+body[data-theme] .search-suggestions strong,body[data-theme] .search-suggestions button span,
+body[data-theme] .shelf-title:before,body[data-theme] .collection-back{color:var(--theme-accent);border-color:var(--theme-accent)}
+body[data-theme] .nav button.active,body[data-theme] .nav button:hover{border-color:var(--theme-accent);box-shadow:0 0 16px color-mix(in srgb,var(--theme-accent) 18%,transparent)}
+body[data-theme] .nav button.active{background:color-mix(in srgb,var(--theme-accent) 17%,#10100e)}
+body[data-theme] .topbar,body[data-theme] .sidebar,body[data-theme] footer{border-color:var(--theme-line)}
+body[data-theme] .search,body[data-theme] .search-suggestions,body[data-theme] .profile-menu{border-color:var(--theme-accent)}
+body[data-theme] .primary{background:var(--theme-accent);border-color:var(--theme-soft);color:#101010;box-shadow:0 0 18px color-mix(in srgb,var(--theme-accent) 35%,transparent)}
+body[data-theme] .poster:hover{border-color:var(--theme-accent);box-shadow:0 8px 25px color-mix(in srgb,var(--theme-accent) 18%,transparent)}
+body[data-theme] .poster-tag{background:var(--theme-accent);color:#101010}
+body[data-theme] .profile-avatar-stage .avatar{border-color:var(--theme-accent)}
+.settings-panel{max-width:760px;margin:8px auto;padding:22px;background:var(--panel);border:1px solid var(--theme-line,#514521);border-radius:18px}
+.settings-panel h2{margin:0 0 7px;font-size:23px}.settings-panel p{color:#aaa;margin:0 0 20px;font-size:13px;line-height:1.5}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-choice{min-height:90px;text-align:left;padding:15px;border:1px solid #484848;border-radius:13px;background:#171717;color:#fff;display:flex;align-items:center;gap:12px}
+.theme-choice[aria-pressed="true"]{border:2px solid var(--theme-accent);background:#242424;box-shadow:0 0 15px color-mix(in srgb,var(--theme-accent) 18%,transparent)}
+.theme-swatch{width:34px;height:34px;border-radius:50%;flex:0 0 34px;border:3px solid #fff2}
+.theme-choice strong{display:block;font-size:14px}.theme-choice small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.theme-status{margin-top:16px!important;color:var(--theme-accent)!important;font-weight:700}
+.settings-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.settings-link{background:#171717;border:1px solid #484848;border-radius:13px;color:#fff;text-align:left;padding:16px;min-height:82px}
+.settings-link strong{display:block;margin-bottom:5px;color:var(--theme-accent)}.settings-link small{color:#aaa;line-height:1.4}
+.settings-subview{margin-top:18px;padding-top:18px;border-top:1px solid var(--theme-line,#514521)}
+.settings-subview input,.settings-subview textarea{display:block;width:100%;margin:9px 0;padding:12px;border:1px solid #484848;border-radius:9px;background:#0c0c0c;color:#fff;font:inherit}
+.settings-subview textarea{min-height:110px;resize:vertical}.settings-action{padding:11px 16px;border:1px solid var(--theme-accent);border-radius:9px;background:var(--theme-accent);color:#111;font-weight:700}
+@media(max-width:520px){.settings-panel{padding:16px}.theme-options{grid-template-columns:1fr}.theme-choice{min-height:72px}.settings-links{grid-template-columns:1fr}.settings-link{min-height:68px}}
+
+
+
+/* LIT ZURA V12 integration: connect V11 layout to the live Firebase-backed markup */
+.section{margin:0 0 27px}
+.section .shelf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.section .section-title{font-size:22px;font-weight:850;margin:0;display:flex;align-items:center;gap:11px}
+.section .section-title:before{content:"";width:6px;height:27px;flex:0 0 6px;border-radius:5px;background:var(--theme-accent,var(--gold));box-shadow:0 0 12px #e9b72e}
+.section .see-all{background:none;border:0;color:var(--theme-accent,var(--gold));font-size:13px;font-weight:800;padding:7px}
+.section>.anime-grid{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 9px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.section>.anime-grid::-webkit-scrollbar{display:none}
+.section>.anime-grid .anime-card{flex:0 0 clamp(125px,13.2vw,155px);scroll-snap-align:start;border-radius:12px;background:#171717;border:1px solid #4c432b;box-shadow:0 5px 15px #0009}
+.section .cover,.section .cover-fallback{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.section .cover-fallback{display:grid;place-items:center;text-align:center;padding:12px;color:var(--theme-accent,var(--gold));font-weight:800;background:radial-gradient(circle at 50% 25%,#57451d,#101018 70%)}
+.section .anime-info{padding:9px}
+.section .anime-info h3{font-size:13px;line-height:1.2;margin:0 0 5px}
+.section .anime-info .muted{font-size:11px}
+.section .small-btn{font-size:10px;padding:6px 8px}
+.collection-back{background:transparent;border:1px solid var(--theme-accent,var(--gold));color:var(--theme-accent,var(--gold));border-radius:18px;padding:8px 13px;font-weight:800;margin-bottom:16px}
+#homePage{padding-top:22px}
+#searchPage .section-title{margin-bottom:12px}
+#listPage .anime-grid,#searchResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+#listPage .anime-card,#searchResults .anime-card{min-width:0}
+.bottom-nav{display:none!important}
+@media(max-width:760px){
+ .section .shelf-head{margin-bottom:10px}
+ .section .section-title{font-size:17px;gap:8px;min-width:0}
+ .section .section-title:before{height:22px;width:4px;flex-basis:4px}
+ .section .see-all{font-size:11px;white-space:nowrap}
+ .section>.anime-grid{gap:9px;padding:2px 1px 8px}
+ .section>.anime-grid .anime-card{flex:0 0 clamp(112px,34vw,132px)}
+ .section>.anime-grid .shelf-empty{flex:1 0 100%;margin:0}
+ .section .anime-info{padding:8px}
+ .section .anime-info h3{font-size:12px}
+ #homePage{padding-top:18px}
+ #listPage .anime-grid,#searchResults{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* V15 MOBILE HOME SHELF VISIBILITY FIX */
+@media (max-width: 760px) {
+  .main, .content, #homePage, #homePage.active, #homeSections {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #homePage.active { padding: 18px 12px 30px !important; }
+  #homeSections > .section {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    margin: 0 0 26px !important;
+    min-height: 0 !important;
+  }
+  #homeSections > .section .shelf-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #homeSections > .section > .anime-grid {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  #homeSections > .section > .anime-grid .anime-card {
+    display: block !important;
+    flex: 0 0 clamp(112px, 34vw, 132px) !important;
+  }
+  #homeSections > .section > .anime-grid .shelf-empty {
+    display: block !important;
+    flex: 1 0 100% !important;
+  }
+}
+
+
+
+/* V16: V11 visual direction, rebuilt for normal mobile browser mode */
+.hero[hidden]{display:none!important}
+:root{--gold:#f5c542;--theme-accent:#f5c542}
+body{background:#050505;color:#f7f7f7}
+.app{min-height:100vh;background:#050505}
+.sidebar{background:#090a08;border-right:1px solid #8e6b17}
+.brand{color:#f5c542;font-weight:900;letter-spacing:1px}
+.nav button{color:#ddd;border-radius:13px}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,#382b08,#17130a);border:1px solid #bd941f;color:#ffe27a;box-shadow:0 0 18px #d6a82a22}
+.main{background:#050505;min-width:0}
+.topbar{background:#080807;border-bottom:1px solid #4b3a13;min-height:78px;gap:20px}
+.topbrand{font-weight:900;letter-spacing:1px}.topbrand small{color:#d7b84d}
+.search{border:1px solid #5e4c20;border-radius:30px;background:#11110e;max-width:520px}
+.search input{color:#fff}.icon-btn,.avatar{border-color:#a98421}
+.hero{height:clamp(350px,42vw,440px);min-height:350px;position:relative;overflow:hidden;border-bottom:2px solid #9c7411;background:radial-gradient(ellipse at 78% 46%,#7447c8 0,#30205f 27%,#10101e 54%,#050505 80%);padding:0;display:block}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#050505e8 26%,#05050545 58%,#08050912 100%),radial-gradient(circle at 80% 50%,#9c6aff55,transparent 40%);pointer-events:none}
+.hero-art{position:absolute;right:7%;top:-18px;width:48%;height:112%;display:flex;align-items:center;justify-content:center;font-size:clamp(150px,23vw,290px);color:#c8b4ff;filter:drop-shadow(0 0 35px #9d70ff88);opacity:.78}
+.hero-copy{position:relative;z-index:1;padding:clamp(38px,6vw,58px) 6%;max-width:620px}
+.trend-pill{display:inline-block;background:linear-gradient(90deg,#f5c542,#ffe98d);color:#171000;border-radius:20px;padding:7px 16px;font-size:14px;font-weight:900}
+.hero h1{font-family:Georgia,serif;font-size:clamp(54px,7vw,88px);font-weight:500;line-height:.88;letter-spacing:-3px;color:#fff;margin:22px 0}
+.hero p{font-size:clamp(15px,2vw,19px);line-height:1.6;color:#eee;max-width:500px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.hero .primary{background:linear-gradient(90deg,#f5c542,#ffe98d);color:#171000;border:0;border-radius:32px;padding:14px 25px;font-weight:900}.hero .secondary{background:#111;border:1px solid #aaa;color:#fff;border-radius:32px;padding:13px 22px;font-weight:800}
+.hero-arrow{position:absolute;z-index:2;top:48%;width:48px;height:48px;border:1px solid #777;border-radius:50%;background:#090909aa;color:#fff;font-size:30px}.hero-arrow.left{left:22px}.hero-arrow.right{right:22px}.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;background:#777}.dots i:first-child{width:30px;border-radius:20px;background:#f5c542}
+.content{padding:20px 26px 100px}
+.page{min-height:0;padding:0}.section{margin:22px 0 48px}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.section-title{font-size:clamp(20px,2.5vw,27px);font-weight:850;margin:0;color:#fff}
+.section-title:before{content:"";display:inline-block;width:8px;height:32px;border-radius:8px;background:#f5c542;box-shadow:0 0 14px #f5c54288;margin-right:15px;vertical-align:middle}
+.see-all{border:0;background:transparent;color:#f5c542;font-weight:800;font-size:15px;white-space:nowrap}
+#homeSections .anime-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+#homeSections .anime-grid::-webkit-scrollbar{display:none}
+#homeSections .anime-card{flex:0 0 clamp(145px,17vw,205px);width:clamp(145px,17vw,205px);scroll-snap-align:start;background:#0b0b0b;border:1px solid #37332a;border-radius:17px;overflow:hidden;box-shadow:0 8px 20px #0008}
+#homeSections .cover,#homeSections .cover-fallback{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#5b477f,#15121f 70%);color:#fff;font-size:22px;font-weight:900}
+#homeSections .anime-info{padding:11px 12px 13px}
+#homeSections .anime-info h3{font-size:15px;line-height:1.25;min-height:38px;margin:0 0 5px;color:#fff}
+#homeSections .anime-info .muted{font-size:12px;color:#aaa}
+#homeSections .small-btn{width:100%;border-radius:22px;background:#f5c542;color:#111;border:0;font-weight:800;padding:9px;margin-top:8px}
+#homeSections .shelf-empty{flex:1 0 100%;padding:24px 16px;border:1px dashed #55451c;border-radius:13px;color:#bdb6a2;background:#0a0906}
+#continueSection{margin-top:32px}
+#continueGrid{display:flex;gap:14px;overflow-x:auto}
+footer{color:#777}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app{display:block;width:100%;min-height:100vh}
+ .sidebar{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:auto;min-height:0;z-index:1000;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:block;border-right:0;border-top:1px solid #8e6b17;background:#080807}
+ .sidebar .brand,.sidebar .premium,.sidebar .sidebar-foot{display:none}
+ .sidebar .nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:0;padding:0}
+ .sidebar .nav button{min-width:0;min-height:55px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;border:1px solid transparent;border-radius:10px;white-space:nowrap}
+ .sidebar .nav button span{font-size:19px;line-height:1.1}
+ .sidebar .nav button.active{border:1px solid #d4b85c;background:#282317;color:#ffe98d;box-shadow:0 0 12px #d6a82a22}
+ .main{margin:0!important;width:100%;min-width:0;padding:0}
+ .topbar{position:relative;height:auto;min-height:0;padding:12px 14px 14px;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}
+ .topbrand{display:flex;grid-column:1/-1;justify-content:center;align-items:center;font-size:22px;min-width:0}
+ .topbrand .triangle{font-size:27px;margin-right:9px;color:#f5c542}
+ .topbrand small{display:block;font-size:11px;letter-spacing:0;color:#ddd}
+ .search{grid-column:1;grid-row:2;width:100%;max-width:none;height:46px;margin:0}
+ .top-actions{grid-column:2;grid-row:2;display:flex;gap:10px;align-items:center}
+ .top-actions .icon-btn{font-size:21px}.avatar{width:40px;height:40px}
+ .hero{height:clamp(390px,112vw,470px);min-height:390px;margin:0;width:100%}
+ .hero-copy{padding:42px 22px 58px;max-width:100%}
+ .hero h1{font-size:clamp(54px,14vw,72px);margin:20px 0 18px;letter-spacing:-2px}
+ .hero p{font-size:15px;max-width:78%;line-height:1.55}
+ .hero-art{right:-8%;width:68%;font-size:clamp(150px,45vw,210px);opacity:.55}
+ .hero-buttons{gap:10px;margin-top:25px}.hero .primary,.hero .secondary{padding:13px 17px;font-size:14px}
+ .hero-arrow{width:42px;height:42px;top:45%;font-size:26px}.hero-arrow.left{left:8px}.hero-arrow.right{right:8px}
+ .dots{bottom:14px}
+ .content{padding:18px 13px 35px}
+ .section{margin:18px 0 38px}
+ .shelf-head{margin-bottom:13px}
+ .section-title{font-size:20px}
+ .section-title:before{height:29px;width:7px;margin-right:10px}
+ .see-all{font-size:14px}
+ #homeSections .anime-grid{gap:11px;padding-bottom:8px}
+ #homeSections .anime-card{flex:0 0 clamp(142px,42vw,166px);width:clamp(142px,42vw,166px);border-radius:15px}
+ #homeSections .anime-info{padding:9px 10px 11px}
+ #homeSections .anime-info h3{font-size:14px;min-height:35px}
+ #homeSections .anime-info .muted{font-size:11px}
+ #homeSections .small-btn{font-size:12px;padding:8px}
+ #continueGrid .anime-card{flex:0 0 42vw}
+ .page.active{padding:0}
+ #searchPage.page.active,#membershipPage.page.active,#aboutPage.page.active,#listPage.page.active,#profilePage.page.active,#settingsPage.page.active{padding:18px 13px 28px}
+ .profile-avatar-stage{padding:20px 0 8px}
+}
+@media(max-width:380px){.sidebar .nav button{font-size:9px}.sidebar .nav button span{font-size:17px}.hero-copy{padding-left:18px}.hero .primary,.hero .secondary{padding:12px 13px;font-size:13px}}
+
+
+/* V17: restore the V11 shelf experience in ordinary mobile browser mode */
+.preview-anime-card{flex:0 0 clamp(145px,17vw,205px);width:clamp(145px,17vw,205px);overflow:hidden;border:1px solid #393329;border-radius:16px;background:#0b0b0b;scroll-snap-align:start;box-shadow:0 7px 20px #0008}
+.preview-art{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:radial-gradient(circle at 50% 35%,#55417f,#15121f 72%)}
+.preview-art span{font-size:clamp(54px,9vw,100px);font-weight:900;text-shadow:0 5px 24px #0008}
+.preview-art small{font-size:9px;letter-spacing:1.5px;color:#e7d8ff;background:#0008;padding:4px 7px;border-radius:10px}
+.preview-art-1{background:radial-gradient(circle at 50% 35%,#bb8735,#17100b 72%)}.preview-art-2{background:radial-gradient(circle at 50% 35%,#8d3447,#170d13 72%)}.preview-art-3{background:radial-gradient(circle at 50% 35%,#397d83,#0b1719 72%)}.preview-art-4{background:radial-gradient(circle at 50% 35%,#315d9c,#0b1020 72%)}
+.preview-name{padding:11px 9px 13px;text-align:center;font-weight:800;font-size:14px;line-height:1.25;min-height:52px}
+#homePage{min-height:0!important}.content{min-height:0!important;padding-bottom:24px!important}
+#homeSections{display:block!important;min-height:0!important}
+#homeSections>.section{display:block!important;min-height:0!important;margin:20px 0 34px!important;visibility:visible!important;opacity:1!important}
+#homeSections .anime-grid{display:flex!important;min-height:0!important;width:100%;overflow-x:auto!important;gap:12px;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+.site-footer{padding:18px 12px!important}
+@media(max-width:760px){
+ .hero{height:clamp(390px,112vw,470px)!important}
+ .content{padding:17px 13px 24px!important}
+ #homeSections>.section{margin:20px 0 32px!important}
+ #homeSections .anime-grid{gap:11px!important}
+ #homeSections .anime-card,#homeSections .preview-anime-card{flex:0 0 clamp(142px,42vw,166px)!important;width:clamp(142px,42vw,166px)!important}
+ #homeSections .preview-name{font-size:13px;min-height:48px}
+ body>footer.site-footer{padding-bottom:95px!important}
+}
+
+
+/* V19 FIX: page navigation must hide inactive page panels.
+   Earlier mobile visibility rules accidentally forced #homePage to stay visible. */
+.content > .page,
+.content .page {
+  display: none !important;
+}
+.content > .page.active,
+.content .page.active {
+  display: block !important;
+}
+.hero[hidden] {
+  display: none !important;
+}
+
+
+/* V20 NAVIGATION FIX: hidden pages must never leak through legacy mobile CSS. */
+.content .page[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+}
+.content .page:not([hidden]) {
+  display: block !important;
+  visibility: visible !important;
+}
+
+
+/* V21 ROOT CAUSE FIX:
+   The legacy mobile rule #homePage.active { display:block!important }
+   has ID-level specificity and was overriding the generic .page[hidden] rule. */
+#homePage[hidden],
+#homePage.page[hidden],
+.content #homePage[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#homePage:not([hidden]) {
+  display: block !important;
+  visibility: visible !important;
+}
+.hero[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+}
+
 </style>
 </head>
 
 <body>
-
-<header class="topbar">
-  <div class="logo">LIT <span>ZURA</span></div>
-
-  <button
-    id="accountButton"
-    class="ghost"
-    onclick="openProfile()">
-    ♙ Account
-  </button>
-</header>
-
-<main>
-
-<section id="homePage" class="page active">
-  <div class="hero">
-    <div>
-      <div class="tag">WELCOME TO A NEW WORLD</div>
-      <h1>ANIME.<br><span>BEYOND LIMITS.</span></h1>
-      <p>Discover unforgettable worlds and stories waiting to come alive.</p>
-      <button class="gold-btn" onclick="showPage('search')">Explore Anime</button>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-mark">▷</span>LIT ZURA</div>
+ <nav class="nav">
+  <button class="active" data-section="home"><span>⌂</span>Home</button>
+  <button data-section="search"><span>⌕</span>Search</button>
+  <button data-section="membership"><span>♛</span>Membership</button>
+  <button data-section="list"><span>▣</span>My List</button>
+  <button data-section="profile"><span>♟</span>Profile</button>
+  <button data-section="settings"><span>⚙</span>Settings</button>
+  <button data-section="about"><span>ⓘ</span>About Us</button>
+ </nav>
+ <div class="premium"><div class="crown">♛</div><strong>Go Premium</strong><p>Explore more with LIT ZURA.</p><button type="button" onclick="showPage('membership')">Explore</button></div>
+ <div class="sidebar-foot">LIT ZURA<small>Anime Beyond Limits</small></div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="topbrand"><span class="triangle">▷</span><div>LIT ZURA<small>Anime Beyond Limits</small></div></div>
+  <div class="home-tagline">Watch your favorite anime</div>
+  <label class="search" hidden><span>⌕</span><input id="searchInput" placeholder="Search anime..." autocomplete="off" aria-label="Search anime" aria-expanded="false" aria-controls="searchSuggestions">
+   <div class="search-suggestions" id="searchSuggestions" hidden><strong>Everyone is searching for</strong>
+   <button type="button" data-search="Solo Leveling"><span>🔥</span>Solo Leveling</button><button type="button" data-search="Demon Slayer"><span>🔥</span>Demon Slayer</button><button type="button" data-search="Jujutsu Kaisen"><span>🔥</span>Jujutsu Kaisen</button><button type="button" data-search="One Piece"><span>🔥</span>One Piece</button><button type="button" data-search="Naruto Shippuden"><span>🔥</span>Naruto Shippuden</button></div>
+  </label>
+  <div class="top-actions" id="topActions"><button class="icon-btn" aria-label="Login" onclick="openAuth()">♧</button><button class="icon-btn" id="adminPlus" aria-label="Open Admin Dashboard" title="Admin Dashboard" onclick="toggleAdmin()" hidden>＋</button><button class="avatar" id="profileAvatar" aria-label="Profile" onclick="showPage('profile')">◉</button></div>
+ </header>
+ <section class="hero" aria-label="Featured anime">
+  <div class="hero-art" aria-hidden="true">影</div>
+  <div class="hero-copy"><span class="trend-pill">Trending #1</span><h1>Solo<br>Leveling</h1><p>A weak hunter becomes the strongest in a world of dungeons and monsters.</p><div class="hero-buttons"><button class="primary" onclick="showPage('search');document.getElementById('searchInput').value='Solo Leveling';window.renderSearch()">▶ &nbsp;Watch Now</button><button class="secondary" onclick="showPage('list')">＋ &nbsp;My List</button></div></div>
+  <button class="hero-arrow left" type="button" aria-label="Previous banner">‹</button><button class="hero-arrow right" type="button" aria-label="Next banner">›</button><div class="dots"><i></i><i></i><i></i><i></i></div>
+ </section>
+ <div class="content">
+  <section id="homePage" class="page active" aria-hidden="false"><div id="homeSections"><section class="section"><div class="shelf-head"><h2 class="section-title">⭐ Popular Anime</h2><button class="see-all" type="button" onclick="window.showAllAnime('popular')">See All →</button></div><div class="anime-grid"><article class="preview-anime-card"><div class="preview-art preview-art-0"><span>影</span><small>DESIGN PREVIEW</small></div><div class="preview-name">Solo Leveling</div></article><article class="preview-anime-card"><div class="preview-art preview-art-2"><span>刃</span><small>DESIGN PREVIEW</small></div><div class="preview-name">Demon Slayer</div></article></div></section><section class="section"><div class="shelf-head"><h2 class="section-title">▦ Recently Added</h2><button class="see-all" type="button" onclick="window.showAllAnime('recent')">See All →</button></div><div class="anime-grid"><article class="preview-anime-card"><div class="preview-art preview-art-1"><span>双</span><small>DESIGN PREVIEW</small></div><div class="preview-name">The Beginning After the End</div></article><article class="preview-anime-card"><div class="preview-art preview-art-3"><span>石</span><small>DESIGN PREVIEW</small></div><div class="preview-name">Dr. STONE</div></article></div></section><section class="section"><div class="shelf-head"><h2 class="section-title">🔥 Trending Now</h2><button class="see-all" type="button" onclick="window.showAllAnime('trending')">See All →</button></div><div class="anime-grid"><article class="preview-anime-card"><div class="preview-art preview-art-0"><span>影</span><small>DESIGN PREVIEW</small></div><div class="preview-name">Solo Leveling</div></article><article class="preview-anime-card"><div class="preview-art preview-art-4"><span>☠</span><small>DESIGN PREVIEW</small></div><div class="preview-name">One Piece</div></article></div></section></div><div class="section" id="continueSection" hidden><h2 class="section-title">Continue Watching</h2><div id="continueGrid" class="anime-grid"></div></div></section>
+  <section id="searchPage" class="page" hidden aria-hidden="true"><h2 class="section-title">Search Anime</h2><div class="controls"><select id="genreFilter" class="field"><option value="all">All categories</option><option>Romance</option><option>Adventure</option><option>Action</option><option>Fantasy</option><option>Drama</option><option>Comedy</option><option>Sci-Fi</option><option>Horror</option></select><select id="sortFilter" class="field"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div><div id="searchResults" class="anime-grid"></div></section>
+  <section id="detailPage" class="page" hidden aria-hidden="true"><button class="collection-back" onclick="showPage('search')">← Back</button><div id="animeDetail"></div></section>
+  <section id="membershipPage" class="page" hidden aria-hidden="true">
+  <h2 class="section-title">Choose Your Membership</h2>
+  <p class="note">Choose the anime experience you want.</p>
+  <p class="membership-login-important"><strong>Important:</strong> Please log in to your account before purchasing a membership.</p>
+  <div class="plans membership-plans">
+    <div class="plan membership-plan">
+      <h3>Basic</h3>
+      <div class="price">₹11<span>/month</span></div>
+      <p class="membership-subtitle">Your everyday anime experience</p>
+      <h4 class="unlock-heading">What you'll unlock</h4>
+      <ul class="unlock-list">
+        <li>Access to the Basic anime collection</li>
+        <li>Watch available episodes included in Basic</li>
+        <li>Save anime to My List</li>
+        <li>Keep track of your watching progress</li>
+      </ul>
+    </div>
+    <div class="plan featured membership-plan">
+      <h3>Premium</h3>
+      <div class="price">₹51<span>/month</span></div>
+      <p class="membership-subtitle">More anime, more perks</p>
+      <h4 class="unlock-heading">Everything in Basic, plus</h4>
+      <ul class="unlock-list">
+        <li>Access to Premium-only anime and episodes</li>
+        <li>Early access to selected new episodes</li>
+        <li>Access to selected Premium collections</li>
+        <li>All Basic membership benefits</li>
+      </ul>
     </div>
   </div>
-  <div id="homeSections"></div>
-  <div class="section">
-    <h2 class="section-title">Continue <span>Watching</span></h2>
-    <div id="continueGrid" class="anime-grid"></div>
-  </div>
+  <p class="note membership-notice">These are the planned membership benefits. Payment processing and automatic access restrictions are not connected yet, so no plan can currently be purchased or unlocked.</p>
 </section>
-
-<section id="searchPage" class="page">
-  <h2 class="section-title">Search <span>Anime</span></h2>
-  <div class="controls">
-    <input id="searchInput" class="field" placeholder="Search anime..." oninput="renderSearch()">
-    <select id="genreFilter" class="field" onchange="renderSearch()">
-      <option value="all">All categories</option>
-      <option>Romance</option><option>Adventure</option>
-      <option>Action</option><option>Fantasy</option>
-      <option>Drama</option><option>Comedy</option>
-      <option>Sci-Fi</option><option>Horror</option>
-    </select>
-    <select id="sortFilter" class="field" onchange="renderSearch()">
-      <option value="az">Name: A–Z</option>
-      <option value="za">Name: Z–A</option>
-    </select>
-  </div>
-  <div id="searchResults" class="anime-grid"></div>
-</section>
-
-<section id="detailPage" class="page">
-  <button class="ghost" onclick="showPage('search')">← Back</button>
-  <div id="animeDetail"></div>
-</section>
-
-<section id="membershipPage" class="page">
-  <h2 class="section-title">Choose Your <span>Experience</span></h2>
-  <div class="plans">
-    <div class="plan"><h3>FREE</h3><div class="price">₹11</div><p>Explore LIT ZURA.</p></div>
-    <div class="plan featured"><h3>PREMIUM</h3><div class="price">Coming Soon</div><p>Premium membership is being planned.</p></div>
-  </div>
-  <p class="note">No payments or subscriptions are currently being collected.</p>
-</section>
-
-<section id="aboutPage" class="page">
-  <h2 class="section-title">About <span>LIT ZURA</span></h2>
-  <p class="note">Welcome to the LIT ZURA universe. Anime. Beyond Limits.</p>
-</section>
-
+  <section id="aboutPage" class="page" hidden aria-hidden="true"><h2 class="section-title">About LIT ZURA</h2><p class="note">Welcome to the LIT ZURA universe. Anime. Beyond Limits.</p></section>
+  <section id="listPage" class="page" hidden aria-hidden="true"><h2 class="section-title">My List</h2><div id="listResults" class="anime-grid"></div></section>
+  <section id="profilePage" class="page" hidden aria-hidden="true"><div class="profile-avatar-stage" id="profileAvatarStage"></div><div class="profile-card"><h2>Your Profile</h2><div id="profileSignedOut"><p>Sign in with Google to manage your profile.</p><button class="gold-btn" onclick="loginFromProfile()">Continue with Google</button></div><div id="profileEditor" class="hidden"><img id="profilePreviewPage" src="https://placehold.co/120x120/151515/f5c542?text=USER" style="width:100px;height:100px;border-radius:50%;object-fit:cover" alt="Profile photo"><p><label for="profileNamePage">Display Name</label><input id="profileNamePage" class="field" maxlength="50"></p><p class="muted">Google Account Email</p><p id="profileEmailPage"></p><button class="gold-btn" onclick="saveProfileFromPage()">Save Profile</button> <button class="ghost" onclick="signOutFromProfile()">Sign Out</button><p id="profilePageMessage" class="message"></p></div></div></section>
+  <section id="settingsPage" class="page" hidden aria-hidden="true"><div id="settingsContent"></div></section>
+ </div>
+ <span id="accountButton" hidden></span><div id="adminMount"></div>
+ <footer class="site-footer">© 2026 LIT ZURA · Anime Beyond Limits</footer>
 </main>
-
-<footer>
+</div>
+<footer class="site-footer">
   <strong>LIT ZURA</strong><br>
   Anime. Beyond Limits.
   <div style="margin-top:15px">
@@ -650,8 +1199,29 @@ body {
       <button class="close" onclick="closePlayer()">×</button>
     </div>
     <div class="media">
-      <video id="mediaVideo" controls playsinline class="hidden"></video>
+      <video id="mediaVideo" controls playsinline preload="metadata" class="hidden"></video>
       <iframe id="mediaFrame" class="hidden" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="lz-player-controls" aria-label="Player controls">
+      <button type="button" onclick="lzSeek(-10)" aria-label="Rewind 10 seconds">↶ 10s</button>
+      <button type="button" onclick="lzTogglePlay()" id="lzPlayPause">Play / Pause</button>
+      <button type="button" onclick="lzSeek(10)" aria-label="Forward 10 seconds">10s ↷</button>
+      <label>Speed
+        <select id="lzSpeed" onchange="lzSetSpeed(this.value)">
+          <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+      </label>
+      <label>Quality
+        <select id="lzQuality" aria-label="Video quality">
+          <option value="auto" selected>Auto</option>
+        </select>
+      </label>
+      <button type="button" onclick="lzFullscreen()">Fullscreen</button>
+    </div>
+    <div class="player-details">
+      <div><strong id="lzEpisodeName">Now playing</strong><p class="muted" id="lzEpisodeHint">Playback progress saves automatically on this device.</p></div>
     </div>
     <div class="player-bottom">
       <button onclick="playPrevious()">⏮ Previous</button>
@@ -737,14 +1307,45 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 window.showPage = id => {
-  document.querySelectorAll(".page").forEach(p =>
-    p.classList.remove("active")
+  const target = $(id + "Page");
+  if (!target) return;
+
+  // Hide every page explicitly. This also defeats older #homePage mobile CSS.
+  document.querySelectorAll(".content .page").forEach(p => {
+    p.classList.remove("active");
+    p.hidden = true;
+    p.setAttribute("aria-hidden", "true");
+  });
+
+  target.hidden = false;
+  target.classList.add("active");
+  document.body.dataset.currentPage = id;
+  target.setAttribute("aria-hidden", "false");
+
+  document.querySelectorAll("[data-section]").forEach(b =>
+    b.classList.toggle("active", b.dataset.section === id)
   );
 
-  $(id + "Page").classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const hero = document.querySelector(".hero");
+  if (hero) hero.hidden = id !== "home";
 
+  const searchBar = document.querySelector(".search");
+  // Keep the global search field only on Search and Anime Detail pages.
+  if (searchBar) searchBar.hidden = !["search", "detail"].includes(id);
+  const homeTagline = document.querySelector(".home-tagline");
+  if (homeTagline) homeTagline.hidden = id !== "home";
+
+  const avatar = $("profileAvatar");
+  const topActions = $("topActions");
+  const stage = $("profileAvatarStage");
+  if (id === "profile" && avatar && stage) stage.appendChild(avatar);
+  else if (avatar && topActions) topActions.appendChild(avatar);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "search") renderSearch();
+  if (id === "list") renderMyList();
+  if (id === "settings") renderSettings();
+  if (id === "profile") syncProfilePage();
 };
 
 function getProgress() {
@@ -779,103 +1380,73 @@ function progressAnime() {
 // PART 3 — HOMEPAGE, SEARCH AND ANIME DETAILS
 
 function animeCard(a) {
-  return `
-    <div class="anime-card">
-      ${
-        a.coverUrl
-        ? `<img class="cover" src="${esc(a.coverUrl)}"
-             alt="${esc(a.title)}"
-             onclick="openAnime('${esc(a.id)}')">`
-        : `<div class="cover-fallback"
-             onclick="openAnime('${esc(a.id)}')">
-             ${esc(a.title)}
-           </div>`
-      }
-      <div class="anime-info">
-        <h3>${esc(a.title)}</h3>
-        <div class="muted">${esc(a.genre || "Anime")}</div>
-
-        <div style="color:#f5c542;margin:6px 0;font-weight:bold">
-          ⭐ ${Number(a.rating || 0).toFixed(1)}/10
-        </div>
-
-        <button class="small-btn"
-          onclick="openAnime('${esc(a.id)}')">
-          View Episodes
-        </button>
-      </div>
-    </div>
-  `;
+  return `<article class="anime-card">
+    ${a.coverUrl ? `<img class="cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)}" onclick="openAnime('${esc(a.id)}')">` : `<div class="cover-fallback" onclick="openAnime('${esc(a.id)}')">${esc(a.title)}</div>`}
+    <div class="anime-info"><h3>${esc(a.title)}</h3><div class="muted">${esc(a.genre || "Anime")}</div>
+    <div style="color:var(--theme-accent,var(--gold));margin:5px 0;font-weight:bold;font-size:12px">⭐ ${Number(a.rating || 0).toFixed(1)}/10</div>
+    <button class="small-btn" onclick="openAnime('${esc(a.id)}')">View Episodes</button></div></article>`;
 }
-
-function renderSection(title, items) {
-  if (!items.length) return "";
-
-  return `
-    <div class="section">
-      <h2 class="section-title">${esc(title)}</h2>
-      <div class="anime-grid">
-        ${items.map(animeCard).join("")}
-      </div>
-    </div>
-  `;
+const previewShelves = {
+  popular: ["Solo Leveling", "Demon Slayer", "Jujutsu Kaisen", "One Piece", "Naruto Shippuden"],
+  recent: ["The Beginning After the End", "Re:ZERO", "Haikyu!!", "Tokyo Ghoul", "Dr. STONE"],
+  trending: ["Solo Leveling", "One Piece", "Demon Slayer", "Jujutsu Kaisen", "Attack on Titan"]
+};
+function previewCards(key) {
+  return (previewShelves[key] || []).map((name, i) =>
+    `<article class="preview-anime-card" aria-label="${esc(name)} preview"><div class="preview-art preview-art-${i%5}"><span>${esc(name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</span><small>DESIGN PREVIEW</small></div><div class="preview-name">${esc(name)}</div></article>`
+  ).join("");
 }
-
+function renderSection(title, items, key) {
+  const keepVisibleWhenEmpty = key === "popular" || key === "recent" || key === "trending";
+  if (!items.length && !keepVisibleWhenEmpty) return "";
+  // Preview-only cards keep the approved V11 shelf design visible when Firebase has no records yet.
+  // Real Firestore anime cards replace these as soon as catalog records are available.
+  const content = items.length ? items.map(animeCard).join("") : previewCards(key);
+  return `<section class="section"><div class="shelf-head"><h2 class="section-title">${esc(title)}</h2><button class="see-all" onclick="showAllAnime('${esc(key)}')">See All →</button></div><div class="anime-grid">${content}</div></section>`;
+}
+window.showAllAnime = key => {
+  let items = key === "popular" ? animeList.filter(a=>a.popular) :
+    key === "recent" ? [...animeList] :
+    key === "trending" ? animeList.filter(a=>a.trending) : animeList;
+  $("homeSections").innerHTML = `<button class="collection-back" onclick="window.renderHome()">← Back to Home</button><h2 class="section-title">${esc(key==="popular"?"Popular Anime":key==="recent"?"Recently Added":key==="trending"?"Trending Anime":"All Anime")}</h2><div class="anime-grid">${items.map(animeCard).join("")}</div>`;
+};
 function renderHome() {
   const recent = progressAnime();
-
+  const popular = animeList.filter(a => a.popular);
+  const trending = animeList.filter(a => a.trending);
+  // loadAnime() orders records by createdAt descending, so the newest entries appear first.
+  const recentlyAdded = [...animeList];
   $("homeSections").innerHTML =
-    renderSection("Recently Watched", recent) +
-    renderSection("Popular",
-      animeList.filter(a => a.popular)) +
-    renderSection("Trending",
-      animeList.filter(a => a.trending)) +
-    renderSection("Romance",
-      animeList.filter(a =>
-        (a.genre || "").toLowerCase() === "romance")) +
-    renderSection("Adventure",
-      animeList.filter(a =>
-        (a.genre || "").toLowerCase() === "adventure")) +
-    renderSection("All Anime", animeList);
-
-  $("continueGrid").innerHTML = recent.length
-    ? recent.map(animeCard).join("")
-    : `<div class="empty">Your watched anime will appear here.</div>`;
+    renderSection("⭐ Popular Anime", popular, "popular") +
+    renderSection("▦ Recently Added", recentlyAdded, "recent") +
+    renderSection("🔥 Trending Now", trending, "trending");
+  // Do not show an empty Continue Watching block to first-time visitors.
+  $("continueSection").hidden = recent.length === 0;
+  $("continueGrid").innerHTML = recent.map(animeCard).join("");
 }
-
-window.renderSearch = function() {
+window.renderHome = renderHome;
+function renderSearch() {
   const input = $("searchInput");
   const genre = $("genreFilter");
   const sort = $("sortFilter");
-
-  if (!input || !genre || !sort) return;
-
-  const term = input.value.trim().toLowerCase();
-
+  const resultsBox = $("searchResults");
+  if (!resultsBox) return;
+  const term = (input?.value || "").trim().toLowerCase();
+  const genreValue = (genre?.value || "all").toLowerCase();
   let results = animeList.filter(a => {
-    const titleMatch =
-      (a.title || "").toLowerCase().includes(term);
-
-    const genreMatch =
-      genre.value === "all" ||
-      (a.genre || "").toLowerCase() ===
-      genre.value.toLowerCase();
-
+    const titleMatch = (a.title || "").toLowerCase().includes(term);
+    const genreMatch = genreValue === "all" || (a.genre || "").toLowerCase() === genreValue;
     return titleMatch && genreMatch;
   });
-
-  results.sort((a, b) => {
-    const result = (a.title || "").localeCompare(
-      b.title || ""
-    );
-
-    return sort.value === "za" ? -result : result;
+  results.sort((a,b) => {
+    const cmp = (a.title || "").localeCompare(b.title || "");
+    return sort?.value === "za" ? -cmp : cmp;
   });
-
-  $("searchResults").innerHTML = results.length
+  resultsBox.innerHTML = results.length
     ? results.map(animeCard).join("")
-    : `<div class="empty">No anime found.</div>`;
-};
+    : `<div class="empty">${term ? "No anime found." : "Anime will appear here when available."}</div>`;
+}
+window.renderSearch = renderSearch;
 
 async function loadAnime() {
   try {
@@ -1063,6 +1634,10 @@ function startCurrentEpisode() {
   $("playerTitle").textContent =
     currentAnime.title + " — Season " +
     ep.seasonNumber + " Episode " + ep.episodeNumber;
+  const episodeName = $("lzEpisodeName");
+  if (episodeName) episodeName.textContent = currentAnime.title + " · S" + ep.seasonNumber + " E" + ep.episodeNumber;
+  const speedControl = $("lzSpeed");
+  if (speedControl) speedControl.value = "1";
 
   $("playerModal").classList.add("open");
 
@@ -1080,6 +1655,9 @@ function startCurrentEpisode() {
     video.classList.remove("hidden");
 
     video.src = source.url;
+    video.playbackRate = 1;
+    const quality = $("lzQuality");
+    if (quality) { quality.innerHTML = '<option value="auto" selected>Auto</option>'; quality.disabled = true; quality.title = "Only one video source is available for this episode."; }
 
     video.onloadedmetadata = () => {
       const saved = getProgress()[currentAnime.id];
@@ -1105,6 +1683,45 @@ function startCurrentEpisode() {
       "Use Next Episode if this embed does not autoplay.";
   }
 }
+
+// LIT ZURA V27 player helpers. These operate on direct HTML5 video sources.
+window.lzSeek = function(seconds) {
+  const video = $("mediaVideo");
+  if (!video || video.classList.contains("hidden") || !Number.isFinite(video.duration)) return;
+  video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + Number(seconds || 0)));
+};
+window.lzTogglePlay = function() {
+  const video = $("mediaVideo");
+  if (!video || video.classList.contains("hidden")) {
+    $("playerStatus").textContent = "Play controls are available for direct video sources.";
+    return;
+  }
+  if (video.paused) video.play().catch(() => $("playerStatus").textContent = "Press the video Play button to start.");
+  else video.pause();
+};
+window.lzSetSpeed = function(value) {
+  const video = $("mediaVideo");
+  if (video && !video.classList.contains("hidden")) video.playbackRate = Number(value) || 1;
+};
+window.lzFullscreen = function() {
+  const target = $("mediaVideo").classList.contains("hidden") ? $("mediaFrame") : $("mediaVideo");
+  if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+  else if (target.webkitEnterFullscreen) target.webkitEnterFullscreen();
+};
+window.lzSaveCurrentProgress = function() {
+  const video = $("mediaVideo");
+  const ep = currentEpisodes[currentEpisodeIndex];
+  if (!video || !ep || !currentAnime || video.classList.contains("hidden")) return;
+  if (Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 3) {
+    const all = getProgress();
+    if (all[currentAnime.id] && all[currentAnime.id].episodeId === ep.id) {
+      delete all[currentAnime.id];
+      try { localStorage.setItem("lzProgress", JSON.stringify(all)); } catch (e) {}
+    }
+    return;
+  }
+  if (video.currentTime > 0) saveProgress(currentAnime.id, ep.id, video.currentTime);
+};
 
 window.playNext = function() {
   if (currentEpisodeIndex < 0) return;
@@ -1153,6 +1770,10 @@ $("mediaVideo").addEventListener("timeupdate", () => {
     );
   }
 });
+$("mediaVideo").addEventListener("pause", window.lzSaveCurrentProgress);
+$("mediaVideo").addEventListener("seeked", window.lzSaveCurrentProgress);
+window.addEventListener("pagehide", window.lzSaveCurrentProgress);
+window.addEventListener("beforeunload", window.lzSaveCurrentProgress);
 
 /* PART 5 — ADMIN DASHBOARD AND FIREBASE */
 
@@ -1376,6 +1997,7 @@ onAuthStateChanged(auth, async user => {
   currentUser = user;
 
   isAdmin = !!user &&
+    user.emailVerified === true &&
     user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   $("loginButton").textContent =
@@ -1388,6 +2010,7 @@ onAuthStateChanged(auth, async user => {
     user ? "Signed in as " + user.email : "";
 
   $("adminToggle").classList.toggle("hidden", !isAdmin);
+  $("adminPlus").hidden = !isAdmin;
 
   if (!isAdmin) {
     $("adminPanel").classList.remove("open");
@@ -2051,7 +2674,87 @@ $("episodeAnime").addEventListener("change", function() {
   fillSeasonOptions();
 });
 
-</script>
 
+function renderMyList(){
+  const saved = JSON.parse(localStorage.getItem("lzMyList") || "[]");
+  const items = saved.map(id=>animeList.find(a=>a.id===id)).filter(Boolean);
+  $("listResults").innerHTML = items.length ? items.map(animeCard).join("") : '<div class="empty">Your list is empty. Add anime from its details page.</div>';
+}
+window.toggleMyList = id => {
+  const saved = JSON.parse(localStorage.getItem("lzMyList") || "[]");
+  const next = saved.includes(id) ? saved.filter(x=>x!==id) : [...saved,id];
+  localStorage.setItem("lzMyList",JSON.stringify(next));
+  renderMyList();
+};
+function syncProfilePage(){
+  if (!currentUser) {
+    $("profileSignedOut").classList.remove("hidden");
+    $("profileEditor").classList.add("hidden");
+    return;
+  }
+  $("profileSignedOut").classList.add("hidden");
+  $("profileEditor").classList.remove("hidden");
+  $("profileNamePage").value = userProfile.displayName || currentUser.displayName || "";
+  $("profileEmailPage").textContent = currentUser.email || "";
+  $("profilePreviewPage").src = userProfile.photoURL || currentUser.photoURL || "https://placehold.co/120x120/151515/f5c542?text=USER";
+  const avatar=$("profileAvatar"); if(avatar){avatar.textContent=""; avatar.style.backgroundImage=`url("${userProfile.photoURL || currentUser.photoURL || ""}")`; avatar.style.backgroundSize="cover"; avatar.style.backgroundPosition="center";}
+}
+window.saveProfileFromPage = async () => {
+  $("profileName").value = $("profileNamePage").value;
+  await saveProfile();
+  syncProfilePage();
+};
+window.loginFromProfile = () => openAuth();
+window.signOutFromProfile = () => logoutGoogle();
+const themeNames={red:"Dark & Red",yellow:"Dark & Yellow",white:"Dark & White",pink:"Dark & Pink"};
+function applyTheme(theme,save=true){
+  if(!themeNames[theme]) theme="yellow";
+  document.body.dataset.theme=theme;
+  if(save){try{localStorage.setItem("litzura-theme-v2",theme)}catch(e){}}
+  document.querySelectorAll(".theme-choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeChoice===theme)));
+  const status=$("themeStatus"); if(status) status.textContent=themeNames[theme]+" is active";
+}
+try{applyTheme(localStorage.getItem("litzura-theme-v2")||"yellow",false)}catch(e){applyTheme("yellow",false)}
+function renderSettings(){
+ $("settingsContent").innerHTML=`<div class="settings-panel"><h2>Settings</h2><p>Personalize the LIT ZURA appearance and find useful information.</p><h3>Theme</h3><div class="theme-options">
+ <button class="theme-choice" data-theme-choice="red"><span class="theme-swatch" style="background:#ef4444"></span><span><strong>Dark &amp; Red</strong><small>Black background with red accents</small></span></button>
+ <button class="theme-choice" data-theme-choice="yellow"><span class="theme-swatch" style="background:#f5c542"></span><span><strong>Dark &amp; Yellow</strong><small>Black background with golden accents</small></span></button>
+ <button class="theme-choice" data-theme-choice="white"><span class="theme-swatch" style="background:#f4f4f5"></span><span><strong>Dark &amp; White</strong><small>Black background with white accents</small></span></button>
+ <button class="theme-choice" data-theme-choice="pink"><span class="theme-swatch" style="background:#ec4899"></span><span><strong>Dark &amp; Pink</strong><small>Black background with pink accents</small></span></button></div>
+ <p id="themeStatus" class="theme-status"></p><div class="settings-links">
+ <button class="settings-link" data-settings-page="support"><strong>✉ Contact Support</strong><small>Send a message to the LIT ZURA team</small></button>
+ <button class="settings-link" data-settings-page="about"><strong>ⓘ About Us</strong><small>Learn about LIT ZURA</small></button>
+ <button class="settings-link" data-settings-page="licenses"><strong>✓ Approved Licenses</strong><small>View officially approved titles</small></button></div><div id="settingsSubView"></div></div>`;
+ $("settingsContent").querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.themeChoice)));
+ $("settingsContent").querySelectorAll("[data-settings-page]").forEach(b=>b.addEventListener("click",()=>showSettingsPage(b.dataset.settingsPage)));
+ applyTheme(document.body.dataset.theme||"yellow",false);
+}
+function showSettingsPage(page){
+ const panel=$("settingsSubView"); if(!panel)return;
+ const back='<button class="collection-back" id="settingsBack">← Back to Settings</button>';
+ if(page==="support") panel.innerHTML=`<div class="settings-subview">${back}<h3>Contact Support</h3><p>This support form is a visual demo. Message delivery is not connected yet.</p><form id="supportForm"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" placeholder="How can we help?" required></textarea><button class="settings-action">Send Message</button></form><p id="supportNotice"></p></div>`;
+ else if(page==="about") panel.innerHTML=`<div class="settings-subview">${back}<h3>About LIT ZURA</h3><p><strong>LIT ZURA — Anime Beyond Limits.</strong></p><p>LIT ZURA is an anime discovery and streaming-platform project.</p><p>Streaming availability depends on content rights and future platform integrations.</p></div>`;
+ else panel.innerHTML=`<div class="settings-subview">${back}<h3>Approved Licenses</h3><p>Only titles with explicit, verified distribution or streaming authorization belong here.</p><div class="empty">No approved licenses have been added yet.</div></div>`;
+ const backButton=$("settingsBack"); if(backButton)backButton.onclick=renderSettings;
+ const form=$("supportForm");if(form)form.onsubmit=e=>{e.preventDefault();$("supportNotice").textContent="Demo only: message delivery is not connected."};
+}
+$("genreFilter")?.addEventListener("change", renderSearch);
+$("sortFilter")?.addEventListener("change", renderSearch);
+// Hero arrows scroll the first anime shelf on small screens; they remain useful without a multi-banner feed.
+const heroShelf = () => document.querySelector("#homeSections .section .anime-grid");
+document.querySelector(".hero-arrow.left")?.addEventListener("click", () => heroShelf()?.scrollBy({left:-240,behavior:"smooth"}));
+document.querySelector(".hero-arrow.right")?.addEventListener("click", () => heroShelf()?.scrollBy({left:240,behavior:"smooth"}));
+document.querySelectorAll("[data-section]").forEach(btn=>btn.addEventListener("click",()=>window.showPage(btn.dataset.section)));
+const searchInput=$("searchInput"), suggestions=$("searchSuggestions");
+if(searchInput && suggestions){
+ const hide=()=>{suggestions.hidden=true;searchInput.setAttribute("aria-expanded","false")};
+ const show=()=>{if(!searchInput.value.trim()){suggestions.hidden=false;searchInput.setAttribute("aria-expanded","true")}};
+ searchInput.addEventListener("focus",show);searchInput.addEventListener("click",show);
+ suggestions.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();searchInput.value=b.dataset.search;hide();window.showPage("search");renderSearch()}));
+ searchInput.addEventListener("input",()=>{hide();window.showPage("search");renderSearch()});
+ searchInput.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+}
+
+</script>
 </body>
 </html>
